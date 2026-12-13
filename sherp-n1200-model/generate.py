@@ -31,7 +31,7 @@ import bambu_3mf
 
 M = mf.Manifold
 CS = mf.CrossSection
-VERSION = "v0.4"
+VERSION = "v0.5"
 SEG = 48
 
 # --------------------------------------------------------------------------
@@ -425,6 +425,144 @@ def cab_inner():
     return body + centre
 
 
+# --------------------------------------------------------------------------
+# Windows: every opening is defined in its own wall frame (u, v in the wall
+# plane, w through the wall: w=0 flange inside, 0.8 inner face, 2.4 outside).
+# The same definition cuts the opening and makes the clip-in PETG pane.
+# --------------------------------------------------------------------------
+PANE_FLANGE_T = 0.8
+PANE_FLANGE_W = 1.2         # flange overlap on the inside face
+PANE_CLEAR = 0.12           # plug clearance per side
+PANE_RIB_R = 0.4            # crush ribs on the plug edges -> firm click fit
+
+
+def _frame(kind):
+    """3x4 matrix (columns = world images of local u, v, w; then origin)."""
+    if kind in ("L", "R"):
+        s = 1.0 if kind == "L" else -1.0
+        y0 = s * (CAB_HALF - CAB_WALL - PANE_FLANGE_T)
+        return np.array([[-s, 0, 0, 0], [0, 0, s, y0], [0, 1, 0, 0]], dtype=float)
+    if kind == "rear":
+        x0 = -91.0 + CAB_WALL + PANE_FLANGE_T
+        return np.array([[0, 0, -1, x0], [-1, 0, 0, 0], [0, 1, 0, 0]], dtype=float)
+    k = math.hypot(1.0, RAKE)                               # raked front face
+    t = np.array([-RAKE, 0.0, 1.0]) / k                    # up the face
+    n = np.array([1.0, 0.0, RAKE]) / k                     # outward normal
+    o = np.array([NOSE[0], 0.0, NOSE[1]]) - (CAB_WALL + PANE_FLANGE_T) * n
+    return np.array([[0, t[0], n[0], o[0]], [1, t[1], n[1], o[1]], [0, t[2], n[2], o[2]]], dtype=float)
+
+
+def _face_v(z):
+    """Distance up the raked front face from the nose for height z."""
+    return (z - NOSE[1]) * math.hypot(1.0, RAKE)
+
+
+def window_list():
+    """(name, frame, outline in u, v)."""
+    wz0, wz1 = 92.5, 112.5
+    side = {
+        "cab door": [(33.0, wz0), (front_x(wz0) - 11.0, wz0), (front_x(wz1) - 11.0, wz1), (33.0, wz1)],
+        "rear side 1": [(-26.0, wz0), (10.8, wz0), (10.8, wz1), (-26.0, wz1)],
+        "rear side 2": [(-72.4, wz0), (-35.5, wz0), (-35.5, wz1), (-72.4, wz1)],
+    }
+    out = []
+    for name, pts in side.items():
+        for kind in ("L", "R"):
+            s = 1.0 if kind == "L" else -1.0
+            out.append(("%s %s" % (name, kind), kind, [(-s * x, z) for x, z in pts]))
+    v0, v1 = _face_v(92.0), _face_v(119.0)
+    out.append(("windscreen", "front", [(-18.0, v0), (18.0, v0), (18.0, v1), (-18.0, v1)]))
+    v0, v1 = _face_v(97.0), _face_v(117.5)
+    for s, kind in ((1, "L"), (-1, "R")):
+        y0, y1 = sorted((s * 24.0, s * 38.0))
+        out.append(("corner %s" % kind, "front", [(y0, v0), (y1, v0), (y1, v1), (y0, v1)]))
+    out.append(("rear door", "rear", [(-14.0, 98.0), (14.0, 98.0), (14.0, 121.0), (-14.0, 121.0)]))
+    return out
+
+
+def _poly_ccw(pts):
+    a = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
+    return pts if a > 0 else list(reversed(pts))
+
+
+def window_cut(kind, pts):
+    m = CS([_poly_ccw(pts)]).extrude(7.0).translate([0, 0, -2.0])
+    return m.transform(_frame(kind))
+
+
+def make_pane(pts):
+    """Clip-in window pane in its local frame, flange down (print as is)."""
+    cs = CS([_poly_ccw(pts)])
+    plug = cs.offset(-PANE_CLEAR, mf.JoinType.Miter)
+    ribs = []
+    P = _poly_ccw(pts)
+    for (x0, y0), (x1, y1) in zip(P, P[1:] + P[:1]):
+        L = math.hypot(x1 - x0, y1 - y0)
+        if L < 8:
+            continue
+        for f in (0.3, 0.7):
+            ribs.append(CS.circle(PANE_RIB_R, 16).translate([x0 + (x1 - x0) * f, y0 + (y1 - y0) * f]))
+    plug = plug + (union_cs(ribs) ^ cs.offset(PANE_RIB_R, mf.JoinType.Miter)) if ribs else plug
+    wall = CAB_WALL
+    flange = cs.offset(PANE_FLANGE_W, mf.JoinType.Miter).extrude(PANE_FLANGE_T)
+    body = plug.extrude(wall - 0.05).translate([0, 0, PANE_FLANGE_T])
+    return flange + body
+
+
+def union_cs(items):
+    out = items[0]
+    for c in items[1:]:
+        out = out + c
+    return out
+
+
+# --------------------------------------------------------------------------
+# Sherp Australia logo badge (gold logo raised on a blue plate that drops
+# into a recess on the roof). Traced from the logo PNG in ./reference.
+# --------------------------------------------------------------------------
+LOGO_PNG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference", "sherp_australia_logo.png")
+LOGO_SIZE = 60.0            # mm, logo's longest side
+BADGE = (66.0, 66.0)        # blue plate (x along the vehicle, y across)
+BADGE_T, LOGO_T = 0.8, 0.6
+BADGE_POS = (-50.0, 0.0)    # on the flat rear roof, between the A/C and the beacon
+BADGE_CLEAR = 0.15
+
+
+def logo_cross_section():
+    import cv2
+    img = cv2.imread(LOGO_PNG, cv2.IMREAD_COLOR)
+    b, g, r = cv2.split(img.astype(np.int16))
+    mask = ((r > 110) & (r - b > 60)).astype(np.uint8) * 255
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    ys, xs = np.nonzero(mask)
+    c0, c1, r0, r1 = xs.min(), xs.max(), ys.min(), ys.max()
+    scale = LOGO_SIZE / max(c1 - c0, r1 - r0)
+    cc, rc = (c0 + c1) / 2.0, (r0 + r1) / 2.0
+    contours, hier = cv2.findContours(mask, cv2.RETR_TREE, cv2.CHAIN_APPROX_NONE)
+    polys = []
+    for i, c in enumerate(contours):
+        c = cv2.approxPolyDP(c, 0.8, True).reshape(-1, 2)
+        if len(c) < 3:
+            continue
+        depth, j = 0, hier[0][i][3]
+        while j != -1:
+            depth, j = depth + 1, hier[0][j][3]
+        # image up -> +x (towards the front), image right -> -y
+        pts = [((rc - row) * scale, -(col - cc) * scale) for col, row in c]
+        pts = _poly_ccw(pts)
+        if depth % 2 == 1:
+            pts = list(reversed(pts))
+        polys.append(pts)
+    return CS(polys)
+
+
+def make_badge():
+    """Returns (blue plate, gold logo) modelled with the plate on z=0."""
+    plate = box(-BADGE[0] / 2, BADGE[0] / 2, -BADGE[1] / 2, BADGE[1] / 2, 0, BADGE_T)
+    logo = logo_cross_section().extrude(LOGO_T).translate([0, 0, BADGE_T])
+    return plate, logo
+
+
 def make_cab():
     cab = cab_outer() - cab_inner()
     add = []
@@ -437,23 +575,13 @@ def make_cab():
     for front in (True, False):
         for s in (-1, 1):
             cut.append(capsule_chain(conduit_path(front, s), DUCT_IR, 16))
-    # side windows: cab door window (follows the rake) + two rear windows
-    wz0, wz1 = 92.5, 112.5
-    wins = [[(33.0, wz0), (front_x(wz0) - 11.0, wz0), (front_x(wz1) - 11.0, wz1), (33.0, wz1)],
-            [(-26.0, wz0), (10.8, wz0), (10.8, wz1), (-26.0, wz1)],
-            [(-72.4, wz0), (-35.5, wz0), (-35.5, wz1), (-72.4, wz1)]]
-    for w in wins:
-        cut.append(side_prism(w, CAB_HALF - 3.0, CAB_HALF + 3.0))
-        cut.append(side_prism(w, -CAB_HALF - 3.0, -CAB_HALF + 3.0))
+    # all windows (side, windscreen, corner, rear door) - see window_list()
+    for _name, kind, pts in window_list():
+        cut.append(window_cut(kind, pts))
 
     def on_face(z0, z1, depth_in=5.0, depth_out=5.0):
         return [(front_x(z0) - depth_in, z0), (front_x(z0) + depth_out, z0),
                 (front_x(z1) + depth_out, z1), (front_x(z1) - depth_in, z1)]
-    cut.append(side_prism(on_face(92.0, 119.0), -18.0, 18.0))                    # windscreen
-    for s in (-1, 1):                                                             # corner windows
-        y0, y1 = sorted((s * 24.0, s * 38.0))
-        cut.append(side_prism(on_face(97.0, 117.5), y0, y1))
-    cut.append(box(-96.0, -88.0, -14.0, 14.0, 98.0, 121.0))                      # rear door window
     # lights: headlights on the front corners, tail + work lights on the rear
     for s in (-1, 1):
         y = s * DUCT_POD_Y
@@ -470,10 +598,11 @@ def make_cab():
         cut.append(side_prism(on_face(z - 0.4, z + 0.4, 0.6, 3), -22.0, 22.0))
     for y in (-22.0, 22.0):
         cut.append(side_prism(on_face(NOSE[1] + 1.0, 120.6, 0.6, 3), y - 0.4, y + 0.4))
-    # roof hatches (front and rear) as grooves
-    for hx in (-50.0,):
-        cut.append(box(hx - 11, hx + 11, -11, 11, ROOF_Z - 0.6, ROOF_Z + 1) -
-                   box(hx - 10.2, hx + 10.2, -10.2, 10.2, ROOF_Z - 1, ROOF_Z + 2))
+    # recess for the Sherp Australia logo badge
+    bx, by = BADGE_POS
+    cut.append(box(bx - BADGE[0] / 2 - BADGE_CLEAR, bx + BADGE[0] / 2 + BADGE_CLEAR,
+                   by - BADGE[1] / 2 - BADGE_CLEAR, by + BADGE[1] / 2 + BADGE_CLEAR,
+                   ROOF_Z - BADGE_T, ROOF_Z + 1))
     # side vent panel between the wheels (orange on the real one)
     for s in (-1, 1):
         for i in range(4):
@@ -696,6 +825,10 @@ def place(parts_xy):
             if b[0] < b2[3] + 2 and b2[0] < b[3] + 2 and b[1] < b2[4] + 2 and b2[1] < b[4] + 2:
                 raise AssertionError("%s overlaps %s" % (name, n2))
         boxes.append((name, b))
+        if "__parts__" in extra:
+            dx, dy = x - bb[0], y - bb[1]
+            extra = dict(extra)
+            extra["__parts__"] = [(n, q.translate([dx, dy, 0]), e) for n, q, e in extra["__parts__"]]
         out.append((name, mm, ext, extra))
     return out
 
@@ -705,6 +838,8 @@ def build():
                  hub=make_hub(), tyre=make_tyre(), cap=make_cap(), rack=make_lightbar(),
                  aircon=make_aircon(), beacon=make_beacon(), fridge=make_fridge(),
                  seat=make_seat(), tray=make_tray())
+    parts["badge_plate"], parts["badge_logo"] = make_badge()
+    parts["panes"] = [(name, kind, make_pane(pts)) for name, kind, pts in window_list()]
     p = parts
     asm = {
         "hull": p["hull"], "cab": p["cab"], "lid": p["lid"],
@@ -716,7 +851,11 @@ def build():
         "seat_l": p["seat"].translate([44.0, 12.0, LID_Z1]),
         "seat_r": p["seat"].translate([44.0, -12.0, LID_Z1]),
         "tray": p["tray"].translate([0, 0, 48.6]),
+        "badge_plate": p["badge_plate"].translate([BADGE_POS[0], BADGE_POS[1], ROOF_Z - BADGE_T]),
+        "badge_logo": p["badge_logo"].translate([BADGE_POS[0], BADGE_POS[1], ROOF_Z - BADGE_T]),
     }
+    for name, kind, pane in p["panes"]:
+        asm["pane_" + name] = pane.transform(_frame(kind))
     cap_out = p["cap"].rotate([180, 0, 0]).translate([0, 0, CAP_T])
     for i, x in enumerate((-AXLE_X, AXLE_X)):
         for side, sgn, rot in (("l", 1, -90), ("r", -1, 90)):
@@ -776,7 +915,11 @@ def main():
         "11_fridge": lay_flat(p["fridge"]),
         "12_seat_x2": lay_flat(p["seat"]),
         "13_electronics_tray": lay_flat(p["tray"]),
+        "14_logo_badge_plate_BLUE": lay_flat(p["badge_plate"]),
+        "15_logo_badge_logo_GOLD": p["badge_logo"].translate([0, 0, -BADGE_T]),
     }
+    for name, kind, pane in p["panes"]:
+        parts["16_window_" + name.replace(" ", "_") + "_PETG"] = lay_flat(pane)
     for name, m in parts.items():
         tm = to_trimesh(m)
         b = m.bounding_box()
@@ -786,29 +929,46 @@ def main():
     to_trimesh(assembled).export(os.path.join(dirs["stl"], "00_assembled_preview_DO_NOT_PRINT.stl"))
 
     P = parts
+    BLUE, TPU_BLACK, GOLD, BLACK, PETG = 1, 2, 3, 4, 5
+    badge_parts = [("Badge plate (blue)", P["14_logo_badge_plate_BLUE"], BLUE),
+                   ("Sherp Australia logo (gold)", P["15_logo_badge_logo_GOLD"].translate(
+                       [-(P["14_logo_badge_plate_BLUE"].bounding_box()[0] + BADGE[0] / 2), 0, BADGE_T]), GOLD)]
+    pane_names = [k for k in P if k.startswith("16_window_")]
+    pane_items, px, py, rowh = [], 6.0, 6.0, 0.0
+    for k in pane_names:
+        b = P[k].bounding_box()
+        w, h = b[3] - b[0], b[4] - b[1]
+        if px + w > BED - 6:
+            px, py, rowh = 6.0, py + rowh + 4, 0.0
+        pane_items.append((k[10:-5].replace("_", " "), P[k], px, py, PETG))
+        px, rowh = px + w + 4, max(rowh, h)
     plates = [
-        ("Body - PLA", place([
-            ("Hull tub", P["01_hull_tub_print_floor_down"], 10, 8, 1),
-            ("Cab (roof down)", P["02_cab_print_roof_down"], 10, 76, 1,
+        ("1 Body - blue PLA", place([
+            ("Hull tub", P["01_hull_tub_print_floor_down"], 10, 8, BLUE),
+            ("Cab (roof down)", P["02_cab_print_roof_down"], 10, 76, BLUE,
              {"enable_support": "1", "support_type": "tree(auto)",
               "support_on_build_plate_only": "1"})])),
-        ("Details - PLA", place(
-            [("Deck lid", P["03_deck_lid"], 8, 6, 1)] +
-            [("Wheel hub %d" % (i + 1), P["05_wheel_hub_x4"], 8 + i * 42, 72, 1) for i in range(4)] +
-            [("Wheel cap %d" % (i + 1), P["07_wheel_cap_x4"], 8 + i * 42, 116, 1) for i in range(4)] +
-            [("Electronics tray", P["13_electronics_tray"], 8, 162, 1),
-             ("Roof light bar", P["08_roof_light_bar"].rotate([0, 0, 90]), 88, 162, 1),
-             ("Roof aircon", P["09_roof_aircon"].rotate([0, 0, 90]), 182, 72, 1),
-             ("Fridge", P["11_fridge"], 182, 110, 1),
-             ("Beacon", P["10_beacon"], 222, 110, 1),
-             ("Seat 1", P["12_seat_x2"], 182, 134, 1),
-             ("Seat 2", P["12_seat_x2"], 200, 134, 1)])),
-        ("Tyres + gasket - TPU 95A", place(
-            [("Tyre %d" % (i + 1), P["06_tyre_x4_TPU"], 30 + (i % 2) * 100, 6 + (i // 2) * 86, 2)
+        ("2 Details + logo badge - blue PLA, gold logo", place(
+            [("Deck lid", P["03_deck_lid"], 8, 6, BLUE),
+             ("Sherp Australia logo badge", union([q for _, q, _ in badge_parts]), 8, 70, BLUE,
+              {"__parts__": badge_parts}),
+             ("Electronics tray", P["13_electronics_tray"], 84, 70, BLUE),
+             ("Fridge", P["11_fridge"], 165, 70, BLUE),
+             ("Seat 1", P["12_seat_x2"], 205, 70, BLUE),
+             ("Seat 2", P["12_seat_x2"], 225, 70, BLUE)])),
+        ("3 Wheels + roof gear - black PLA", place(
+            [("Wheel hub %d" % (i + 1), P["05_wheel_hub_x4"], 8 + i * 42, 6, BLACK) for i in range(4)] +
+            [("Wheel cap %d" % (i + 1), P["07_wheel_cap_x4"], 8 + i * 42, 50, BLACK) for i in range(4)] +
+            [("Roof light bar", P["08_roof_light_bar"].rotate([0, 0, 90]), 8, 96, BLACK),
+             ("Roof aircon", P["09_roof_aircon"].rotate([0, 0, 90]), 8, 112, BLACK),
+             ("Beacon", P["10_beacon"], 60, 112, BLACK)])),
+        ("4 Tyres + gasket - black TPU 95A", place(
+            [("Tyre %d" % (i + 1), P["06_tyre_x4_TPU"], 30 + (i % 2) * 100, 6 + (i // 2) * 86, TPU_BLACK)
              for i in range(4)] +
-            [("Gasket", P["04_gasket_TPU"], 8, 186, 2)])),
+            [("Gasket", P["04_gasket_TPU"], 8, 186, TPU_BLACK)])),
+        ("5 Windows - translucent PETG", place(pane_items)),
     ]
-    proj = "SHERP N1200 %s - A1 project (3 plates, PLA + TPU).3mf" % VERSION
+    proj = "SHERP N1200 %s - A1 project (5 plates, blue-gold-black, TPU, PETG).3mf" % VERSION
     bambu_3mf.write_project(os.path.join(dirs["3mf"], proj), plates, "SHERP N1200 %s" % VERSION)
     print("3MF project:", proj, "(Bambu profiles included: %s)" % bambu_3mf.profiles_available())
     view = assembled.translate([128 - (bb[0] + bb[3]) / 2, 128 - (bb[1] + bb[4]) / 2, -bb[2]])
@@ -817,6 +977,31 @@ def main():
                             "SHERP N1200 %s assembled" % VERSION)
     render(asm, dirs["renders"])
     compare_sheet(here, dirs["renders"])
+    logo_preview(dirs["renders"])
+
+
+def logo_preview(out_png):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import PathPatch
+    from matplotlib.path import Path
+    cs = logo_cross_section()
+    fig, ax = plt.subplots(figsize=(6, 6), dpi=120)
+    ax.add_patch(plt.Rectangle((-BADGE[1] / 2, -BADGE[0] / 2), BADGE[1], BADGE[0], color="#1f5fbf"))
+    verts, codes = [], []
+    for poly in cs.to_polygons():
+        pts = [(-y, x) for x, y in poly]            # seen from above, front of the vehicle at the top
+        verts += pts + [pts[0]]
+        codes += [Path.MOVETO] + [Path.LINETO] * (len(pts) - 1) + [Path.CLOSEPOLY]
+    ax.add_patch(PathPatch(Path(verts, codes), facecolor="#d4a017", edgecolor="none"))
+    ax.set_xlim(-34, 34)
+    ax.set_ylim(-34, 34)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title("Roof logo badge, %d x %d mm (top of image = front of the vehicle)" % BADGE)
+    fig.savefig(os.path.join(out_png, "logo_badge_top.png"), bbox_inches="tight")
+    plt.close(fig)
 
 
 def compare_sheet(here, out_png):
@@ -846,14 +1031,16 @@ def render(asm, out_png):
     import matplotlib.pyplot as plt
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
-    colours = {"hull": "#3a3d40", "cab": "#e9e9e6", "lid": "#777777", "gasket": "#111111",
-               "lightbar": "#222222", "aircon": "#2b2b2b", "beacon": "#e08a00",
-               "fridge": "#cccccc", "seat_l": "#444444", "seat_r": "#444444", "tray": "#2d6a4f"}
+    blue = "#1f5fbf"
+    colours = {"hull": blue, "cab": blue, "lid": blue, "gasket": "#111111",
+               "lightbar": "#1a1a1a", "aircon": "#1a1a1a", "beacon": "#e08a00",
+               "fridge": blue, "seat_l": blue, "seat_r": blue, "tray": blue,
+               "badge_plate": blue, "badge_logo": "#d4a017"}
     for k in asm:
-        if k.startswith(("hub_", "cap_")):
-            colours[k] = "#55595e"
-        if k.startswith("tyre_"):
-            colours[k] = "#1a1a1a"
+        if k.startswith(("hub_", "cap_", "tyre_")):
+            colours[k] = "#161616"
+        if k.startswith("pane_"):
+            colours[k] = "#bcd8e8"
     light = np.array([0.4, 0.3, 0.85])
     light /= np.linalg.norm(light)
 

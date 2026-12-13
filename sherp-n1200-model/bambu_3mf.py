@@ -27,9 +27,12 @@ PLATE_GAP = 1.0 / 5.0
 
 MACHINE = "Bambu Lab A1 0.4 nozzle"
 PROCESS = "0.20mm Standard @BBL A1"
-FILAMENTS = {  # extruder slot -> (profile, colour)
-    1: ("Bambu PLA Basic @BBL A1", "#F2F2F2"),
-    2: ("Bambu TPU 95A HF @BBL A1", "#161616"),
+FILAMENTS = {  # slot -> (profile, colour)
+    1: ("Bambu PLA Basic @BBL A1", "#1F5FBF"),        # blue body
+    2: ("Bambu TPU 95A HF @BBL A1", "#161616"),       # black tyres + gasket
+    3: ("Bambu PLA Basic @BBL A1", "#D4A017"),        # gold logo
+    4: ("Bambu PLA Basic @BBL A1", "#161616"),        # black wheels / roof gear
+    5: ("Bambu PETG Translucent @BBL A1", "#BCD8E8"), # clear windows
 }
 DROP_KEYS = {"inherits", "from", "instantiation", "setting_id", "name",
              "type", "description", "base_id", "filament_id_for_ams"}
@@ -117,25 +120,35 @@ def write_project(path, plates, title, overrides=None):
         inst = []
         for item in objs:
             name, man, extruder = item[:3]
-            extra = item[3] if len(item) > 3 else {}
+            extra = dict(item[3]) if len(item) > 3 else {}
+            sub_parts = extra.pop("__parts__", None) or [(name, man, extruder)]
+            # each part is its own mesh object; the printable object holds them as components
+            part_ids = []
+            for part_name, pman, pext in sub_parts:
+                oid += 1
+                model.append('  <object id="%d" name="%s" type="model">%s</object>'
+                             % (oid, escape(part_name), _mesh_xml(pman)))
+                part_ids.append((oid, part_name, pext))
             oid += 1
-            model.append('  <object id="%d" name="%s" type="model">%s</object>'
-                         % (oid, escape(name), _mesh_xml(man)))
+            comps = "".join('<component objectid="%d"/>' % pid for pid, _, _ in part_ids)
+            model.append('  <object id="%d" name="%s" type="model"><components>%s</components></object>'
+                         % (oid, escape(name), comps))
             tf = "1 0 0 0 1 0 0 0 1 %.4f %.4f 0" % (ox, oy)
             build.append('  <item objectid="%d" transform="%s" printable="1"/>' % (oid, tf))
+            parts_xml = "".join(
+                '    <part id="%d" subtype="normal_part">\n'
+                '      <metadata key="name" value="%s"/>\n'
+                '      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
+                '      <metadata key="extruder" value="%d"/>\n'
+                '    </part>\n' % (pid, escape(pn), pe) for pid, pn, pe in part_ids)
             settings.append(
                 '  <object id="%d">\n'
                 '    <metadata key="name" value="%s"/>\n'
                 '    <metadata key="extruder" value="%d"/>\n'
-                '%s'
-                '    <part id="1" subtype="normal_part">\n'
-                '      <metadata key="name" value="%s"/>\n'
-                '      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
-                '    </part>\n'
+                '%s%s'
                 '  </object>' % (oid, escape(name), extruder,
                                  "".join('    <metadata key="%s" value="%s"/>\n' % (k, escape(str(v)))
-                                         for k, v in extra.items()),
-                                 escape(name)))
+                                         for k, v in extra.items()), parts_xml))
             inst.append(oid)
             assemble.append('   <assemble_item object_id="%d" instance_id="0" '
                             'transform="%s" offset="0 0 0" />' % (oid, tf))

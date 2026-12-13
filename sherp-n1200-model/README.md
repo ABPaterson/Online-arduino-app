@@ -1,4 +1,4 @@
-# SHERP N 1200 – 1:22 AirLoom model (v0.4: display + outdoor, floating RC)
+# SHERP N 1200 – 1:22 AirLoom model (v0.5: blue + gold Sherp Australia livery)
 
 A 3D-printable SHERP N 1200 built to demonstrate AirLoom. One hull works two
 ways:
@@ -17,8 +17,34 @@ The cab lifts off; the lower hull is sealed.
 |---|---|
 | ![side](renders/side.png) | ![rear](renders/iso_rear.png) |
 | ![exploded](renders/exploded_cab_off.png) | ![cutaway](renders/cutaway.png) |
+| ![logo](renders/logo_badge_top.png) | |
 
-## Latest tweaks
+## What's new in v0.5 (colours, logo, windows)
+- **Colours:** blue body and interior, black wheels (TPU tyres plus black
+  hubs and caps), black light bar and A/C.
+- **Sherp Australia logo in gold on the roof:**
+  - The logo is traced from `reference/sherp_australia_logo.png` (the
+    no-background logo from sherpaustralia.com, also in Drive → Sherp
+    Australia → Logos).
+  - It's a **66 × 66 mm badge**: a 0.8 mm blue plate with the gold logo
+    raised 0.6 mm. It drops into a matching recess on the rear roof and
+    reads correctly from behind.
+  - **With an AMS lite:** it prints in one go (the badge is a 2-colour object
+    on plate 2).
+  - **Without one:** add a filament change at 0.8 mm (layer 4) on that plate
+    in Bambu Studio, or print the blue plate and gold logo separately from
+    `stl/` and glue them.
+- **Clip-in windows in translucent PETG** (all 10: windscreen, 2 corner, 6
+  side, rear door):
+  - Each pane pushes in **from the inside**. The plug fills the opening
+    flush with the outside (0.12 mm clearance), and a 1.2 mm flange stops it
+    on the inside face.
+  - **Small crush ribs** on the plug edges give a firm click-in. A dab of
+    clear glue makes it permanent.
+  - Panes print flat, flange down. Leave them out for open windows.
+- The rear roof hatch outline was replaced by the logo badge.
+
+## Earlier tweaks
 - **Roof line:** the front quarter of the roof now slopes down ~9° to the
   windscreen, like the real cab. The light bar sits on that slope. The front
   face rake is ~17°, and the side windows sit lower, as in the drawing.
@@ -84,20 +110,31 @@ The cab lifts off; the lower hull is sealed.
 | Clearance | 600 mm | 27 mm |
 
 ## Print files (`3mf/`)
-**`SHERP N1200 v0.4 - A1 project (3 plates, PLA + TPU).3mf`**: open it in
-Bambu Studio. Printer, process and filaments are already set.
+**`SHERP N1200 v0.5 - A1 project (5 plates, blue-gold-black, TPU, PETG).3mf`**:
+open it in Bambu Studio. Printer, process, filaments and colours are already
+set.
+
+| Slot | Filament |
+|---|---|
+| 1 | Bambu PLA Basic, **blue** |
+| 2 | Bambu TPU 95A HF, **black** (external spool) |
+| 3 | Bambu PLA Basic, **gold** |
+| 4 | Bambu PLA Basic, **black** |
+| 5 | Bambu PETG **Translucent** |
 
 | Plate | Filament | Parts |
 |---|---|---|
-| 1 Body | PLA (slot 1) | Hull tub (floor down), cab (roof down) |
-| 2 Details | PLA (slot 1) | Deck lid, 4 hubs, 4 caps, electronics tray, light bar, A/C, fridge, beacon, 2 seats |
-| 3 Tyres + gasket | **TPU 95A HF** (slot 2) | 4 tyres, rim gasket |
+| 1 Body | blue PLA | Hull tub (floor down), cab (roof down, tree supports for the sloped roof) |
+| 2 Details + logo badge | blue PLA + gold PLA (badge only) | Deck lid, logo badge, electronics tray, fridge, 2 seats |
+| 3 Wheels + roof gear | black PLA | 4 hubs, 4 caps, light bar, A/C, beacon |
+| 4 Tyres + gasket | black TPU 95A HF | 4 tyres, rim gasket |
+| 5 Windows | translucent PETG | 10 clip-in window panes |
 
-`SHERP N1200 v0.4 - ASSEMBLED view only.3mf` is for viewing only. Every
+`SHERP N1200 v0.5 - ASSEMBLED view only.3mf` is for viewing only. Every
 part is also in `stl/`.
 
 **Settings:**
-- 0.2 mm layers, no supports.
+- 0.2 mm layers. Supports only on the cab (already set).
 - **Hull: 5 walls + 5 bottom layers** so it's watertight.
 - Everything else: 4 walls, 10 % infill.
 - **TPU:** external spool (not the AMS lite), 3 walls, 10 % gyroid. The tyres
