@@ -939,9 +939,17 @@ def main():
 #   3 PETG windows
 # Body is 2 pieces: a solid hull with floor, seats, fridge and dummy winch
 # fused on, and the cab shell (windows clip in from the inside, then the cab
-# is glued down). Rims are one piece each with a peg into the hull.
+# is glued down). Wheels: one printed through-axle per axle line runs right
+# through the solid hull (57 mm of bearing), both rims push onto its D-shaped
+# ends - so each pair of wheels is locked square and can't lean or sag, and
+# the pair still rolls together like a real axle.
 # --------------------------------------------------------------------------
-RIM_PEG_R, RIM_PEG_L = 1.5, 6.0
+AX_R = 3.0          # axle radius (6 mm)
+AX_FLAT = 2.3       # D-flat distance from centre (on the -x side)
+AX_BORE_R = 3.3     # round bore through the hull: axle turns freely
+AX_SOCK = 12.0      # depth of the D-socket in each rim
+AX_FIT = 0.1        # rim socket clearance (snug push fit, dab of glue optional)
+AX_LEN = 2 * (WHEEL_Y0 + 0.5 + AX_SOCK - 0.5)
 # Shelf-model scale: None = as big as fits the 3 plates (1:22 fits); or set a
 # smaller scale, e.g. 28.0 for 1:28 (~147 mm long). Window/tyre fits scale too.
 STATIC_SCALE = None
@@ -957,16 +965,25 @@ def make_static_hull():
     for y in (12.0, -12.0):
         body = body + make_seat().translate([44.0, y, LID_Z1 - 0.05])
     body = body + make_dummy_winch().translate([82.0, 0, HULL_BOTTOM + 2.25])
-    # wheel peg holes
-    for x, sgn in motor_positions():
-        y0, y1 = sorted((sgn * (WHEEL_Y0 - RIM_PEG_L - 1.0), sgn * (WHEEL_Y0 + 1)))
-        body = body - cyl_y(y0, y1, x, AXLE_Z, RIM_PEG_R + 0.15, 24)
+    # through-bores for the two axles
+    for x in (-AXLE_X, AXLE_X):
+        body = body - cyl_y(-HULL_HALF - 5, HULL_HALF + 5, x, AXLE_Z, AX_BORE_R, 32)
     return body
+
+
+def _d_section(r, flat, y0, y1):
+    """D-section rod along y (axis at x=0, z=0), flat face on the -x side."""
+    return cyl_y(y0, y1, 0, 0, r, 48) - box(-r - 1, -flat, y0 - 1, y1 + 1, -r - 1, r + 1)
+
+
+def make_axle():
+    """Through-axle, centred on y=0, axis along y at x=z=0."""
+    return _d_section(AX_R, AX_FLAT, -AX_LEN / 2, AX_LEN / 2)
 
 
 def make_rim():
     """One-piece rim: keyed barrel + wheel disc + small inner lip the soft TPU
-    tyre stretches over, + peg that pushes into the hull. z=0 inner face."""
+    tyre stretches over, + D-socket for the through-axle. z=0 inner face."""
     w = TYRE_W
     rim = cyl_z(0, 0, 0, w, HUB_R, seg=96) + cyl_z(0, 0, 0, 0.8, HUB_R + 0.8, seg=96)
     for i in range(KEYS):
@@ -974,8 +991,9 @@ def make_rim():
                         HUB_FLANGE_T, w - 0.6).rotate([0, 0, 360.0 / KEYS * i])
     cap = make_cap() - cyl_z(0, 0, CAP_T - 0.01, 10, 50)          # disc only, no spigot
     rim = rim + cap.rotate([180, 0, 0]).translate([0, 0, w + CAP_T])
-    rim = rim + cyl_z(0, 0, -RIM_PEG_L, 0.01, RIM_PEG_R, seg=24)
-    return rim
+    sock = _d_section(AX_R + AX_FIT, AX_FLAT + AX_FIT, 0, AX_SOCK + 0.3).rotate([90, 0, 0])
+    sock = sock.translate([0, 0, -0.3 - sock.bounding_box()[2]])   # open at the inner face
+    return rim - sock
 
 
 def make_static_compact(dirs):
@@ -1004,6 +1022,7 @@ def make_static_compact(dirs):
                     [x, sgn * (WHEEL_Y0 + 0.5), AXLE_Z])
             asm["rim_%s%d" % (side, i)] = put(rim)
             asm["tyre_%s%d" % (side, i)] = put(tyre, HUB_FLANGE_T)
+        asm["axle_%d" % i] = make_axle().translate([x, 0, AXLE_Z])
     clash = sum((asm["cab"] ^ asm[k]).volume() for k in asm if k.startswith(("rim_", "tyre_"))) + \
         sum((asm["hull"] ^ asm[k]).volume() for k in asm if k.startswith("tyre_"))
     print("Static model clash check (should be ~0): %.2f mm3" % clash)
@@ -1014,6 +1033,7 @@ def make_static_compact(dirs):
         "rim": lay_flat(rim.rotate([180, 0, 0])), "tyre": lay_flat(tyre),
         "lightbar": lay_flat(make_lightbar()), "aircon": lay_flat(make_aircon()),
         "beacon": lay_flat(make_beacon()), "badge_plate": lay_flat(plate_b),
+        "axle": lay_flat(make_axle().rotate([0, -90, 0])),          # printed on its flat
         "badge_logo": logo.translate([0, 0, -BADGE_T]),
     }
 
@@ -1040,6 +1060,10 @@ def make_static_compact(dirs):
         items += [("Roof light bar", S["lightbar"], x2, 5, BLACK),
                   ("Roof aircon", S["aircon"], x2 + 12 * k + g, 5, BLACK),
                   ("Beacon", S["beacon"], x2 + 12 * k + g, 5 + 44 * k, BLACK)]
+        ay = 5 + 44 * k + S["beacon"].bounding_box()[4] - S["beacon"].bounding_box()[1] + g
+        items += [("Axle %s" % n, S["axle"], x2 + 12 * k + g + j * 12, ay, BLACK,
+                   {"brim_type": "outer_only", "brim_width": "3"})
+                  for j, n in enumerate(("front", "rear"))]
         p1 = place(items)
         td = S["tyre"].bounding_box()[3] - S["tyre"].bounding_box()[0]
         p2 = place([("Tyre %d" % (i + 1), S["tyre"], 5 + (i % 2) * (td + g), 5 + (i // 2) * (td + g), TPU_BLACK,

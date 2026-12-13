@@ -42,7 +42,7 @@ the shelf.
 
 | Plate | Filament | Parts |
 |---|---|---|
-| 1 Body + rims + roof parts | blue, black and gold PLA (**needs the AMS lite**) | Cab (roof down, tree supports), hull, 4 one-piece rims, logo badge, light bar, A/C, beacon |
+| 1 Body + rims + roof parts | blue, black and gold PLA (**needs the AMS lite**) | Cab (roof down, tree supports), hull, 4 one-piece rims, 2 axles, logo badge, light bar, A/C, beacon |
 | 2 Tyres | black soft TPU (75A) | 4 tyres |
 | 3 Windows | translucent PETG | 10 clip-in panes |
 
@@ -61,9 +61,16 @@ Why not one piece?
 - A one-piece body would have to bridge either the floor or the roof over a
   large hollow, which prints badly.
 
-**Rims are one piece each:** the hub and wheel disc are merged, with a peg
-that pushes (and glues) into the hull. The soft TPU tyre stretches over a
-small lip on the rim, then the 8 keys stop it spinning.
+**Rims are one piece each:** the hub and wheel disc are merged. The soft TPU
+tyre stretches over a small lip on the rim, then the 8 keys stop it spinning.
+
+**Wheels mount on two through-axles** (printed in black on plate 1, lying on
+their flat). Each 6 mm axle slides through a bore that runs right across the
+solid hull (57 mm of bearing), and a rim pushes onto each D-shaped end
+(11.5 mm deep socket). Both wheels of a pair sit on one rigid axle, so they
+stay square and can't lean or sag, and the pair still rolls together like a
+real axle. A dab of glue in the rim sockets makes it permanent. See
+`renders/static_axle_section.png`.
 
 **Size:** it fits at full 1:22 (187 mm long). To make it smaller, set
 `STATIC_SCALE = 28.0` (or any scale) in `generate.py` and run it again.
