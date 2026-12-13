@@ -1028,8 +1028,10 @@ def make_variant(static, dirs):
             [("Roof light bar", P["08_roof_light_bar"].rotate([0, 0, 90]), 8, 96, BLACK),
              ("Roof aircon", P["09_roof_aircon"].rotate([0, 0, 90]), 8, 112, BLACK),
              ("Beacon", P["10_beacon"], 60, 112, BLACK)])),
-        ("4 Tyres%s - black TPU 95A" % ("" if static else " + gasket"), place(
-            [("Tyre %d" % (i + 1), P["06_tyre_x4_TPU"], 30 + (i % 2) * 100, 6 + (i // 2) * 86, TPU_BLACK)
+        ("4 Tyres%s - black soft TPU (75A)" % ("" if static else " + gasket"), place(
+            [("Tyre %d" % (i + 1), P["06_tyre_x4_TPU"], 30 + (i % 2) * 100, 6 + (i // 2) * 86, TPU_BLACK,
+              {"wall_loops": "3", "sparse_infill_pattern": "gyroid",
+               "sparse_infill_density": "10%" if static else "20%"})
              for i in range(4)] +
             ([] if static else [("Gasket", P["04_gasket_TPU"], 8, 186, TPU_BLACK)]))),
         ("5 Windows - translucent PETG", place(pane_items)),

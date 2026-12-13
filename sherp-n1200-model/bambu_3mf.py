@@ -29,10 +29,16 @@ MACHINE = "Bambu Lab A1 0.4 nozzle"
 PROCESS = "0.20mm Standard @BBL A1"
 FILAMENTS = {  # slot -> (profile, colour)
     1: ("Bambu PLA Basic @BBL A1", "#1F5FBF"),        # blue body
-    2: ("Bambu TPU 95A HF @BBL A1", "#161616"),       # black tyres + gasket
+    2: ("Bambu TPU 90A @BBL A1", "#161616"),          # black tyres + gasket (soft TPU, e.g. 75A)
     3: ("Bambu PLA Basic @BBL A1", "#D4A017"),        # gold logo
     4: ("Bambu PLA Basic @BBL A1", "#161616"),        # black wheels / roof gear
     5: ("Bambu PETG Translucent @BBL A1", "#BCD8E8"), # clear windows
+}
+# per-slot tweaks on top of Bambu's profile (slot -> {key: value})
+FILAMENT_OVERRIDES = {
+    # very soft TPU (Shore ~75A): feed slowly and don't retract, or it buckles
+    2: {"filament_max_volumetric_speed": "1.8", "filament_retraction_length": "0",
+        "filament_settings_id": "Soft TPU (75A) - based on Bambu TPU 90A @BBL A1"},
 }
 DROP_KEYS = {"inherits", "from", "instantiation", "setting_id", "name",
              "type", "description", "base_id", "filament_id_for_ams"}
@@ -68,6 +74,12 @@ def project_config(overrides=None):
             vals.extend(v if isinstance(v, list) else [v])
         cfg[k] = vals
     cfg["filament_settings_id"] = [FILAMENTS[i][0] for i in sorted(FILAMENTS)]
+    for slot, kv in FILAMENT_OVERRIDES.items():
+        for k, v in kv.items():
+            if k == "filament_settings_id":
+                continue
+            if isinstance(cfg.get(k), list) and len(cfg[k]) >= slot:
+                cfg[k][slot - 1] = v
     cfg["filament_colour"] = [FILAMENTS[i][1] for i in sorted(FILAMENTS)]
     cfg["print_settings_id"] = PROCESS
     cfg["printer_settings_id"] = MACHINE

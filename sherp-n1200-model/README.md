@@ -133,7 +133,7 @@ set.
 | Slot | Filament |
 |---|---|
 | 1 | Bambu PLA Basic, **blue** |
-| 2 | Bambu TPU 95A HF, **black** (external spool) |
+| 2 | **Soft TPU (Shore ~75A), black**, external spool. Profile based on Bambu TPU 90A, with max flow 1.8 mm³/s and retraction off |
 | 3 | Bambu PLA Basic, **gold** |
 | 4 | Bambu PLA Basic, **black** |
 | 5 | Bambu PETG **Translucent** |
@@ -143,7 +143,7 @@ set.
 | 1 Body | blue PLA | Hull tub (floor down), cab (roof down, tree supports for the sloped roof) |
 | 2 Details + logo badge | blue PLA + gold PLA (badge only) | Deck lid, logo badge, electronics tray, fridge, 2 seats |
 | 3 Wheels + roof gear | black PLA | 4 hubs, 4 caps, light bar, A/C, beacon |
-| 4 Tyres + gasket | black TPU 95A HF | 4 tyres, rim gasket |
+| 4 Tyres (+ gasket on the RC version) | black soft TPU (75A) | 4 tyres: 3 walls, gyroid infill 20 % (RC) / 10 % (static) |
 | 5 Windows | translucent PETG | 10 clip-in window panes |
 
 The `ASSEMBLED view only` files are for viewing only. In the static version plate 2 has the dummy winch instead of the electronics tray, and plate 4 has no gasket. Every
@@ -153,8 +153,17 @@ part is also in `stl/`.
 - 0.2 mm layers. Supports only on the cab (already set).
 - **Hull: 5 walls + 5 bottom layers** so it's watertight.
 - Everything else: 4 walls, 10 % infill.
-- **TPU:** external spool (not the AMS lite), 3 walls, 10 % gyroid. The tyres
-  are closed shells, so they trap air and help it float.
+- **Soft TPU (75A) tyres:**
+  - Print from the external spool, never through the AMS lite.
+  - The project already slows it to 1.8 mm³/s with retraction off. If it
+    still buckles at the feeder, drop to ~1.2 mm³/s.
+  - Use the nozzle temperature printed on your spool's label (usually
+    220–230 °C).
+  - Dry the spool first if it has been open a while.
+  - The tyres are closed shells, so they trap air and help the RC version
+    float.
+  - If the softer tyres squash too much under the RC model's weight, raise
+    the tyre infill to 30 %.
 - **Waterproofing:** brush a coat of thin epoxy (or XTC-3D) on the inside of
   the hull and test it in the sink *before* fitting the electronics.
 
