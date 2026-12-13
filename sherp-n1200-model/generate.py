@@ -925,11 +925,205 @@ def main():
         os.makedirs(d)
     print("=== RC / AirLoom display unit ===")
     asm = make_variant(False, dirs)
-    print("=== STATIC display version ===")
-    make_variant(True, dirs)
+    print("=== STATIC shelf model (compact, 3 plates) ===")
+    make_static_compact(dirs)
     render(asm, dirs["renders"])
     compare_sheet(here, dirs["renders"])
     logo_preview(dirs["renders"])
+
+
+# --------------------------------------------------------------------------
+# STATIC shelf model - compact, 3 plates:
+#   1 body + rims + roof parts (blue / black / gold - AMS lite)
+#   2 soft TPU tyres
+#   3 PETG windows
+# Body is 2 pieces: a solid hull with floor, seats, fridge and dummy winch
+# fused on, and the cab shell (windows clip in from the inside, then the cab
+# is glued down). Rims are one piece each with a peg into the hull.
+# --------------------------------------------------------------------------
+RIM_PEG_R, RIM_PEG_L = 1.5, 6.0
+# Shelf-model scale: None = as big as fits the 3 plates (1:22 fits); or set a
+# smaller scale, e.g. 28.0 for 1:28 (~147 mm long). Window/tyre fits scale too.
+STATIC_SCALE = None
+
+
+def make_static_hull():
+    hull = make_hull(static=True)
+    solid = (HULL_OUTER ^ box(-120, 120, -60, 60, 0, RIM_Z)) - box(*WINCH_POCKET)
+    body = hull + solid
+    # floor (was the deck lid) and interior fused on top
+    body = body + box(-90.7, 90.7, -HULL_HALF + 0.3, HULL_HALF - 0.3, RIM_Z - 0.1, LID_Z1)
+    body = body + make_fridge().translate([FRIDGE_POS[0], FRIDGE_POS[1], LID_Z1 - 0.05])
+    for y in (12.0, -12.0):
+        body = body + make_seat().translate([44.0, y, LID_Z1 - 0.05])
+    body = body + make_dummy_winch().translate([82.0, 0, HULL_BOTTOM + 2.25])
+    # wheel peg holes
+    for x, sgn in motor_positions():
+        y0, y1 = sorted((sgn * (WHEEL_Y0 - RIM_PEG_L - 1.0), sgn * (WHEEL_Y0 + 1)))
+        body = body - cyl_y(y0, y1, x, AXLE_Z, RIM_PEG_R + 0.15, 24)
+    return body
+
+
+def make_rim():
+    """One-piece rim: keyed barrel + wheel disc + small inner lip the soft TPU
+    tyre stretches over, + peg that pushes into the hull. z=0 inner face."""
+    w = TYRE_W
+    rim = cyl_z(0, 0, 0, w, HUB_R, seg=96) + cyl_z(0, 0, 0, 0.8, HUB_R + 0.8, seg=96)
+    for i in range(KEYS):
+        rim = rim + box(HUB_R - 0.5, HUB_R + KEY_H, -KEY_W / 2, KEY_W / 2,
+                        HUB_FLANGE_T, w - 0.6).rotate([0, 0, 360.0 / KEYS * i])
+    cap = make_cap() - cyl_z(0, 0, CAP_T - 0.01, 10, 50)          # disc only, no spigot
+    rim = rim + cap.rotate([180, 0, 0]).translate([0, 0, w + CAP_T])
+    rim = rim + cyl_z(0, 0, -RIM_PEG_L, 0.01, RIM_PEG_R, seg=24)
+    return rim
+
+
+def make_static_compact(dirs):
+    stl_dir = os.path.join(dirs["stl"], "static")
+    os.makedirs(stl_dir, exist_ok=True)
+    tag = "STATIC shelf model"
+    hull = make_static_hull()
+    cab = make_cab(static=True)
+    rim, tyre = make_rim(), make_tyre()
+    plate_b, logo = make_badge()
+    panes = [(n, k, make_pane(pts)) for n, k, pts in window_list()]
+
+    # assembly (for the preview / view-only file)
+    asm = {"hull": hull, "cab": cab,
+           "lightbar": make_lightbar().rotate([0, BATTER_DEG, 0]).translate([RACK_X, 0, roof_z(RACK_X) - 0.2]),
+           "aircon": make_aircon().translate([6.0, 0, ROOF_Z]),
+           "beacon": make_beacon().translate([REAR_DUCT_X, DUCT_POD_Y - 1.5, ROOF_Z]),
+           "badge_plate": plate_b.translate([BADGE_POS[0], BADGE_POS[1], ROOF_Z - BADGE_T]),
+           "badge_logo": logo.translate([BADGE_POS[0], BADGE_POS[1], ROOF_Z - BADGE_T])}
+    for name, kind, pane in panes:
+        asm["pane_" + name] = pane.transform(_frame(kind))
+    for i, x in enumerate((-AXLE_X, AXLE_X)):
+        for side, sgn, rot in (("l", 1, -90), ("r", -1, 90)):
+            def put(m, z_off=0.0):
+                return m.translate([0, 0, z_off]).rotate([rot, 0, 0]).translate(
+                    [x, sgn * (WHEEL_Y0 + 0.5), AXLE_Z])
+            asm["rim_%s%d" % (side, i)] = put(rim)
+            asm["tyre_%s%d" % (side, i)] = put(tyre, HUB_FLANGE_T)
+    clash = sum((asm["cab"] ^ asm[k]).volume() for k in asm if k.startswith(("rim_", "tyre_"))) + \
+        sum((asm["hull"] ^ asm[k]).volume() for k in asm if k.startswith("tyre_"))
+    print("Static model clash check (should be ~0): %.2f mm3" % clash)
+
+    BLUE, TPU_BLACK, GOLD, BLACK, PETG = 1, 2, 3, 4, 5
+    flat = {
+        "hull": lay_flat(hull), "cab": lay_flat(cab, flip=True),
+        "rim": lay_flat(rim.rotate([180, 0, 0])), "tyre": lay_flat(tyre),
+        "lightbar": lay_flat(make_lightbar()), "aircon": lay_flat(make_aircon()),
+        "beacon": lay_flat(make_beacon()), "badge_plate": lay_flat(plate_b),
+        "badge_logo": logo.translate([0, 0, -BADGE_T]),
+    }
+
+    def plates_at(k):
+        """All three plates at uniform scale factor k (1.0 = 1:22)."""
+        S = {n: m.scale([k, k, k]) for n, m in flat.items()}
+        bp = S["badge_plate"]
+        bx0 = bp.bounding_box()[0]
+        badge = [("Badge plate (blue)", bp, BLUE),
+                 ("Sherp Australia logo (gold)",
+                  S["badge_logo"].translate([-(bx0 + BADGE[0] * k / 2), 0, BADGE_T * k]), GOLD)]
+        g = 4.0
+        hb, cb = S["hull"].bounding_box(), S["cab"].bounding_box()
+        hy = 5 + (cb[4] - cb[1]) + g
+        rd = S["rim"].bounding_box()[3] - S["rim"].bounding_box()[0]
+        ry = hy + (hb[4] - hb[1]) + g
+        items = [("Cab (roof down)", S["cab"], 5, 5, BLUE,
+                  {"enable_support": "1", "support_type": "tree(auto)", "support_on_build_plate_only": "1"}),
+                 ("Hull + floor + interior", S["hull"], 5, hy, BLUE)]
+        items += [("Rim %d" % (i + 1), S["rim"], 5 + i * (rd + g), ry, BLACK) for i in range(4)]
+        x = 5 + 4 * (rd + g)
+        items += [("Sherp Australia logo badge", union([q for _, q, _ in badge]), x, ry, BLUE, {"__parts__": badge})]
+        x2 = (cb[3] - cb[0]) + 5 + g
+        items += [("Roof light bar", S["lightbar"], x2, 5, BLACK),
+                  ("Roof aircon", S["aircon"], x2 + 12 * k + g, 5, BLACK),
+                  ("Beacon", S["beacon"], x2 + 12 * k + g, 5 + 44 * k, BLACK)]
+        p1 = place(items)
+        td = S["tyre"].bounding_box()[3] - S["tyre"].bounding_box()[0]
+        p2 = place([("Tyre %d" % (i + 1), S["tyre"], 5 + (i % 2) * (td + g), 5 + (i // 2) * (td + g), TPU_BLACK,
+                     {"wall_loops": "3", "sparse_infill_pattern": "gyroid", "sparse_infill_density": "10%"})
+                    for i in range(4)])
+        pane_items, px, py, rowh = [], 5.0, 5.0, 0.0
+        for name, kind, pane in panes:
+            m = lay_flat(pane).scale([k, k, k])
+            b = m.bounding_box()
+            w_, h_ = b[3] - b[0], b[4] - b[1]
+            if px + w_ > BED - 5:
+                px, py, rowh = 5.0, py + rowh + g, 0.0
+            pane_items.append((name, m, px, py, PETG))
+            px, rowh = px + w_ + g, max(rowh, h_)
+        p3 = place(pane_items)
+        return S, [("1 Body + rims + roof parts - blue, black, gold PLA (AMS)", p1),
+                   ("2 Tyres - black soft TPU (75A)", p2),
+                   ("3 Windows - translucent PETG", p3)]
+
+    k, last = (22.0 / STATIC_SCALE if STATIC_SCALE else 1.0), None
+    while k > 0.6:
+        try:
+            S, plates = plates_at(k)
+            break
+        except AssertionError as e:
+            last = e
+            k = round(k - 0.01, 3)
+    else:
+        raise SystemExit("static plates never fitted: %s" % last)
+    scale_label = 22.0 / k
+    L = (hull.bounding_box()[3] - hull.bounding_box()[0]) * k
+    print("Static model scale factor %.2f -> about 1:%.0f, %.0f mm long" % (k, scale_label, L))
+    for n, m in S.items():
+        to_trimesh(m).export(os.path.join(stl_dir, "S_%s.stl" % n))
+    for name, kind, pane in panes:
+        to_trimesh(lay_flat(pane).scale([k, k, k])).export(
+            os.path.join(stl_dir, "S_window_%s.stl" % name.replace(" ", "_")))
+    proj = "SHERP N1200 %s %s 1-%.0f - A1 project (3 plates).3mf" % (VERSION, tag, scale_label)
+    bambu_3mf.write_project(os.path.join(dirs["3mf"], proj), plates, "SHERP N1200 %s %s" % (VERSION, tag))
+    print("3MF project:", proj)
+    view = union(list(asm.values())).scale([k, k, k])
+    vb = view.bounding_box()
+    view = view.translate([128 - (vb[0] + vb[3]) / 2, 128 - (vb[1] + vb[4]) / 2, -vb[2]])
+    bambu_3mf.write_project(os.path.join(dirs["3mf"], "SHERP N1200 %s %s - ASSEMBLED view only.3mf" % (VERSION, tag)),
+                            [("Assembled - view only", [("SHERP N1200 shelf model", view, 1)])], "view")
+    plate_layout_png(os.path.join(dirs["3mf"], proj), 1,
+                     os.path.join(dirs["renders"], "static_plate1_layout.png"),
+                     "Static shelf model - plate 1 on the A1 bed (256 x 256)")
+    return asm, k
+
+
+def plate_layout_png(path_3mf, plate_no, out_png, title):
+    """Top-down picture of one plate, read back from the written project file."""
+    import re
+    import zipfile
+    import xml.etree.ElementTree as ET
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.collections import PolyCollection
+    z = zipfile.ZipFile(path_3mf)
+    ns = {"m": "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"}
+    root = ET.fromstring(z.read("3D/3dmodel.model"))
+    objs = {o.get("id"): o for o in root.find("m:resources", ns)}
+    ms = z.read("Metadata/model_settings.config").decode()
+    ext = {pid: int(e) for pid, e in re.findall(
+        r'<part id="(\d+)" subtype="normal_part">\s*<metadata key="name" value="[^"]*"/>\s*'
+        r'<metadata key="matrix" value="[^"]*"/>\s*<metadata key="extruder" value="(\d+)"/>', ms)}
+    col = {1: "#1f5fbf", 2: "#161616", 3: "#d4a017", 4: "#161616", 5: "#bcd8e8"}
+    plate = re.search(r'plater_id" value="%d".*?</plate>' % plate_no, ms, re.S).group(0)
+    fig, ax = plt.subplots(figsize=(7, 7), dpi=110)
+    ax.add_patch(plt.Rectangle((0, 0), BED, BED, fill=False, lw=2, ec="k"))
+    for oid in re.findall(r'object_id" value="(\d+)"', plate):
+        for c in objs[oid].find("m:components", ns):
+            mesh = objs[c.get("objectid")].find("m:mesh", ns)
+            v = np.array([[float(x.get("x")), float(x.get("y"))] for x in mesh.find("m:vertices", ns)])
+            t = np.array([[int(x.get(k)) for k in ("v1", "v2", "v3")] for x in mesh.find("m:triangles", ns)])
+            ax.add_collection(PolyCollection(v[t], facecolors=col[ext[c.get("objectid")]], edgecolors="none"))
+    ax.set_xlim(-5, BED + 5)
+    ax.set_ylim(-5, BED + 5)
+    ax.set_aspect("equal")
+    ax.set_title(title)
+    fig.savefig(out_png, bbox_inches="tight")
+    plt.close(fig)
 
 
 def make_variant(static, dirs):

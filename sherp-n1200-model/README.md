@@ -23,7 +23,7 @@ The cab lifts off; the lower hull is sealed.
 Every run of `generate.py` writes both, with the same body, colours, logo,
 windows and tyres:
 
-| | **RC / AirLoom display unit** | **Static display version** |
+| | **RC / AirLoom display unit** | **Static shelf model** (see below) |
 |---|---|---|
 | Project file | `3mf/SHERP N1200 v0.5 RC-AirLoom - A1 project (...).3mf` | `3mf/SHERP N1200 v0.5 STATIC display - A1 project (...).3mf` |
 | STL parts | `stl/rc/` | `stl/static/` |
@@ -34,6 +34,39 @@ windows and tyres:
 | Winch | EY RC metal winch, driven | **Printed dummy winch** (or glue the EY RC winch in as a static detail) |
 | Electronics | ESP32-S3, motors, lights, winch (see below) | None |
 | Weight | ~562 g all-up, floats | ~368 g printed |
+
+## Static shelf model: 3 plates
+`3mf/SHERP N1200 v0.5 STATIC shelf model 1-22 - A1 project (3 plates).3mf`
+(STLs in `stl/static/`). There are no electronics at all: it's a model for
+the shelf.
+
+| Plate | Filament | Parts |
+|---|---|---|
+| 1 Body + rims + roof parts | blue, black and gold PLA (**needs the AMS lite**) | Cab (roof down, tree supports), hull, 4 one-piece rims, logo badge, light bar, A/C, beacon |
+| 2 Tyres | black soft TPU (75A) | 4 tyres |
+| 3 Windows | translucent PETG | 10 clip-in panes |
+
+![plate 1](renders/static_plate1_layout.png)
+
+**The body is 2 pieces** (on purpose):
+1. **Hull + floor + seats + fridge + dummy winch** in one solid part,
+   printed floor-down.
+2. **Cab shell**, printed roof-down.
+
+Clip the window panes in from the inside, then glue the cab onto the hull.
+
+Why not one piece?
+- With the cab closed underneath, there'd be no way to fit the windows
+  from the inside.
+- A one-piece body would have to bridge either the floor or the roof over a
+  large hollow, which prints badly.
+
+**Rims are one piece each:** the hub and wheel disc are merged, with a peg
+that pushes (and glues) into the hull. The soft TPU tyre stretches over a
+small lip on the rim, then the 8 keys stop it spinning.
+
+**Size:** it fits at full 1:22 (187 mm long). To make it smaller, set
+`STATIC_SCALE = 28.0` (or any scale) in `generate.py` and run it again.
 
 ## What's new in v0.5 (colours, logo, windows)
 - **Colours:** blue body and interior, black wheels (TPU tyres plus black
