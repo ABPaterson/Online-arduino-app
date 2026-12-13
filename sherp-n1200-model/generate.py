@@ -252,7 +252,9 @@ def motor_positions():
             yield x, s
 
 
-def make_hull():
+def make_hull(static=False):
+    """static=True: display-only hull - no motors, seals, battery or electronics;
+    wheels screw on with M3 screws into solid bosses."""
     inner = side_prism_cs(HULL_INNER_CS, -HULL_HALF + HULL_WALL, HULL_HALF - HULL_WALL)
     tub = HULL_OUTER - inner
     add = []
@@ -264,11 +266,16 @@ def make_hull():
     # lid bolt bosses (merged into the walls)
     for x in (-BOLT_X, BOLT_X):
         for y in (-BOLT_Y, BOLT_Y):
-            add.append(cyl_z(x, y, HULL_BOTTOM + 0.5, RIM_Z, 3.5))
+            if not static:
+                add.append(cyl_z(x, y, HULL_BOTTOM + 0.5, RIM_Z, 3.5))
     # motor mounts: outside spacer boss, inside cradle
     for x, s in motor_positions():
         y_out0, y_out1 = sorted((s * (HULL_HALF - 0.2), s * WHEEL_Y0))
         add.append(cyl_y(y_out0, y_out1, x, AXLE_Z, 6.0))
+        if static:                        # solid screw boss for an M3 x 30 wheel screw
+            yb0, yb1 = sorted((s * 20.5, s * (HULL_HALF - HULL_WALL + 0.1)))
+            add.append(cyl_y(yb0, yb1, x, AXLE_Z, 4.5))
+            continue
         yi0, yi1 = sorted((s * 3.0, s * (HULL_HALF - HULL_WALL + 0.1)))
         cradle = box(x - N20_W / 2 - 1.4, x + N20_W / 2 + 1.4, yi0, yi1, HULL_BOTTOM + 1, AXLE_Z + 2.0)
         cradle = cradle - box(x - N20_W / 2 - 0.1, x + N20_W / 2 + 0.1, yi0 - 1, yi1 + 1,
@@ -283,17 +290,24 @@ def make_hull():
     add.append(box(WINCH_POCKET[0], 93.5, -22.6, 22.6, HULL_BOTTOM, HULL_BOTTOM + 2.3))
     add.append(box(-93.0, -88.0, -24.0, 24.0, 33.0, 38.0))
     # ledges that carry the electronics tray above the battery
-    for s in (-1, 1):
+    for s in (() if static else (-1, 1)):
         y0, y1 = sorted((s * (HULL_HALF - HULL_WALL + 0.1), s * (HULL_HALF - HULL_WALL - 1.6)))
         add.append(box(-36.0, 36.0, y0, y1, 47.0, 48.6))
     # battery corral
-    add.append(box(-34.0, 30.0, -18.6, 18.6, HULL_BOTTOM + 1, HULL_BOTTOM + 7) -
-               box(-32.6, 28.6, -17.2, 17.2, HULL_BOTTOM, HULL_BOTTOM + 8))
-    # boss for the power button nut
-    add.append(cyl_z(-66.0, 0.0, HULL_BOTTOM + 0.5, HULL_BOTTOM + 4.0, 10.0))
+    if not static:
+        add.append(box(-34.0, 30.0, -18.6, 18.6, HULL_BOTTOM + 1, HULL_BOTTOM + 7) -
+                   box(-32.6, 28.6, -17.2, 17.2, HULL_BOTTOM, HULL_BOTTOM + 8))
+        # boss for the power button nut
+        add.append(cyl_z(-66.0, 0.0, HULL_BOTTOM + 0.5, HULL_BOTTOM + 4.0, 10.0))
     hull = tub + union(add)
 
     cut = []
+    if static:
+        for x, s in motor_positions():
+            y0, y1 = sorted((s * 21.5, s * (WHEEL_Y0 + 1)))
+            cut.append(cyl_y(y0, y1, x, AXLE_Z, 1.25, 20))          # M3 self-tap pilot
+        cut.append(box(*WINCH_POCKET))
+        return hull - union(cut)
     for x in (-BOLT_X, BOLT_X):
         for y in (-BOLT_Y, BOLT_Y):
             cut.append(cyl_z(x, y, HULL_BOTTOM - 1, RIM_Z + 1, 1.7, seg=20))
@@ -325,9 +339,11 @@ def make_gasket():
     return g
 
 
-def make_lid():
-    """Deck lid / cab floor, modelled in place (z 65..67)."""
+def make_lid(static=False):
+    """Deck lid / cab floor, modelled in place (z 65..67). Static: plain floor."""
     lid = box(-90.7, 90.7, -HULL_HALF + 0.3, HULL_HALF - 0.3, LID_Z0, LID_Z1)
+    if static:
+        return lid
     for x in (-BOLT_X, BOLT_X):
         for y in (-BOLT_Y, BOLT_Y):
             lid = lid + cyl_z(x, y, LID_Z1 - 0.1, LID_Z1 + 6.0, 3.0)
@@ -563,16 +579,18 @@ def make_badge():
     return plate, logo
 
 
-def make_cab():
+def make_cab(static=False):
+    """static=True: no wiring conduits or wire holes (light bezels stay as detail)."""
     cab = cab_outer() - cab_inner()
     add = []
-    for front in (True, False):
+    for front in (() if static else (True, False)):
         for s in (-1, 1):
             add.append(capsule_chain(conduit_path(front, s), DUCT_OR) ^ cab_outer())
-    cab = cab + union(add)
+    if add:
+        cab = cab + union(add)
 
     cut = []
-    for front in (True, False):
+    for front in (() if static else (True, False)):
         for s in (-1, 1):
             cut.append(capsule_chain(conduit_path(front, s), DUCT_IR, 16))
     # all windows (side, windscreen, corner, rear door) - see window_list()
@@ -588,11 +606,13 @@ def make_cab():
         fx = front_x(LIGHT_Z)
         cut.append(side_prism(on_face(LIGHT_Z - 2.2, LIGHT_Z + 2.2, 0.5, 5), y - 3.0, y + 3.0))
         cut.append(side_prism(on_face(LIGHT_Z - 0.8, LIGHT_Z + 0.8, 0.5 + LED_POCKET[2], 5), y - 1.2, y + 1.2))
-        cut.append(cyl_x(front_duct_x(LIGHT_Z), fx, y, LIGHT_Z, WIRE_R, 16))
+        if not static:
+            cut.append(cyl_x(front_duct_x(LIGHT_Z), fx, y, LIGHT_Z, WIRE_R, 16))
         for z, h, w in ((LIGHT_Z, 3.5, 2.5), (WORKLIGHT_Z, 2.5, 3.5)):
             cut.append(box(-96.0, -90.5, y - w, y + w, z - h, z + h))
             cut.append(box(-96.0, -90.5 + LED_POCKET[2], y - 1.2, y + 1.2, z - 1.0, z + 1.0))
-            cut.append(cyl_x(-92.0, REAR_DUCT_X, y, z, WIRE_R, 16))
+            if not static:
+                cut.append(cyl_x(-92.0, REAR_DUCT_X, y, z, WIRE_R, 16))
     # front door outline (0.6 mm groove)
     for z in (NOSE[1] + 1.0, 120.2):
         cut.append(side_prism(on_face(z - 0.4, z + 0.4, 0.6, 3), -22.0, 22.0))
@@ -625,7 +645,9 @@ TYRE_OD_R = TYRE_R - 0.3
 TYRE_LEN = TYRE_W - HUB_FLANGE_T
 
 
-def make_hub():
+def make_hub(static=False):
+    """static=True: round bore for an M3 x 30 screw into the hull boss, head
+    hidden under the cap."""
     w = TYRE_W
     hub = cyl_z(0, 0, 0, HUB_FLANGE_T, HUB_FLANGE_R, seg=96) + cyl_z(0, 0, 0, w, HUB_R, seg=96)
     for i in range(KEYS):
@@ -635,6 +657,9 @@ def make_hub():
     for i in range(6):
         a = math.radians(60 * i + 30)
         hub = hub - cyl_z(8.0 * math.cos(a), 8.0 * math.sin(a), 3.0, w + 1, 2.6, seg=24)
+    if static:
+        hub = hub - cyl_z(0, 0, -1, w + 1, 1.7, seg=24)
+        return hub - cyl_z(0, 0, w - SPIGOT_H - 2.6, w + 1, 3.1, seg=32)
     # N20 D-shaft bore (3 mm, flat at 2.5): press fit, a drop of CA to finish
     bore = cyl_z(0, 0, -1, 12.0, 1.55, seg=32) ^ box(-2, 1.05, -2, 2, -2, 13)
     hub = hub - bore
@@ -730,6 +755,22 @@ def make_beacon():
     b = cyl_z(0, 0, 0, 2.0, 3.6, seg=40) + cyl_z(0, 0, 2.0, 5.5, 2.8, seg=40)
     b = b - box(-1.2, 1.2, -0.8, 0.8, 5.5 - LED_POCKET[2], 6)
     return b - cyl_z(0, 0, -1, 6, 0.8, seg=12)
+
+
+def make_dummy_winch():
+    """Printed stand-in for the EY RC winch (static display): ~38 x 16 x 15 mm.
+    Local: x forward, y across, base on z=0, front face at x=+8."""
+    w = box(-8, 4, -12, 12, 0, 10)                                   # gearbox/control box
+    for s in (-1, 1):                                                 # motor + brake end bells
+        y0, y1 = sorted((s * 12, s * 19))
+        w = w + cyl_y(y0, y1, -1.5, 7.0, 6.5, 40)
+    w = w + cyl_y(-12, 12, 2.5, 6.0, 5.0, 40)                         # rope drum
+    for i in range(7):                                                # rope wraps
+        y = -10.5 + i * 3.5
+        w = w + cyl_y(y, y + 1.6, 2.5, 6.0, 5.6, 32)
+    w = w + box(6.5, 8.5, -9, 9, 2.0, 10.0) - box(6.0, 9.0, -4.5, 4.5, 4.5, 7.5)   # fairlead
+    w = w + box(8.5, 11.0, -1.5, 1.5, 5.0, 7.0)                       # hook
+    return w ^ box(-20, 20, -20, 20, 0, 16)
 
 
 def make_fridge():
@@ -833,9 +874,9 @@ def place(parts_xy):
     return out
 
 
-def build():
-    parts = dict(hull=make_hull(), cab=make_cab(), lid=make_lid(), gasket=make_gasket(),
-                 hub=make_hub(), tyre=make_tyre(), cap=make_cap(), rack=make_lightbar(),
+def build(static=False):
+    parts = dict(hull=make_hull(static), cab=make_cab(static), lid=make_lid(static), gasket=make_gasket(),
+                 hub=make_hub(static), tyre=make_tyre(), cap=make_cap(), rack=make_lightbar(),
                  aircon=make_aircon(), beacon=make_beacon(), fridge=make_fridge(),
                  seat=make_seat(), tray=make_tray())
     parts["badge_plate"], parts["badge_logo"] = make_badge()
@@ -851,6 +892,7 @@ def build():
         "seat_l": p["seat"].translate([44.0, 12.0, LID_Z1]),
         "seat_r": p["seat"].translate([44.0, -12.0, LID_Z1]),
         "tray": p["tray"].translate([0, 0, 48.6]),
+        "winch": make_dummy_winch().translate([82.0, 0, HULL_BOTTOM + 2.3]),
         "badge_plate": p["badge_plate"].translate([BADGE_POS[0], BADGE_POS[1], ROOF_Z - BADGE_T]),
         "badge_logo": p["badge_logo"].translate([BADGE_POS[0], BADGE_POS[1], ROOF_Z - BADGE_T]),
     }
@@ -865,23 +907,41 @@ def build():
             asm["hub_%s%d" % (side, i)] = put(p["hub"])
             asm["tyre_%s%d" % (side, i)] = put(p["tyre"], HUB_FLANGE_T)
             asm["cap_%s%d" % (side, i)] = put(cap_out, TYRE_W)
+    if static:
+        for k in ("gasket", "tray"):
+            asm.pop(k)
+        parts["winch"] = make_dummy_winch()
+    else:
+        asm.pop("winch")                   # the real EY RC winch goes here
     return parts, asm
 
 
 def main():
+    import shutil
     here = os.path.dirname(os.path.abspath(__file__))
     dirs = {k: os.path.join(here, k) for k in ("stl", "3mf", "renders")}
     for d in dirs.values():
-        os.makedirs(d, exist_ok=True)
-        for f in os.listdir(d):
-            os.remove(os.path.join(d, f))
+        shutil.rmtree(d, ignore_errors=True)
+        os.makedirs(d)
+    print("=== RC / AirLoom display unit ===")
+    asm = make_variant(False, dirs)
+    print("=== STATIC display version ===")
+    make_variant(True, dirs)
+    render(asm, dirs["renders"])
+    compare_sheet(here, dirs["renders"])
+    logo_preview(dirs["renders"])
 
-    p, asm = build()
+
+def make_variant(static, dirs):
+    tag = "STATIC display" if static else "RC-AirLoom"
+    stl_dir = os.path.join(dirs["stl"], "static" if static else "rc")
+    os.makedirs(stl_dir, exist_ok=True)
+    p, asm = build(static)
     assembled = union(list(asm.values()))
     bb = assembled.bounding_box()
     print("Assembled size (mm): L %.1f  W %.1f  H %.1f" % (bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]))
 
-    # --- float check ----------------------------------------------------
+    # --- float check (RC version only) -----------------------------------
     pm = {
         "hull": printed_mass(p["hull"], PLA, 2.0), "cab": printed_mass(p["cab"], PLA),
         "lid": printed_mass(p["lid"], PLA), "gasket": printed_mass(p["gasket"], TPU),
@@ -890,15 +950,16 @@ def main():
         "roof + interior": sum(printed_mass(p[k], PLA) for k in ("rack", "aircon", "beacon", "fridge", "tray"))
         + 2 * printed_mass(p["seat"], PLA),
     }
-    total = sum(pm.values()) + sum(HARDWARE_G.values())
+    total = sum(pm.values()) + (0 if static else sum(HARDWARE_G.values()))
     buoy = union([HULL_OUTER ^ box(-200, 200, -200, 200, -10, RIM_Z)] +
                  [asm[k] for k in asm if k.startswith(("hub_", "tyre_", "cap_"))]) - box(*WINCH_POCKET)
-    wl = float_check(total, buoy)
-    print("Mass: printed %.0f g + hardware %d g = %.0f g" % (sum(pm.values()), sum(HARDWARE_G.values()), total))
-    for k, v in pm.items():
-        print("   %-16s %5.0f g" % (k, v))
-    print("Waterline z = %.1f mm -> freeboard to the gasket %.1f mm (%.0f mm real)" %
-          (wl, RIM_Z - wl, (RIM_Z - wl) * SCALE))
+    if static:
+        print("Printed mass about %.0f g (no electronics)" % (total - pm["gasket"] - printed_mass(p["tray"], PLA)))
+    else:
+        wl = float_check(total, buoy)
+        print("Mass: printed %.0f g + hardware %d g = %.0f g" % (sum(pm.values()), sum(HARDWARE_G.values()), total))
+        print("Waterline z = %.1f mm -> freeboard to the gasket %.1f mm (%.0f mm real)" %
+              (wl, RIM_Z - wl, (RIM_Z - wl) * SCALE))
 
     # --- printable parts ------------------------------------------------
     parts = {
@@ -920,13 +981,17 @@ def main():
     }
     for name, kind, pane in p["panes"]:
         parts["16_window_" + name.replace(" ", "_") + "_PETG"] = lay_flat(pane)
+    if static:
+        parts.pop("04_gasket_TPU")
+        parts.pop("13_electronics_tray")
+        parts["17_dummy_winch"] = lay_flat(p["winch"])
     for name, m in parts.items():
         tm = to_trimesh(m)
         b = m.bounding_box()
-        tm.export(os.path.join(dirs["stl"], name + ".stl"))
+        tm.export(os.path.join(stl_dir, name + ".stl"))
         print("%-32s %6.1f x %6.1f x %6.1f  ok=%s" % (name, b[3] - b[0], b[4] - b[1], b[5] - b[2],
                                                     tm.is_watertight and m.status() == mf.Error.NoError))
-    to_trimesh(assembled).export(os.path.join(dirs["stl"], "00_assembled_preview_DO_NOT_PRINT.stl"))
+    to_trimesh(assembled).export(os.path.join(stl_dir, "00_assembled_preview_DO_NOT_PRINT.stl"))
 
     P = parts
     BLUE, TPU_BLACK, GOLD, BLACK, PETG = 1, 2, 3, 4, 5
@@ -952,7 +1017,8 @@ def main():
             [("Deck lid", P["03_deck_lid"], 8, 6, BLUE),
              ("Sherp Australia logo badge", union([q for _, q, _ in badge_parts]), 8, 70, BLUE,
               {"__parts__": badge_parts}),
-             ("Electronics tray", P["13_electronics_tray"], 84, 70, BLUE),
+             (("Dummy winch", P["17_dummy_winch"], 84, 70, BLUE) if static else
+              ("Electronics tray", P["13_electronics_tray"], 84, 70, BLUE)),
              ("Fridge", P["11_fridge"], 165, 70, BLUE),
              ("Seat 1", P["12_seat_x2"], 205, 70, BLUE),
              ("Seat 2", P["12_seat_x2"], 225, 70, BLUE)])),
@@ -962,22 +1028,20 @@ def main():
             [("Roof light bar", P["08_roof_light_bar"].rotate([0, 0, 90]), 8, 96, BLACK),
              ("Roof aircon", P["09_roof_aircon"].rotate([0, 0, 90]), 8, 112, BLACK),
              ("Beacon", P["10_beacon"], 60, 112, BLACK)])),
-        ("4 Tyres + gasket - black TPU 95A", place(
+        ("4 Tyres%s - black TPU 95A" % ("" if static else " + gasket"), place(
             [("Tyre %d" % (i + 1), P["06_tyre_x4_TPU"], 30 + (i % 2) * 100, 6 + (i // 2) * 86, TPU_BLACK)
              for i in range(4)] +
-            [("Gasket", P["04_gasket_TPU"], 8, 186, TPU_BLACK)])),
+            ([] if static else [("Gasket", P["04_gasket_TPU"], 8, 186, TPU_BLACK)]))),
         ("5 Windows - translucent PETG", place(pane_items)),
     ]
-    proj = "SHERP N1200 %s - A1 project (5 plates, blue-gold-black, TPU, PETG).3mf" % VERSION
-    bambu_3mf.write_project(os.path.join(dirs["3mf"], proj), plates, "SHERP N1200 %s" % VERSION)
+    proj = "SHERP N1200 %s %s - A1 project (5 plates, blue-gold-black, TPU, PETG).3mf" % (VERSION, tag)
+    bambu_3mf.write_project(os.path.join(dirs["3mf"], proj), plates, "SHERP N1200 %s %s" % (VERSION, tag))
     print("3MF project:", proj, "(Bambu profiles included: %s)" % bambu_3mf.profiles_available())
     view = assembled.translate([128 - (bb[0] + bb[3]) / 2, 128 - (bb[1] + bb[4]) / 2, -bb[2]])
-    bambu_3mf.write_project(os.path.join(dirs["3mf"], "SHERP N1200 %s - ASSEMBLED view only.3mf" % VERSION),
+    bambu_3mf.write_project(os.path.join(dirs["3mf"], "SHERP N1200 %s %s - ASSEMBLED view only.3mf" % (VERSION, tag)),
                             [("Assembled - view only", [("SHERP N1200 assembled", view, 1)])],
-                            "SHERP N1200 %s assembled" % VERSION)
-    render(asm, dirs["renders"])
-    compare_sheet(here, dirs["renders"])
-    logo_preview(dirs["renders"])
+                            "SHERP N1200 %s %s assembled" % (VERSION, tag))
+    return asm
 
 
 def logo_preview(out_png):

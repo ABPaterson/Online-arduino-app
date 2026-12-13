@@ -19,6 +19,22 @@ The cab lifts off; the lower hull is sealed.
 | ![exploded](renders/exploded_cab_off.png) | ![cutaway](renders/cutaway.png) |
 | ![logo](renders/logo_badge_top.png) | |
 
+## Two versions, one design
+Every run of `generate.py` writes both, with the same body, colours, logo,
+windows and tyres:
+
+| | **RC / AirLoom display unit** | **Static display version** |
+|---|---|---|
+| Project file | `3mf/SHERP N1200 v0.5 RC-AirLoom - A1 project (...).3mf` | `3mf/SHERP N1200 v0.5 STATIC display - A1 project (...).3mf` |
+| STL parts | `stl/rc/` | `stl/static/` |
+| Hull | Sealed tub: motor cradles, O-ring shaft seals, battery corral, electronics tray ledges, power button, lid screw bosses | Simple shell, with solid bosses for the wheel screws |
+| Cab | Wiring conduits and LED wire holes | No conduits or wire holes (light bezels kept as detail) |
+| Cab fixing | Lid + TPU gasket + 4 × M3 × 40 from underneath (lift-off) | Lid and cab simply **glued** onto the hull |
+| Wheels | Hubs press onto the N20 motor D-shafts | Hubs fixed with **M3 × 30** screws (heads hidden under the caps) |
+| Winch | EY RC metal winch, driven | **Printed dummy winch** (or glue the EY RC winch in as a static detail) |
+| Electronics | ESP32-S3, motors, lights, winch (see below) | None |
+| Weight | ~562 g all-up, floats | ~368 g printed |
+
 ## What's new in v0.5 (colours, logo, windows)
 - **Colours:** blue body and interior, black wheels (TPU tyres plus black
   hubs and caps), black light bar and A/C.
@@ -110,7 +126,7 @@ The cab lifts off; the lower hull is sealed.
 | Clearance | 600 mm | 27 mm |
 
 ## Print files (`3mf/`)
-**`SHERP N1200 v0.5 - A1 project (5 plates, blue-gold-black, TPU, PETG).3mf`**:
+**`SHERP N1200 v0.5 RC-AirLoom - A1 project (...).3mf`** or **`... STATIC display - A1 project (...).3mf`**:
 open it in Bambu Studio. Printer, process, filaments and colours are already
 set.
 
@@ -130,7 +146,7 @@ set.
 | 4 Tyres + gasket | black TPU 95A HF | 4 tyres, rim gasket |
 | 5 Windows | translucent PETG | 10 clip-in window panes |
 
-`SHERP N1200 v0.5 - ASSEMBLED view only.3mf` is for viewing only. Every
+The `ASSEMBLED view only` files are for viewing only. In the static version plate 2 has the dummy winch instead of the electronics tray, and plate 4 has no gasket. Every
 part is also in `stl/`.
 
 **Settings:**
