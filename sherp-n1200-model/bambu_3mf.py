@@ -21,7 +21,7 @@ import numpy as np
 
 PROFILE_DIR = os.environ.get(
     "BBL_PROFILES", "/home/user/bambulab/bambustudio/resources/profiles/BBL")
-APP_VERSION = "BambuStudio-02.02.00.85"
+APP_VERSION = "BambuStudio-02.00.02.01"
 BED = 256.0
 PLATE_GAP = 1.0 / 5.0
 
@@ -86,6 +86,26 @@ def project_config(overrides=None):
     cfg["printer_model"] = m.get("printer_model", "Bambu Lab A1")
     cfg["name"] = "project_settings"
     cfg["from"] = "project"
+    cfg["version"] = APP_VERSION.split("-", 1)[1]
+    # Per-filament bookkeeping that Bambu Studio validates on open. Without
+    # filament_self_index it treats the config as invalid and silently loads
+    # geometry only: one plate, default (black) filament, no colours.
+    n = len(FILAMENTS)
+    cfg["filament_self_index"] = [str(i + 1) for i in range(n)]
+    cfg["filament_extruder_variant"] = ["Direct Drive Standard"] * n
+    cfg["filament_map"] = ["1"] * n
+    cfg["filament_map_mode"] = "Auto For Flush"
+    cfg["filament_ids"] = list(cfg.get("filament_id", ["GFA00"] * n))[:n]
+    cfg["default_filament_colour"] = [""] * n
+    cfg["different_settings_to_system"] = [""] * (n + 2)
+    cfg["inherits_group"] = [""] * (n + 2)
+    cfg["flush_volumes_matrix"] = [("0" if r == c else "280")
+                                   for r in range(n) for c in range(n)]
+    cfg["flush_volumes_vector"] = ["140"] * (2 * n)
+    cfg["flush_multiplier"] = ["1"]
+    cfg.setdefault("curr_bed_type", "Textured PEI Plate")
+    cfg.setdefault("nozzle_volume_type", ["Standard"])
+    cfg.setdefault("extruder_ams_count", ["1#0|4#0", ""])
     if overrides:
         cfg.update(overrides)
     return cfg
