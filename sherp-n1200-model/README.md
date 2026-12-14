@@ -64,6 +64,14 @@ Why not one piece?
 **Rims are one piece each:** the hub and wheel disc are merged. The soft TPU
 tyre stretches over a small lip on the rim, then the 8 keys stop it spinning.
 
+**Fat tyres (v0.6):** the real N1200 tyre is 1800 × 600 mm on paper, but at low
+pressure it bulges to about 700–800 mm (measured from a front-on photo). The
+static tyres are 31.2 mm wide (about 690 mm full size), all of the extra
+width on the outside: they fit the **same rims** and axles, and the outer
+sidewall wraps round the hub cap so the rim sits recessed inside the tyre.
+Overall width is 125 mm (about 2.74 m full size). See
+`renders/static_tyre_before_after.png`.
+
 **Wheels mount on two through-axles** (printed in black on plate 1, lying on
 their flat). Each 6 mm axle slides through a bore that runs right across the
 solid hull (57 mm of bearing), and a rim pushes onto each D-shaped end

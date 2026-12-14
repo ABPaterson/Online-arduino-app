@@ -686,13 +686,16 @@ PADDLE_T = 1.8               # blade thickness (~40 mm real)
 PADDLE_H = 3.4               # blade height above the carcass (~75 mm real)
 
 
-def make_tyre():
+def make_tyre(ext=0.0, rr=7.0):
     """SHERP-style balloon tyre: round carcass with straight paddle blades
-    across the tread that run down the shoulders as pointed teeth."""
-    L = TYRE_LEN
+    across the tread that run down the shoulders as pointed teeth.
+    ext > 0: the tyre is that much wider on the OUTSIDE only - it fits the same
+    rim (same keyed bore and bead length) and its outer sidewall bulges past
+    the rim face, wrapping round the hub cap like the real low-pressure tyres."""
+    L = TYRE_LEN + ext
+    Lb = TYRE_LEN                            # keyed bore length (fits the rim)
     ro = TYRE_OD_R
     rb = ro - PADDLE_H                       # carcass radius
-    rr = 7.0                                 # shoulder radius
     # carcass profile (r, z): 45 deg start at the bed, then a quarter round
     prof = [(HUB_R - 1.0, 0.0), (rb - rr * (2 - math.sqrt(2)) - 2.05, 0.0)]
     for a in np.linspace(-45, 0, 7):
@@ -708,10 +711,12 @@ def make_tyre():
     p = CS([blade]).extrude(PADDLE_T).rotate([90, 0, 0]).translate([0, PADDLE_T / 2, 0])
     paddles = union([p.rotate([0, 0, 360.0 / PADDLES * k]) for k in range(PADDLES)])
     tyre = body + paddles
-    bore = cyl_z(0, 0, -1, L + 1, HUB_R - TYRE_FIT, seg=96)
+    bore = cyl_z(0, 0, -1, Lb + 1, HUB_R - TYRE_FIT, seg=96)
     for i in range(KEYS):
         bore = bore + box(HUB_R - 1, HUB_R + KEY_H + 0.25, -KEY_W / 2 - 0.2, KEY_W / 2 + 0.2,
-                          -1, L + 1).rotate([0, 0, 360.0 / KEYS * i])
+                          -1, Lb + 1).rotate([0, 0, 360.0 / KEYS * i])
+    if ext > 0:   # open past the rim face so the hub cap sits recessed inside the tyre
+        bore = bore + cyl_z(0, 0, Lb - 0.01, L + 1, HUB_FLANGE_R + 0.6, seg=96)
     return tyre - bore
 
 
@@ -944,6 +949,10 @@ def main():
 # ends - so each pair of wheels is locked square and can't lean or sag, and
 # the pair still rolls together like a real axle.
 # --------------------------------------------------------------------------
+# Fatter tyres (v0.6): real N1200 tyres bulge to ~700-800 mm under load (front
+# photo), vs 600 mm nominal. Same rims/axles - the extra width is all outboard.
+STATIC_TYRE_EXT = 5.5     # mm wider on the outside -> 31.2 mm (~690 mm real)
+STATIC_TYRE_RR = 9.0      # rounder, fuller shoulders
 AX_R = 3.0          # axle radius (6 mm)
 AX_FLAT = 2.3       # D-flat distance from centre (on the -x side)
 AX_BORE_R = 3.3     # round bore through the hull: axle turns freely
@@ -1002,7 +1011,7 @@ def make_static_compact(dirs):
     tag = "STATIC shelf model"
     hull = make_static_hull()
     cab = make_cab(static=True)
-    rim, tyre = make_rim(), make_tyre()
+    rim, tyre = make_rim(), make_tyre(STATIC_TYRE_EXT, STATIC_TYRE_RR)
     plate_b, logo = make_badge()
     panes = [(n, k, make_pane(pts)) for n, k, pts in window_list()]
 
