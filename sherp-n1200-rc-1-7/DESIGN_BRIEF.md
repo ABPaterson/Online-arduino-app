@@ -39,7 +39,12 @@ New design (not a scale-up of the 1:22 shelf model). Decisions agreed so far:
 ## Body and interior
 - Blue body, Sherp Australia logo in gold on the roof.
 - Translucent PETG windows that clip in from the inside.
-- **4-seat rear layout** in the back compartment, plus the 2 front cab seats.
+- **4-seat rear layout**: two rows of two forward-facing seats (like
+  Sherp's own 4 back-seats option), plus the 2 front cab seats.
+- **Fridge** in the back if it fits behind the seats. It doubles as the
+  battery and electronics box: a lift-off lid gives access to the pack,
+  BMS, ESP32 and motor drivers, and the weight sits low and central.
+  If it won't fit, the battery goes under the rear floor instead.
 - No winch.
 
 ## Electronics
@@ -56,6 +61,6 @@ New design (not a scale-up of the 1:22 shelf model). Decisions agreed so far:
 - Rough hardware and electronics budget: AU$200–250. Buy good motors and
   cells, cheap for the rest.
 
-## Open questions
-- Rear 4-seat layout: forward-facing 2 + 2, or side benches facing inward?
-- Keep the fridge in the back with the 4 seats, or drop it?
+## Decided
+- Rear seats: forward-facing 2 + 2.
+- Fridge: keep it if there's room, and use it as the battery box.
