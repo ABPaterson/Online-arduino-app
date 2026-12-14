@@ -64,6 +64,13 @@ Why not one piece?
 **Rims are one piece each:** the hub and wheel disc are merged. The soft TPU
 tyre stretches over a small lip on the rim, then the 8 keys stop it spinning.
 
+**Cab interior fix (v0.6):** earlier cabs had a solid 5.5 mm deck right across
+the cab over each axle (z 79.5–85), which hit the seats and fridge. The
+middle of the cab is now open from floor to roof; the wheel-arch humps only
+sit at the sides over the tyres. **Seats are now full size** (about 480 mm
+wide, cushion 450 mm and headrest about 1 m above the floor, slightly
+reclined). See `renders/static_interior_section.png`.
+
 **Fat tyres (v0.6):** the real N1200 tyre is 1800 × 600 mm on paper, but at low
 pressure it bulges to about 700–800 mm (measured from a front-on photo). The
 static tyres are 31.2 mm wide (about 690 mm full size), all of the extra

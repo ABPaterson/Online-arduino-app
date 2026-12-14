@@ -436,7 +436,9 @@ def cab_inner():
                    box(-120, 120, -OUTER_Y0 + HULL_WALL, OUTER_Y0 - HULL_WALL, 0, LID_Z1 + 1))
     body = body + fenders(inner=True)
     cen = [(-91.0 + HULL_WALL, LID_Z1 - 2), (front_x(LID_Z1) - HULL_WALL - 1.5, LID_Z1 - 2),
-           (front_x(NOSE[1] + 12) - 3.0, NOSE[1] + 12), (-91.0 + HULL_WALL, NOSE[1] + 12)]
+           (front_x(SHOULDER_Z + 6) - 3.0, SHOULDER_Z + 6), (-91.0 + HULL_WALL, SHOULDER_Z + 6)]
+    # ^ clear the middle of the cab right up past the wheel-arch tops, so the
+    #   arch humps only sit at the sides over the tyres (not a full-width deck)
     centre = side_prism(cen, -OUTER_Y0 + HULL_WALL, OUTER_Y0 - HULL_WALL)
     return body + centre
 
@@ -793,8 +795,25 @@ def make_fridge():
     return f
 
 
+SEAT_W = 22.0      # ~480 mm real
+SEAT_D = 22.0      # cushion depth ~480 mm
+SEAT_H = 20.5      # cushion top above the floor ~450 mm
+SEAT_BACK = 47.0   # top of the headrest above the floor ~1030 mm
+
+
 def make_seat():
-    return box(0, 10, -5, 5, 0, 5) + box(-2.5, 0.5, -5, 5, 0, 14) + box(-2.0, 0, -3.5, 3.5, 14, 16.5)
+    """Bucket-style seat facing +x, origin at the floor under the backrest."""
+    w = SEAT_W / 2
+    base = box(2.0, SEAT_D - 3.0, -w + 2.0, w - 2.0, 0, SEAT_H - 5.0)           # pedestal
+    cushion = box(0, SEAT_D, -w, w, SEAT_H - 5.0, SEAT_H)
+    bolsters = union([box(0, SEAT_D - 2, s * w - (1.6 if s > 0 else 0), s * w + (0 if s > 0 else 1.6),
+                          SEAT_H, SEAT_H + 1.6) for s in (-1, 1)])
+    # backrest reclined ~8 deg, hinged at its bottom-front edge on the cushion
+    back = box(-4.5, 0, -w, w, 0, SEAT_BACK - 7.0 - (SEAT_H - 5.0)).rotate([0, -8, 0])
+    back = back.translate([0.8, 0, SEAT_H - 5.0])
+    hx = back.bounding_box()[0] + 0.5
+    head = box(hx, hx + 4.0, -w + 4.5, w - 4.5, SEAT_BACK - 8.0, SEAT_BACK)
+    return union([base, cushion, bolsters, back, head]).translate([4.0, 0, 0])
 
 
 def make_tray():
@@ -1247,8 +1266,8 @@ def make_variant(static, dirs):
              (("Dummy winch", P["17_dummy_winch"], 84, 70, BLUE) if static else
               ("Electronics tray", P["13_electronics_tray"], 84, 70, BLUE)),
              ("Fridge", P["11_fridge"], 165, 70, BLUE),
-             ("Seat 1", P["12_seat_x2"], 205, 70, BLUE),
-             ("Seat 2", P["12_seat_x2"], 225, 70, BLUE)])),
+             ("Seat 1", P["12_seat_x2"], 165, 100, BLUE),
+             ("Seat 2", P["12_seat_x2"], 205, 100, BLUE)])),
         ("3 Wheels + roof gear - black PLA", place(
             [("Wheel hub %d" % (i + 1), P["05_wheel_hub_x4"], 8 + i * 42, 6, BLACK) for i in range(4)] +
             [("Wheel cap %d" % (i + 1), P["07_wheel_cap_x4"], 8 + i * 42, 50, BLACK) for i in range(4)] +
