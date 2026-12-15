@@ -35,6 +35,18 @@ windows and tyres:
 | Electronics | ESP32-S3, motors, lights, winch (see below) | None |
 | Weight | ~562 g all-up, floats | ~368 g printed |
 
+## Opening the projects in Bambu Studio
+Open the files named **"(saved by Bambu Studio 2.09)"**. They are the
+generated projects, opened and re-saved by Bambu Studio 2.09 itself, so
+the plates, filament slots and part colours load as they are.
+
+Earlier files opened with "The 3mf file has invalid config, load geometry
+data only". Bambu Studio's own log gave the cause: the settings listed
+`filament_id` once per filament, but Bambu reads that key as a single
+value. It stopped reading the settings at that point and fell back to
+geometry only. The generator now leaves `filament_id` out; the
+per-filament ids go in `filament_ids`.
+
 ## Static shelf model: 3 plates
 `3mf/SHERP N1200 v0.7 STATIC shelf model 1-22 - A1 project (3 plates).3mf`
 (STLs in `stl/static/`). There are no electronics at all: it's a model for

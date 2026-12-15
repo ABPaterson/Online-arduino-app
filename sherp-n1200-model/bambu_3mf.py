@@ -45,7 +45,12 @@ FILAMENT_OVERRIDES = {
         "filament_settings_id": "Soft TPU (75A) - based on Bambu TPU 90A @BBL A1"},
 }
 DROP_KEYS = {"inherits", "from", "instantiation", "setting_id", "name",
-             "type", "description", "base_id", "filament_id_for_ams"}
+             "type", "description", "base_id", "filament_id_for_ams",
+             # Bambu reads "filament_id" as one string (preset metadata); a per-filament
+             # list here makes it abort the whole settings read ("type must be string,
+             # but is array") and open the project as geometry only. The per-filament
+             # ids go in "filament_ids" instead.
+             "filament_id"}
 
 
 def _flatten(kind, name):
@@ -99,7 +104,7 @@ def project_config(overrides=None):
     cfg["filament_extruder_variant"] = ["Direct Drive Standard"] * n
     cfg["filament_map"] = ["1"] * n
     cfg["filament_map_mode"] = "Auto For Flush"
-    cfg["filament_ids"] = list(cfg.get("filament_id", ["GFA00"] * n))[:n]
+    cfg["filament_ids"] = [str(f.get("filament_id", "GFA00")) for f in fil]
     cfg["default_filament_colour"] = [""] * n
     cfg["different_settings_to_system"] = [""] * (n + 2)
     cfg["inherits_group"] = [""] * (n + 2)
