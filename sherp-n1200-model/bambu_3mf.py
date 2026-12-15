@@ -33,6 +33,7 @@ FILAMENTS = {  # slot -> (profile, colour)
     3: ("Bambu PLA Basic @BBL A1", "#D4A017"),        # gold logo
     4: ("Bambu PLA Basic @BBL A1", "#161616"),        # black wheels / roof gear
     5: ("Bambu PETG Translucent @BBL A1", "#BCD8E8"), # clear windows
+    6: ("Bambu PLA Basic @BBL A1", "#F2F2F2"),        # white light lenses (shelf model)
 }
 # per-slot tweaks on top of Bambu's profile (slot -> {key: value})
 FILAMENT_OVERRIDES = {

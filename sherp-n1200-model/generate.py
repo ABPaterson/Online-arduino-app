@@ -31,7 +31,7 @@ import bambu_3mf
 
 M = mf.Manifold
 CS = mf.CrossSection
-VERSION = "v0.5"
+VERSION = "v0.7"
 SEG = 48
 
 # --------------------------------------------------------------------------
@@ -581,8 +581,10 @@ def make_badge():
     return plate, logo
 
 
-def make_cab(static=False):
-    """static=True: no wiring conduits or wire holes (light bezels stay as detail)."""
+def make_cab(static=False, details=True):
+    """static=True: no wiring conduits or wire holes (light bezels stay as detail).
+    details=False: no light pockets or badge recess (the static cab gets
+    printed-in multi-colour lights and logo instead - make_static_cab)."""
     cab = cab_outer() - cab_inner()
     add = []
     for front in (() if static else (True, False)):
@@ -603,7 +605,7 @@ def make_cab(static=False):
         return [(front_x(z0) - depth_in, z0), (front_x(z0) + depth_out, z0),
                 (front_x(z1) + depth_out, z1), (front_x(z1) - depth_in, z1)]
     # lights: headlights on the front corners, tail + work lights on the rear
-    for s in (-1, 1):
+    for s in ((-1, 1) if details else ()):
         y = s * DUCT_POD_Y
         fx = front_x(LIGHT_Z)
         cut.append(side_prism(on_face(LIGHT_Z - 2.2, LIGHT_Z + 2.2, 0.5, 5), y - 3.0, y + 3.0))
@@ -622,9 +624,10 @@ def make_cab(static=False):
         cut.append(side_prism(on_face(NOSE[1] + 1.0, 120.6, 0.6, 3), y - 0.4, y + 0.4))
     # recess for the Sherp Australia logo badge
     bx, by = BADGE_POS
-    cut.append(box(bx - BADGE[0] / 2 - BADGE_CLEAR, bx + BADGE[0] / 2 + BADGE_CLEAR,
-                   by - BADGE[1] / 2 - BADGE_CLEAR, by + BADGE[1] / 2 + BADGE_CLEAR,
-                   ROOF_Z - BADGE_T, ROOF_Z + 1))
+    if details:
+        cut.append(box(bx - BADGE[0] / 2 - BADGE_CLEAR, bx + BADGE[0] / 2 + BADGE_CLEAR,
+                       by - BADGE[1] / 2 - BADGE_CLEAR, by + BADGE[1] / 2 + BADGE_CLEAR,
+                       ROOF_Z - BADGE_T, ROOF_Z + 1))
     # side vent panel between the wheels (orange on the real one)
     for s in (-1, 1):
         for i in range(4):
@@ -983,6 +986,69 @@ AX_LEN = 2 * (WHEEL_Y0 + 0.5 + AX_SOCK - 0.5)
 STATIC_SCALE = None
 
 
+# Static cab with the lights and logo printed in (v0.7): one object, 4 colours
+# from the AMS lite - blue shell, black light housings / bar / tail lights,
+# white lenses, gold roof logo inlaid flush (it prints on the bed, roof down).
+SBAR_X = (57.0, 75.0)        # roof light bar: back edge on the batter .. front face
+SBAR_Y = 42.0                # half length (roof chamfers start at 44)
+SBAR_LENS_Y = (-35.0, -21.0, -7.0, 7.0, 21.0, 35.0)
+SBAR_LENS = (11.0, 3.0)      # each lens w x h, centred at ROOF_Z - 3.1
+LENS_RECESS = 0.3            # lenses sit just inside their black bezels
+LOGO_INLAY = 0.6             # gold logo depth into the roof (roof wall 1.6)
+
+
+def _on_face(z0, z1, depth_in, depth_out):
+    """Side-view quad on the raked front face (x = front_x(z))."""
+    return [(front_x(z0) - depth_in, z0), (front_x(z0) + depth_out, z0),
+            (front_x(z1) + depth_out, z1), (front_x(z1) - depth_in, z1)]
+
+
+def make_static_cab():
+    """Returns {'blue', 'black', 'white', 'gold'} solids in assembly coordinates;
+    they touch but don't overlap, so they print as one multi-colour object."""
+    shell = make_cab(static=True, details=False)
+    windows = union([window_cut(kind, pts) for _n, kind, pts in window_list()])
+    black, white = [], []
+    # roof light bar: fills the wedge above the batter, vertical black face
+    # just ahead of the windscreen top, top flush with the roof
+    bz = roof_z(SBAR_X[0]) - CAB_WALL * 0.6
+    bar = side_prism([(SBAR_X[0], bz), (CAB_ROOF_FRONT[0], CAB_ROOF_FRONT[1] - 0.5),
+                      (SBAR_X[1], CAB_ROOF_FRONT[1] - 0.5), (SBAR_X[1], ROOF_Z),
+                      (SBAR_X[0], ROOF_Z)], -SBAR_Y, SBAR_Y)
+    bar = bar - cab_inner() - windows
+    lz = ROOF_Z - 3.1
+    for y in SBAR_LENS_Y:
+        w, h = SBAR_LENS[0] / 2, SBAR_LENS[1] / 2
+        white.append(box(SBAR_X[1] - 1.0, SBAR_X[1] - LENS_RECESS, y - w, y + w, lz - h, lz + h))
+        bar = bar - box(SBAR_X[1] - LENS_RECESS - 0.01, SBAR_X[1] + 1, y - w, y + w, lz - h, lz + h)
+    black.append(bar)
+    for s in (-1, 1):
+        y = s * DUCT_POD_Y
+        # headlight: black housing 0.8 into the wall + 0.8 proud, white lens
+        house = side_prism(_on_face(LIGHT_Z - 2.6, LIGHT_Z + 2.6, 0.8, 0.8), y - 3.2, y + 3.2)
+        lens = side_prism(_on_face(LIGHT_Z - 1.6, LIGHT_Z + 1.6, 0.4, 0.8 - LENS_RECESS), y - 2.2, y + 2.2)
+        pocket = side_prism(_on_face(LIGHT_Z - 1.6, LIGHT_Z + 1.6, -(0.8 - LENS_RECESS) + 0.01, 3), y - 2.2, y + 2.2)
+        black.append(house - pocket - lens)
+        white.append(lens)
+        # tail light: all black, 0.8 into the rear wall + 0.8 proud
+        black.append(box(-91.8, -90.2, y - 2.5, y + 2.5, LIGHT_Z - 3.5, LIGHT_Z + 3.5))
+    white = union(white)
+    black = union(black) - white
+    bx, by = BADGE_POS
+    gold = logo_cross_section().extrude(LOGO_INLAY + 0.01).translate([bx, by, ROOF_Z - LOGO_INLAY])
+    gold = gold ^ shell                          # inlay only (stays inside the roof)
+    blue = shell - black - white - gold
+    return {"blue": blue, "black": black, "white": white, "gold": gold}
+
+
+def lay_flat_parts(parts, flip=False):
+    """lay_flat() for several solids that must keep their relative positions."""
+    parts = {k: (m.rotate([180, 0, 0]) if flip else m) for k, m in parts.items()}
+    bb = union(list(parts.values())).bounding_box()
+    t = [-(bb[0] + bb[3]) / 2, -(bb[1] + bb[4]) / 2, -bb[2]]
+    return {k: m.translate(t) for k, m in parts.items()}
+
+
 def make_static_hull():
     hull = make_hull(static=True)
     solid = (HULL_OUTER ^ box(-120, 120, -60, 60, 0, RIM_Z)) - box(*WINCH_POCKET)
@@ -1029,18 +1095,14 @@ def make_static_compact(dirs):
     os.makedirs(stl_dir, exist_ok=True)
     tag = "STATIC shelf model"
     hull = make_static_hull()
-    cab = make_cab(static=True)
+    cabp = make_static_cab()
+    cab = union(list(cabp.values()))
     rim, tyre = make_rim(), make_tyre(STATIC_TYRE_EXT, STATIC_TYRE_RR)
-    plate_b, logo = make_badge()
     panes = [(n, k, make_pane(pts)) for n, k, pts in window_list()]
 
     # assembly (for the preview / view-only file)
     asm = {"hull": hull, "cab": cab,
-           "lightbar": make_lightbar().rotate([0, BATTER_DEG, 0]).translate([RACK_X, 0, roof_z(RACK_X) - 0.2]),
-           "aircon": make_aircon().translate([6.0, 0, ROOF_Z]),
-           "beacon": make_beacon().translate([REAR_DUCT_X, DUCT_POD_Y - 1.5, ROOF_Z]),
-           "badge_plate": plate_b.translate([BADGE_POS[0], BADGE_POS[1], ROOF_Z - BADGE_T]),
-           "badge_logo": logo.translate([BADGE_POS[0], BADGE_POS[1], ROOF_Z - BADGE_T])}
+           "aircon": make_aircon().translate([6.0, 0, ROOF_Z])}
     for name, kind, pane in panes:
         asm["pane_" + name] = pane.transform(_frame(kind))
     for i, x in enumerate((-AXLE_X, AXLE_X)):
@@ -1055,40 +1117,36 @@ def make_static_compact(dirs):
         sum((asm["hull"] ^ asm[k]).volume() for k in asm if k.startswith("tyre_"))
     print("Static model clash check (should be ~0): %.2f mm3" % clash)
 
-    BLUE, TPU_BLACK, GOLD, BLACK, PETG = 1, 2, 3, 4, 5
+    BLUE, TPU_BLACK, GOLD, BLACK, PETG, WHITE = 1, 2, 3, 4, 5, 6
     flat = {
-        "hull": lay_flat(hull), "cab": lay_flat(cab, flip=True),
+        "hull": lay_flat(hull),
         "rim": lay_flat(rim.rotate([180, 0, 0])), "tyre": lay_flat(tyre),
-        "lightbar": lay_flat(make_lightbar()), "aircon": lay_flat(make_aircon()),
-        "beacon": lay_flat(make_beacon()), "badge_plate": lay_flat(plate_b),
+        "aircon": lay_flat(make_aircon()),
         "axle": lay_flat(make_axle().rotate([0, -90, 0])),          # printed on its flat
-        "badge_logo": logo.translate([0, 0, -BADGE_T]),
     }
+    for c, m in lay_flat_parts(cabp, flip=True).items():            # roof down, logo on the bed
+        flat["cab_" + c] = m
+    flat["cab"] = union([flat["cab_" + c] for c in cabp])
+    CAB_EXT = {"blue": BLUE, "black": BLACK, "white": WHITE, "gold": GOLD}
+    hide = {"flush_into_infill": "1"}       # purge colour changes into hidden infill
 
     def plates_at(k):
         """All three plates at uniform scale factor k (1.0 = 1:22)."""
         S = {n: m.scale([k, k, k]) for n, m in flat.items()}
-        bp = S["badge_plate"]
-        bx0 = bp.bounding_box()[0]
-        badge = [("Badge plate (blue)", bp, BLUE),
-                 ("Sherp Australia logo (gold)",
-                  S["badge_logo"].translate([-(bx0 + BADGE[0] * k / 2), 0, BADGE_T * k]), GOLD)]
+        cab_parts = [("Cab %s" % c, S["cab_" + c], CAB_EXT[c]) for c in ("blue", "black", "white", "gold")]
         g = 4.0
         hb, cb = S["hull"].bounding_box(), S["cab"].bounding_box()
         hy = 5 + (cb[4] - cb[1]) + g
         rd = S["rim"].bounding_box()[3] - S["rim"].bounding_box()[0]
         ry = hy + (hb[4] - hb[1]) + g
-        items = [("Cab (roof down)", S["cab"], 5, 5, BLUE,
-                  {"enable_support": "1", "support_type": "tree(auto)", "support_on_build_plate_only": "1"}),
-                 ("Hull + floor + interior", S["hull"], 5, hy, BLUE)]
+        items = [("Cab (roof down) - blue, black lights, white lenses, gold logo", S["cab"], 5, 5, BLUE,
+                  dict(hide, enable_support="1", support_type="tree(auto)", support_on_build_plate_only="1",
+                       __parts__=cab_parts)),
+                 ("Hull + floor + interior", S["hull"], 5, hy, BLUE, dict(hide))]
         items += [("Rim %d" % (i + 1), S["rim"], 5 + i * (rd + g), ry, BLACK) for i in range(4)]
-        x = 5 + 4 * (rd + g)
-        items += [("Sherp Australia logo badge", union([q for _, q, _ in badge]), x, ry, BLUE, {"__parts__": badge})]
         x2 = (cb[3] - cb[0]) + 5 + g
-        items += [("Roof light bar", S["lightbar"], x2, 5, BLACK),
-                  ("Roof aircon", S["aircon"], x2 + 12 * k + g, 5, BLACK),
-                  ("Beacon", S["beacon"], x2 + 12 * k + g, 5 + 44 * k, BLACK)]
-        ay = 5 + 44 * k + S["beacon"].bounding_box()[4] - S["beacon"].bounding_box()[1] + g
+        items += [("Roof aircon", S["aircon"], x2, 5, BLACK)]
+        ay = 5 + 44 * k + g
         items += [("Axle %s" % n, S["axle"], x2 + 12 * k + g + j * 12, ay, BLACK,
                    {"brim_type": "outer_only", "brim_width": "3"})
                   for j, n in enumerate(("front", "rear"))]
@@ -1107,7 +1165,7 @@ def make_static_compact(dirs):
             pane_items.append((name, m, px, py, PETG))
             px, rowh = px + w_ + g, max(rowh, h_)
         p3 = place(pane_items)
-        return S, [("1 Body + rims + roof parts - blue, black, gold PLA (AMS)", p1),
+        return S, [("1 Body + rims + axles - blue, black, white, gold PLA (AMS lite, all 4 slots)", p1),
                    ("2 Tyres - black soft TPU (75A)", p2),
                    ("3 Windows - translucent PETG", p3)]
 
@@ -1130,7 +1188,8 @@ def make_static_compact(dirs):
         to_trimesh(lay_flat(pane).scale([k, k, k])).export(
             os.path.join(stl_dir, "S_window_%s.stl" % name.replace(" ", "_")))
     proj = "SHERP N1200 %s %s 1-%.0f - A1 project (3 plates).3mf" % (VERSION, tag, scale_label)
-    bambu_3mf.write_project(os.path.join(dirs["3mf"], proj), plates, "SHERP N1200 %s %s" % (VERSION, tag))
+    bambu_3mf.write_project(os.path.join(dirs["3mf"], proj), plates, "SHERP N1200 %s %s" % (VERSION, tag),
+                            overrides={"enable_prime_tower": "0"})   # no tower: purge goes into infill
     print("3MF project:", proj)
     view = union(list(asm.values())).scale([k, k, k])
     vb = view.bounding_box()
@@ -1160,7 +1219,7 @@ def plate_layout_png(path_3mf, plate_no, out_png, title):
     ext = {pid: int(e) for pid, e in re.findall(
         r'<part id="(\d+)" subtype="normal_part">\s*<metadata key="name" value="[^"]*"/>\s*'
         r'<metadata key="matrix" value="[^"]*"/>\s*<metadata key="extruder" value="(\d+)"/>', ms)}
-    col = {1: "#1f5fbf", 2: "#161616", 3: "#d4a017", 4: "#161616", 5: "#bcd8e8"}
+    col = {1: "#1f5fbf", 2: "#161616", 3: "#d4a017", 4: "#161616", 5: "#bcd8e8", 6: "#e8e8e8"}
     plate = re.search(r'plater_id" value="%d".*?</plate>' % plate_no, ms, re.S).group(0)
     fig, ax = plt.subplots(figsize=(7, 7), dpi=110)
     ax.add_patch(plt.Rectangle((0, 0), BED, BED, fill=False, lw=2, ec="k"))
