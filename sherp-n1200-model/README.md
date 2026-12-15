@@ -59,6 +59,8 @@ object, so nothing gets glued on the roof any more.
   with it. It prints in the first 3 layers, face down on the bed.
 - **No other lights:** no spotlights, beacon or rear work lights.
 - **Separate parts:** the A/C unit (white PLA) is the only glue-on roof part.
+  A tab under it drops into a 0.7 mm locating recess in the roof, so it can
+  only go on square and centred. Add a dab of glue.
 - **Purging:** the prime tower is off, and the cab and hull have "flush into
   this object's infill" on, so most of the purge from each colour change is
   hidden inside the parts.

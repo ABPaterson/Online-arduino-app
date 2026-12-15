@@ -999,6 +999,24 @@ SBAR_CAP = 2.0               # black end caps
 SBAR_LENS_H = 2.0            # lens strip height
 LENS_RECESS = 0.3            # lenses sit just inside their black bezels
 LOGO_INLAY = 0.6             # gold logo depth into the roof (roof wall 1.6)
+# A/C prints separately (white) and drops into a locating recess in the roof:
+# a tab under the unit fits the recess, so it can only go on square and centred
+AC_POS = (6.0, 0.0)
+AC_TAB = (12.0, 17.0)        # tab half sizes (x, y); A/C base is 15 x 20
+AC_TAB_H = 0.7               # tab height = recess depth (roof wall 1.6)
+AC_CLEAR = 0.15              # per side
+
+
+def make_static_aircon():
+    """Roof A/C with a locating tab underneath (base on z=0, tab below)."""
+    tx, ty = AC_TAB
+    return make_aircon() + box(-tx, tx, -ty, ty, -AC_TAB_H, 0.01)
+
+
+def ac_recess():
+    tx, ty = AC_TAB[0] + AC_CLEAR, AC_TAB[1] + AC_CLEAR
+    x, y = AC_POS
+    return box(x - tx, x + tx, y - ty, y + ty, ROOF_Z - AC_TAB_H - 0.1, ROOF_Z + 1)
 
 
 def _on_face(z0, z1, depth_in, depth_out):
@@ -1040,6 +1058,7 @@ def make_static_cab():
     bx, by = BADGE_POS
     gold = logo_cross_section().extrude(LOGO_INLAY + 0.01).translate([bx, by, ROOF_Z - LOGO_INLAY])
     gold = gold ^ shell                          # inlay only (stays inside the roof)
+    shell = shell - ac_recess()
     blue = shell - black - white - gold
     return {"blue": blue, "black": black, "white": white, "gold": gold}
 
@@ -1105,7 +1124,7 @@ def make_static_compact(dirs):
 
     # assembly (for the preview / view-only file)
     asm = {"hull": hull, "cab": cab,
-           "aircon": make_aircon().translate([6.0, 0, ROOF_Z])}
+           "aircon": make_static_aircon().translate([AC_POS[0], AC_POS[1], ROOF_Z])}
     for name, kind, pane in panes:
         asm["pane_" + name] = pane.transform(_frame(kind))
     for i, x in enumerate((-AXLE_X, AXLE_X)):
@@ -1124,7 +1143,7 @@ def make_static_compact(dirs):
     flat = {
         "hull": lay_flat(hull),
         "rim": lay_flat(rim.rotate([180, 0, 0])), "tyre": lay_flat(tyre),
-        "aircon": lay_flat(make_aircon()),
+        "aircon": lay_flat(make_static_aircon()),
         "axle": lay_flat(make_axle().rotate([0, -90, 0])),          # printed on its flat
     }
     for c, m in lay_flat_parts(cabp, flip=True).items():            # roof down, logo on the bed
