@@ -19,8 +19,11 @@ from xml.sax.saxutils import escape
 
 import numpy as np
 
+# Profiles pinned to Bambu Studio 2.09 (see bbl_profiles/README.md): newer
+# profiles carry settings older Bambu Studio can't read, which makes it load
+# geometry only (no plates, no colours).
 PROFILE_DIR = os.environ.get(
-    "BBL_PROFILES", "/home/user/bambulab/bambustudio/resources/profiles/BBL")
+    "BBL_PROFILES", os.path.join(os.path.dirname(os.path.abspath(__file__)), "bbl_profiles"))
 APP_VERSION = "BambuStudio-02.00.02.01"
 BED = 256.0
 PLATE_GAP = 1.0 / 5.0
