@@ -42,7 +42,7 @@ the shelf.
 
 | Plate | Filament | Parts |
 |---|---|---|
-| 1 Body + rims + axles | blue, black, white and gold PLA (**AMS lite, all 4 slots**) | Cab (roof down, tree supports) with the light bar, headlights, tail lights and roof logo printed in; hull, 4 one-piece rims, 2 axles, A/C |
+| 1 Body + rims + axles | blue, black, white and gold PLA (**AMS lite, all 4 slots**) | Cab (roof down, tree supports) with the light bar, headlights, tail lights and roof logo printed in; hull, 4 one-piece rims, 2 axles, white A/C |
 | 2 Tyres | black soft TPU (75A) | 4 tyres |
 | 3 Windows | translucent PETG | 10 clip-in panes |
 
@@ -50,14 +50,15 @@ the shelf.
 
 **Printed-in lights and logo (v0.7):** the shelf-model cab is one 4-colour
 object, so nothing gets glued on the roof any more.
-- **Roof light bar:** black, at the front of the roof above the windscreen,
-  with 6 white lenses. Its top is flush with the roof so it prints on the bed.
+- **Roof light bar:** a slim single-row LED bar (black housing and end caps,
+  one long white lens) on the front of a short blue roof extension above the
+  windscreen. Its top is flush with the roof so it prints on the bed.
 - **Headlights:** black housings with white lenses.
 - **Tail lights:** all black.
 - **Logo:** Sherp Australia in gold, inlaid 0.6 mm into the roof and flush
   with it. It prints in the first 3 layers, face down on the bed.
 - **No other lights:** no spotlights, beacon or rear work lights.
-- **Separate parts:** the A/C unit is the only glue-on roof part.
+- **Separate parts:** the A/C unit (white PLA) is the only glue-on roof part.
 - **Purging:** the prime tower is off, and the cab and hull have "flush into
   this object's infill" on, so most of the purge from each colour change is
   hidden inside the parts.

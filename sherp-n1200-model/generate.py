@@ -989,10 +989,14 @@ STATIC_SCALE = None
 # Static cab with the lights and logo printed in (v0.7): one object, 4 colours
 # from the AMS lite - blue shell, black light housings / bar / tail lights,
 # white lenses, gold roof logo inlaid flush (it prints on the bed, roof down).
-SBAR_X = (57.0, 75.0)        # roof light bar: back edge on the batter .. front face
+# Roof light bar = slim single-row LED bar (like a 4WD roof bar): black
+# housing, one continuous white lens, black end caps. It hangs off the front
+# of a short blue roof extension, with a gap below it to the sloping roof.
+SBAR_X = (57.0, 66.0, 75.0)  # blue mount from the batter .. bar back .. bar front
 SBAR_Y = 42.0                # half length (roof chamfers start at 44)
-SBAR_LENS_Y = (-35.0, -21.0, -7.0, 7.0, 21.0, 35.0)
-SBAR_LENS = (11.0, 3.0)      # each lens w x h, centred at ROOF_Z - 3.1
+SBAR_H = 4.0                 # bar height (~90 mm real), top flush with the roof
+SBAR_CAP = 2.0               # black end caps
+SBAR_LENS_H = 2.0            # lens strip height
 LENS_RECESS = 0.3            # lenses sit just inside their black bezels
 LOGO_INLAY = 0.6             # gold logo depth into the roof (roof wall 1.6)
 
@@ -1009,18 +1013,17 @@ def make_static_cab():
     shell = make_cab(static=True, details=False)
     windows = union([window_cut(kind, pts) for _n, kind, pts in window_list()])
     black, white = [], []
-    # roof light bar: fills the wedge above the batter, vertical black face
-    # just ahead of the windscreen top, top flush with the roof
-    bz = roof_z(SBAR_X[0]) - CAB_WALL * 0.6
-    bar = side_prism([(SBAR_X[0], bz), (CAB_ROOF_FRONT[0], CAB_ROOF_FRONT[1] - 0.5),
-                      (SBAR_X[1], CAB_ROOF_FRONT[1] - 0.5), (SBAR_X[1], ROOF_Z),
-                      (SBAR_X[0], ROOF_Z)], -SBAR_Y, SBAR_Y)
-    bar = bar - cab_inner() - windows
-    lz = ROOF_Z - 3.1
-    for y in SBAR_LENS_Y:
-        w, h = SBAR_LENS[0] / 2, SBAR_LENS[1] / 2
-        white.append(box(SBAR_X[1] - 1.0, SBAR_X[1] - LENS_RECESS, y - w, y + w, lz - h, lz + h))
-        bar = bar - box(SBAR_X[1] - LENS_RECESS - 0.01, SBAR_X[1] + 1, y - w, y + w, lz - h, lz + h)
+    # blue mount: the roof carried forward flat over the batter to the bar
+    x0, xb, xf = SBAR_X
+    mount = side_prism([(x0, roof_z(x0) - CAB_WALL * 0.6), (xb, roof_z(xb) - CAB_WALL * 0.6),
+                        (xb, ROOF_Z), (x0, ROOF_Z)], -SBAR_Y, SBAR_Y)
+    shell = shell + (mount - cab_inner() - windows)
+    # slim black bar on its front, one long white lens across the face
+    bz = ROOF_Z - SBAR_H
+    bar = box(xb - 0.01, xf, -SBAR_Y, SBAR_Y, bz, ROOF_Z)
+    lz, lw, lh = ROOF_Z - SBAR_H / 2, SBAR_Y - SBAR_CAP, SBAR_LENS_H / 2
+    white.append(box(xf - 1.0, xf - LENS_RECESS, -lw, lw, lz - lh, lz + lh))
+    bar = bar - box(xf - LENS_RECESS - 0.01, xf + 1, -lw, lw, lz - lh, lz + lh)
     black.append(bar)
     for s in (-1, 1):
         y = s * DUCT_POD_Y
@@ -1145,7 +1148,7 @@ def make_static_compact(dirs):
                  ("Hull + floor + interior", S["hull"], 5, hy, BLUE, dict(hide))]
         items += [("Rim %d" % (i + 1), S["rim"], 5 + i * (rd + g), ry, BLACK) for i in range(4)]
         x2 = (cb[3] - cb[0]) + 5 + g
-        items += [("Roof aircon", S["aircon"], x2, 5, BLACK)]
+        items += [("Roof aircon (white)", S["aircon"], x2, 5, WHITE)]
         ay = 5 + 44 * k + g
         items += [("Axle %s" % n, S["axle"], x2 + 12 * k + g + j * 12, ay, BLACK,
                    {"brim_type": "outer_only", "brim_width": "3"})
@@ -1165,7 +1168,7 @@ def make_static_compact(dirs):
             pane_items.append((name, m, px, py, PETG))
             px, rowh = px + w_ + g, max(rowh, h_)
         p3 = place(pane_items)
-        return S, [("1 Body + rims + axles - blue, black, white, gold PLA (AMS lite, all 4 slots)", p1),
+        return S, [("1 Body + rims + axles + A/C - blue, black, white, gold PLA (AMS lite, all 4 slots)", p1),
                    ("2 Tyres - black soft TPU (75A)", p2),
                    ("3 Windows - translucent PETG", p3)]
 
