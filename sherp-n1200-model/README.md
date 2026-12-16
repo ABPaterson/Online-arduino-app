@@ -35,6 +35,26 @@ windows and tyres:
 | Electronics | ESP32-S3, motors, lights, winch (see below) | None |
 | Weight | ~562 g all-up, floats | ~368 g printed |
 
+## Design rules for every version (unless stated otherwise)
+These apply to the 1:22 shelf model, the 1:22 RC model and the 1:7 RC build.
+- **Winch:** only the fairlead plate and the hook on the end of the line
+  show on the front. The winch itself is "inside".
+- **Interior like the real N1200 cab:**
+  - Driven from the **left** seat, facing forward.
+  - A footwell at the front.
+  - Both seats on a raised floor section.
+  - A centre console with cup holders between the seats.
+  - The driver's side panel on the left, with a flat switch panel, gear and
+    handbrake T-levers.
+  - The two skid-steer levers in the driver's footwell.
+- **Interior colour:** black.
+  - Shelf model: printed as part of the hull.
+  - RC: on the deck lid over the electronics.
+- **Fridge:** Engel-style, with a print-in-place lid hinged at the back. A
+  thin insert showing grey can tops (soft drinks) sits inside; the model
+  doesn't need a pile of loose mini cans. On the RC models the insert can
+  hide the USB/charging port.
+
 ## Opening the projects in Bambu Studio
 Open the files named **"(saved by Bambu Studio 2.09)"**. They are the
 generated projects, opened and re-saved by Bambu Studio 2.09 itself, so
@@ -47,7 +67,34 @@ value. It stopped reading the settings at that point and fell back to
 geometry only. The generator now leaves `filament_id` out; the
 per-filament ids go in `filament_ids`.
 
-## Static shelf model: 3 plates
+## Static shelf model v0.8: 6 plates, grouped by colour
+| Plate | Filament | Parts |
+|---|---|---|
+| 1 Cab | blue, black, white, gold PLA (AMS lite) | Cab, roof down, tree supports allowed on the model |
+| 2 Hull + interior | blue + black PLA | Hull tub, plus the black interior and winch plate printed on top |
+| 3 Rims + axles | black PLA | 4 rims, 2 round axles (3 mm brim) |
+| 4 Fridge, can tops, aircon | white PLA (grey/silver for the can tops if you have it) | Fridge with the lid printed standing open, can-tops insert, A/C |
+| 5 Tyres | black soft TPU (75A) | 4 tyres, no brim |
+| 6 Windows | translucent PETG | 10 clip-in panes |
+
+**Why 6 plates:** colours are kept apart wherever they can be. A black
+interior on the same plate as the blue cab would mean a colour change on
+nearly every layer, adding hours and a lot of purge. Now only the cab and
+the top of the hull change colour.
+
+Test slices in Bambu Studio 2.09:
+- **Plate 2:** about 4 h 20 m, using about 105 g blue and 44 g black.
+- **Plate 4:** about 33 min.
+
+**Fridge lid:** the lid prints standing straight up and swings closed
+afterwards. The hinge has a 0.4 mm gap, and the lid clears the body all the
+way through 90 degrees. If the hinge feels stiff off the bed, work it back
+and forth a few times.
+
+**Can tops:** drop them into the fridge. The fridge sits in a 0.6 mm
+locating recess in the floor; glue it in.
+
+## Static shelf model: earlier versions (3 plates)
 `3mf/SHERP N1200 v0.7 STATIC shelf model 1-22 - A1 project (3 plates).3mf`
 (STLs in `stl/static/`). There are no electronics at all: it's a model for
 the shelf.

@@ -61,6 +61,20 @@ New design (not a scale-up of the 1:22 shelf model). Decisions agreed so far:
 - Rough hardware and electronics budget: AU$200–250. Buy good motors and
   cells, cheap for the rest.
 
+## Interior and winch (decided, same rules as the 1:22 models)
+- **Winch:** only the fairlead plate and hook show at the front.
+- **Interior:** black, on the lid over the electronics, unless it can print
+  as part of the roof section without heavy supports.
+  - Driven from the left seat.
+  - Footwell, raised floor under the seats, centre console with cup holders.
+  - Left side panel with a flat switch panel, gear and handbrake T-levers.
+  - Two skid-steer levers in the driver's footwell.
+  - Rear: 4 seats (2 + 2, forward-facing).
+- **Fridge:** Engel-style, with a print-in-place lid hinged at the back.
+  Inside is a thin grey can-tops insert (soft drinks), which can also hide
+  the USB/charging port. The battery and electronics live in the fridge if
+  there's room.
+
 ## Decided
 - Rear seats: forward-facing 2 + 2.
 - Fridge: keep it if there's room, and use it as the battery box.

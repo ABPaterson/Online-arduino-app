@@ -31,7 +31,7 @@ import bambu_3mf
 
 M = mf.Manifold
 CS = mf.CrossSection
-VERSION = "v0.7"
+VERSION = "v0.8"
 SEG = 48
 
 # --------------------------------------------------------------------------
@@ -1077,20 +1077,184 @@ def lay_flat_parts(parts, flip=False):
     return {k: m.translate(t) for k, m in parts.items()}
 
 
+# --------------------------------------------------------------------------
+# Shelf-model interior (v0.8), modelled on the real N1200 cab: driver on the
+# LEFT (+y) seat facing forward. Black interior printed as part of the hull:
+# footwell at the front, both seats on a raised floor section, a centre
+# console with cup holders between them, the driver's side panel on the left
+# with a flat switch panel, gear and handbrake T-levers, and the two skid-steer
+# levers in the driver's footwell. Rear: Engel-style fridge (white, separate,
+# print-in-place lid hinged at the back) with a can-tops insert.
+# Front: only the winch fairlead plate and hook show (winch is "inside").
+# --------------------------------------------------------------------------
+IN_X = (-89.4, 89.4)          # interior of the hull tub (blue rim walls ~1.5 mm)
+IN_Y = 27.2
+SKIN_Z = 62.5                 # black interior starts here (under the footwell skin)
+PLINTH = (40.0, 72.0, 3.0)    # raised floor under the front seats: x0, x1, height
+FOOTWELL = (72.0, 88.6, 3.5)  # x0, x1, depth below the floor
+FOOT_Y = 25.6
+SEAT_Y = 12.2                 # seat centres at +/-; driver = +y (left)
+SEAT_W2 = 20.0                # ~440 mm
+SEAT_X = 44.0
+CONSOLE = (48.0, 71.5, 1.9, 83.0)          # x0, x1, half width, top z
+SIDE_PANEL = (46.0, 71.5, 22.8, 26.6, 84.0)  # x0, x1, y0, y1, top z (driver's left)
+STEER_X, STEER_DY = 80.5, 5.0              # skid-steer levers, either side of the driver's knees
+FR = (18.0, 32.0, 17.4)        # Engel-style fridge body: depth (x), width (y), height
+FR_POS = (-66.0, 0.0)
+FR_WALL = 1.2
+FR_LID_T = 2.0
+FR_GAP = 0.4                   # print-in-place clearance (hinge + lid)
+FR_PIN_R, FR_KNUCKLE_R = 0.75, 1.5
+FR_CANS_T, FR_CANS_DROP = 2.0, 1.0   # can-tops insert thickness; sits this far below the rim
+FR_RECESS = 0.6                # locating recess in the floor for the fridge
+WINCH_PLATE = (54.5, 59.5, 8.0)    # z0, z1, half width (fairlead plate on the hull front)
+
+
+def make_static_seat():
+    """Same seat as the RC one, narrower (fits the console between) and with
+    the pedestal shortened by the plinth height, so the cushion stays at the
+    real ~450 mm above the main floor."""
+    seat = make_seat()
+    w = SEAT_W2 / SEAT_W
+    seat = seat.scale([1, w, 1])
+    drop = PLINTH[2]
+    return (seat ^ box(-50, 50, -50, 50, drop, 100)).translate([0, 0, -drop])
+
+
+def _lever(x, y, z0, z1, t=1.6, grip=(2.4, 2.4, 3.6), tee=False):
+    """Square lever shaft with a grip (or a T-handle across x when tee)."""
+    h = t / 2
+    lv = box(x - h, x + h, y - h, y + h, z0, z1)
+    if tee:
+        lv = lv + box(x - 2.2, x + 2.2, y - 0.7, y + 0.7, z1 - 1.4, z1)
+    else:
+        gx, gy, gz = grip
+        lv = lv + box(x - gx / 2, x + gx / 2, y - gy / 2, y + gy / 2, z1 - gz, z1)
+    return lv
+
+
+def make_interior_black():
+    """Black interior (assembly coords): floor, footwell, raised floor, seats,
+    consoles, levers - one solid, printed as part of the hull."""
+    fz = LID_Z1
+    fx0, fx1, fd = FOOTWELL
+    px0, px1, ph = PLINTH
+    core = box(IN_X[0], IN_X[1], -IN_Y, IN_Y, SKIN_Z, fz)
+    core = core - box(fx0, fx1, -FOOT_Y, FOOT_Y, fz - fd, fz + 1)          # footwell
+    core = core - box(FR_POS[0] - FR[0] / 2 - 0.15, FR_POS[0] + FR[0] / 2 + 0.15,
+                      FR_POS[1] - FR[1] / 2 - 0.15, FR_POS[1] + FR[1] / 2 + 0.15,
+                      fz - FR_RECESS, fz + 1)                               # fridge locating recess
+    pw = SIDE_PANEL[3]                     # raised floor stops clear of the cab's arch humps
+    parts = [core, box(px0, fx0, -pw, pw, fz - 0.01, fz + ph)]              # raised floor
+    for y in (SEAT_Y, -SEAT_Y):
+        parts.append(make_static_seat().translate([SEAT_X, y, fz + ph - 0.05]))
+    cx0, cx1, cw, ctop = CONSOLE
+    con = box(cx0, cx1, -cw, cw, fz + ph - 0.01, ctop)
+    for x in (cx1 - 2.2, cx1 - 5.4):                                        # cup holders
+        con = con - cyl_z(x, 0, ctop - 2.0, ctop + 1, 1.1, seg=24)
+    parts.append(con)
+    sx0, sx1, sy0, sy1, stop = SIDE_PANEL
+    side = box(sx0, sx1, sy0, sy1, fz + ph - 0.01, stop)
+    # flat switch panel: a raised plate with a row of switches along it
+    side = side + box(sx0 + 2, sx1 - 9, sy0 + 0.6, sy1 - 0.6, stop - 0.01, stop + 0.3)
+    for i in range(6):
+        x = sx0 + 3.2 + i * 2.0
+        side = side + box(x - 0.35, x + 0.35, (sy0 + sy1) / 2 - 0.5, (sy0 + sy1) / 2 + 0.5,
+                          stop + 0.29, stop + 0.75)
+    ym = (sy0 + sy1) / 2
+    side = side + _lever(sx1 - 3.0, ym, stop - 0.01, stop + 7.0, t=1.2, tee=True)   # gear T-handle
+    side = side + _lever(sx1 - 6.8, ym, stop - 0.01, stop + 5.5, t=1.2, tee=True)   # handbrake
+    parts.append(side)
+    for dy in (-STEER_DY, STEER_DY):                                         # skid-steer levers
+        parts.append(_lever(STEER_X, SEAT_Y + dy, fz - fd - 0.01, fz + 21.0))
+    return union(parts)
+
+
+def make_winch_plate():
+    """Fairlead plate on the hull front (the winch itself is 'inside'), with
+    the line coming out of the slot down to a hook - all black relief."""
+    z0, z1, hw = WINCH_PLATE
+    xf = 91.0
+    plate = box(xf - 0.6, xf + 0.8, -hw, hw, z0, z1)
+    zs = (z0 + z1) / 2
+    plate = plate - box(xf + 0.3, xf + 1, -4.5, 4.5, zs - 0.6, zs + 0.6)   # fairlead slot
+    line = box(xf - 0.01, xf + 0.6, -0.3, 0.3, z0 - 1.4, zs - 0.6)        # rope out of the slot
+    eye = box(xf - 0.01, xf + 0.8, -0.9, 0.9, z0 - 2.6, z0 - 1.3) - box(xf - 1, xf + 1, -0.4, 0.4, z0 - 2.2, z0 - 1.7)
+    shank = box(xf - 0.01, xf + 0.8, -0.4, 0.4, z0 - 3.8, z0 - 2.55)
+    curl = box(xf - 0.01, xf + 0.8, -0.4, 1.6, z0 - 4.4, z0 - 3.75) + \
+        box(xf - 0.01, xf + 0.8, 1.0, 1.6, z0 - 4.4, z0 - 3.1)
+    return union([plate, line, eye, shank, curl])
+
+
 def make_static_hull():
+    """Returns {'blue': hull tub, 'black': interior + winch plate} in assembly
+    coordinates; one 2-colour object, printed floor-down."""
     hull = make_hull(static=True)
-    solid = (HULL_OUTER ^ box(-120, 120, -60, 60, 0, RIM_Z)) - box(*WINCH_POCKET)
+    solid = HULL_OUTER ^ box(-120, 120, -60, 60, 0, RIM_Z)
     body = hull + solid
-    # floor (was the deck lid) and interior fused on top
     body = body + box(-90.7, 90.7, -HULL_HALF + 0.3, HULL_HALF - 0.3, RIM_Z - 0.1, LID_Z1)
-    body = body + make_fridge().translate([FRIDGE_POS[0], FRIDGE_POS[1], LID_Z1 - 0.05])
-    for y in (12.0, -12.0):
-        body = body + make_seat().translate([44.0, y, LID_Z1 - 0.05])
-    body = body + make_dummy_winch().translate([82.0, 0, HULL_BOTTOM + 2.25])
-    # through-bores for the two axles
+    black = make_interior_black() + make_winch_plate()
     for x in (-AXLE_X, AXLE_X):
-        body = body - cyl_y(-HULL_HALF - 5, HULL_HALF + 5, x, AXLE_Z, AX_BORE_R, 32)
-    return body
+        bore = cyl_y(-HULL_HALF - 5, HULL_HALF + 5, x, AXLE_Z, AX_BORE_R, 32)
+        body, black = body - bore, black - bore
+    blue = body - box(IN_X[0], IN_X[1], -IN_Y, IN_Y, SKIN_Z, 300) - black
+    return {"blue": blue, "black": black}
+
+
+def make_fridge_pip(open_lid=True):
+    """Engel-style fridge with a print-in-place lid hinged along its back
+    (rear, -x) edge. Local: base on z=0, centred. Returns (body, lid).
+    open_lid=True: lid standing straight up (how it prints - no overhangs);
+    False: closed (for the assembly view)."""
+    d, w, h = FR
+    body = box(-d / 2, d / 2, -w / 2, w / 2, 0, h)
+    floor_z = h - FR_CANS_DROP - FR_CANS_T                 # cans insert rests here
+    body = body - box(-d / 2 + FR_WALL, d / 2 - FR_WALL, -w / 2 + FR_WALL, w / 2 - FR_WALL, floor_z, h + 1)
+    body = body + box(-d / 2 + 0.15, d / 2 - 0.15, -w / 2 + 0.15, w / 2 - 0.15, -FR_RECESS, 0.01)  # locating tab
+    for i in range(5):                                     # vents on the front face
+        z = 3.0 + i * 1.6
+        body = body - box(d / 2 - 0.4, d / 2 + 1, -w / 2 + 6, -w / 2 + 14, z, z + 0.7)
+    # hinge: axis along y behind the top back edge
+    ax, az = -d / 2 - 0.4, h + FR_GAP + FR_LID_T / 2
+    kn_in = w / 2 - 4.5                                    # lid knuckle half length
+    outer = cyl_y(kn_in + FR_GAP, w / 2, ax, az, FR_KNUCKLE_R, 32) + \
+        cyl_y(-w / 2, -kn_in - FR_GAP, ax, az, FR_KNUCKLE_R, 32)
+    brace = box(ax, -d / 2 + 0.5, kn_in + FR_GAP, w / 2, h - 2.0, az) + \
+        box(ax, -d / 2 + 0.5, -w / 2, -kn_in - FR_GAP, h - 2.0, az)
+    pin = cyl_y(-w / 2 + 0.5, w / 2 - 0.5, ax, az, FR_PIN_R, 24)
+    body = body + outer + brace + pin
+    # lid (closed position), its knuckle round the pin
+    lid = box(-d / 2, d / 2 + 0.6, -w / 2, w / 2, h + FR_GAP, h + FR_GAP + FR_LID_T)
+    lid = lid + box(d / 2 + 0.01, d / 2 + 0.6, -6, 6, h - 2.0, h + FR_GAP + 0.01)      # front latch lip
+    lid = lid + cyl_y(-kn_in, kn_in, ax, az, FR_KNUCKLE_R, 32)
+    lid = lid - cyl_y(kn_in, w, ax, az, FR_KNUCKLE_R + FR_GAP, 32) - cyl_y(-w, -kn_in, ax, az, FR_KNUCKLE_R + FR_GAP, 32)
+    lid = lid - box(ax - 5, -d / 2 + 0.5 + FR_GAP, kn_in, w, h - 3, h + 5) - \
+        box(ax - 5, -d / 2 + 0.5 + FR_GAP, -w, -kn_in, h - 3, h + 5)                   # clear the braces
+    lid = lid - cyl_y(-w, w, ax, az, FR_PIN_R + FR_GAP, 24)                            # hole round the pin
+    lid = lid - box(-d / 2 + 4, d / 2 - 4, -2.5, 2.5, h + FR_GAP + FR_LID_T - 0.4, h + 10)  # handle recess
+    # body must clear the lid knuckle as it turns
+    body = body - (cyl_y(-kn_in - FR_GAP / 2, kn_in + FR_GAP / 2, ax, az, FR_KNUCKLE_R + FR_GAP, 32) - pin)
+    if open_lid:
+        lid = lid.translate([-ax, 0, -az]).rotate([0, -90, 0]).translate([ax, 0, az])
+    return body, lid
+
+
+def make_can_tops():
+    """Thin insert that drops into the fridge: rows of can tops (rim + tab)."""
+    d, w, _ = FR
+    iw, idp = w - 2 * FR_WALL - 0.3, d - 2 * FR_WALL - 0.3
+    base_t = FR_CANS_T - 0.6
+    ins = box(-idp / 2, idp / 2, -iw / 2, iw / 2, 0, base_t)
+    pitch, r = 3.0, 1.42
+    nx, ny = int(idp // pitch), int(iw // pitch)
+    for i in range(nx):
+        for j in range(ny):
+            x = (i - (nx - 1) / 2) * pitch
+            y = (j - (ny - 1) / 2) * pitch
+            can = cyl_z(x, y, base_t - 0.01, FR_CANS_T, r, seg=20) - cyl_z(x, y, FR_CANS_T - 0.25, FR_CANS_T + 1, r - 0.35, seg=20)
+            can = can + box(x - 0.25, x + 0.65, y - 0.35, y + 0.35, FR_CANS_T - 0.26, FR_CANS_T - 0.05)
+            ins = ins + can
+    return ins
 
 
 def _d_section(r, flat, y0, y1):
@@ -1134,15 +1298,22 @@ def make_static_compact(dirs):
     stl_dir = os.path.join(dirs["stl"], "static")
     os.makedirs(stl_dir, exist_ok=True)
     tag = "STATIC shelf model"
-    hull = make_static_hull()
+    hullp = make_static_hull()
+    hull = union(list(hullp.values()))
+    fr_body, fr_lid = make_fridge_pip(open_lid=True)
+    frc_body, frc_lid = make_fridge_pip(open_lid=False)
+    cans = make_can_tops()
     cabp = make_static_cab()
     cab = union(list(cabp.values()))
     rim, tyre = make_rim(), make_tyre(STATIC_TYRE_EXT, STATIC_TYRE_RR)
     panes = [(n, k, make_pane(pts)) for n, k, pts in window_list()]
 
     # assembly (for the preview / view-only file)
+    fpos = [FR_POS[0], FR_POS[1], LID_Z1]
     asm = {"hull": hull, "cab": cab,
-           "aircon": make_static_aircon().translate([AC_POS[0], AC_POS[1], ROOF_Z])}
+           "aircon": make_static_aircon().translate([AC_POS[0], AC_POS[1], ROOF_Z]),
+           "fridge": (frc_body + frc_lid).translate(fpos),
+           "cans": cans.translate([fpos[0], fpos[1], fpos[2] + FR[2] - FR_CANS_DROP - FR_CANS_T])}
     for name, kind, pane in panes:
         asm["pane_" + name] = pane.transform(_frame(kind))
     for i, x in enumerate((-AXLE_X, AXLE_X)):
@@ -1153,13 +1324,13 @@ def make_static_compact(dirs):
             asm["rim_%s%d" % (side, i)] = put(rim)
             asm["tyre_%s%d" % (side, i)] = put(tyre, HUB_FLANGE_T)
         asm["axle_%d" % i] = make_axle().translate([x, 0, AXLE_Z])
-    clash = sum((asm["cab"] ^ asm[k]).volume() for k in asm if k.startswith(("rim_", "tyre_"))) + \
-        sum((asm["hull"] ^ asm[k]).volume() for k in asm if k.startswith("tyre_"))
+    clash = sum((asm["cab"] ^ asm[k]).volume() for k in asm if k.startswith(("rim_", "tyre_", "fridge", "cans"))) + \
+        sum((asm["hull"] ^ asm[k]).volume() for k in asm if k.startswith(("tyre_", "fridge", "cans")))
     print("Static model clash check (should be ~0): %.2f mm3" % clash)
 
     BLUE, TPU_BLACK, GOLD, BLACK, PETG, WHITE = 1, 2, 3, 4, 5, 6
     flat = {
-        "hull": lay_flat(hull),
+        "fridge": lay_flat(fr_body + fr_lid), "cans": lay_flat(cans),
         "rim": lay_flat(rim.rotate([180, 0, 0])), "tyre": lay_flat(tyre),
         "aircon": lay_flat(make_static_aircon()),
         "axle": lay_flat(make_axle().rotate([0, 90, 0])),           # printed on its full-length flat
@@ -1167,36 +1338,41 @@ def make_static_compact(dirs):
     for c, m in lay_flat_parts(cabp, flip=True).items():            # roof down, logo on the bed
         flat["cab_" + c] = m
     flat["cab"] = union([flat["cab_" + c] for c in cabp])
+    for c, m in lay_flat_parts(hullp).items():                      # floor down
+        flat["hull_" + c] = m
+    flat["hull"] = union([flat["hull_" + c] for c in hullp])
     CAB_EXT = {"blue": BLUE, "black": BLACK, "white": WHITE, "gold": GOLD}
     hide = {"flush_into_infill": "1"}       # purge colour changes into hidden infill
 
     def plates_at(k):
-        """All three plates at uniform scale factor k (1.0 = 1:22)."""
+        """All plates at uniform scale factor k (1.0 = 1:22). Grouped by colour so
+        each plate has as few colour changes as possible."""
         S = {n: m.scale([k, k, k]) for n, m in flat.items()}
         cab_parts = [("Cab %s" % c, S["cab_" + c], CAB_EXT[c]) for c in ("blue", "black", "white", "gold")]
+        hull_parts = [("Hull blue", S["hull_blue"], BLUE), ("Interior black", S["hull_black"], BLACK)]
         g = 4.0
-        hb, cb = S["hull"].bounding_box(), S["cab"].bounding_box()
-        hy = 5 + (cb[4] - cb[1]) + g
+        p1 = place([("Cab (roof down) - blue, black lights, white lenses, gold logo", S["cab"], 5, 5, BLUE,
+                     dict(hide, enable_support="1", support_type="tree(auto)",
+                          # the 4 wheel-arch humps inside the cab hang over the inside of
+                          # the roof, so their supports have to start on the model
+                          support_on_build_plate_only="0", __parts__=cab_parts))])
+        p2 = place([("Hull + black interior + winch plate", S["hull"], 5, 5, BLUE,
+                     dict(hide, __parts__=hull_parts))])
         rd = S["rim"].bounding_box()[3] - S["rim"].bounding_box()[0]
-        ry = hy + (hb[4] - hb[1]) + g
-        items = [("Cab (roof down) - blue, black lights, white lenses, gold logo", S["cab"], 5, 5, BLUE,
-                  dict(hide, enable_support="1", support_type="tree(auto)",
-                       # the 4 wheel-arch humps inside the cab hang over the inside of
-                       # the roof, so their supports have to start on the model
-                       support_on_build_plate_only="0",
-                       __parts__=cab_parts)),
-                 ("Hull + floor + interior", S["hull"], 5, hy, BLUE, dict(hide))]
-        items += [("Rim %d" % (i + 1), S["rim"], 5 + i * (rd + g), ry, BLACK) for i in range(4)]
-        x2 = (cb[3] - cb[0]) + 5 + g
-        items += [("Roof aircon (white)", S["aircon"], x2, 5, WHITE)]
-        ay = 5 + 44 * k + g
-        items += [("Axle %s" % n, S["axle"], x2 + 12 * k + g + j * 12, ay, BLACK,
-                   {"brim_type": "outer_only", "brim_width": "3"})
+        items = [("Rim %d" % (i + 1), S["rim"], 5 + (i % 2) * (rd + g), 5 + (i // 2) * (rd + g), BLACK)
+                 for i in range(4)]
+        ax0 = 5 + 2 * (rd + g)
+        items += [("Axle %s" % n, S["axle"], ax0 + j * 12, 5, BLACK, {"brim_type": "outer_only", "brim_width": "3"})
                   for j, n in enumerate(("front", "rear"))]
-        p1 = place(items)
+        p3 = place(items)
+        fb = S["fridge"].bounding_box()
+        p4 = place([("Fridge (print-in-place lid, prints open)", S["fridge"], 5, 5, WHITE),
+                    ("Fridge can tops insert", S["cans"], 5 + (fb[3] - fb[0]) + g, 5, WHITE),
+                    ("Roof aircon", S["aircon"], 5 + (fb[3] - fb[0]) + g, 5 + 34 * k + g, WHITE)])
         td = S["tyre"].bounding_box()[3] - S["tyre"].bounding_box()[0]
-        p2 = place([("Tyre %d" % (i + 1), S["tyre"], 5 + (i % 2) * (td + g), 5 + (i // 2) * (td + g), TPU_BLACK,
-                     {"wall_loops": "3", "sparse_infill_pattern": "gyroid", "sparse_infill_density": "10%"})
+        p5 = place([("Tyre %d" % (i + 1), S["tyre"], 5 + (i % 2) * (td + g), 5 + (i // 2) * (td + g), TPU_BLACK,
+                     {"wall_loops": "3", "sparse_infill_pattern": "gyroid", "sparse_infill_density": "10%",
+                      "brim_type": "no_brim"})
                     for i in range(4)])
         pane_items, px, py, rowh = [], 5.0, 5.0, 0.0
         for name, kind, pane in panes:
@@ -1207,10 +1383,13 @@ def make_static_compact(dirs):
                 px, py, rowh = 5.0, py + rowh + g, 0.0
             pane_items.append((name, m, px, py, PETG))
             px, rowh = px + w_ + g, max(rowh, h_)
-        p3 = place(pane_items)
-        return S, [("1 Body + rims + axles + A/C - blue, black, white, gold PLA (AMS lite, all 4 slots)", p1),
-                   ("2 Tyres - black soft TPU (75A)", p2),
-                   ("3 Windows - translucent PETG", p3)]
+        p6 = place(pane_items)
+        return S, [("1 Cab - blue, black, white, gold PLA (AMS lite)", p1),
+                   ("2 Hull + interior - blue + black PLA", p2),
+                   ("3 Rims + axles - black PLA", p3),
+                   ("4 Fridge, can tops, aircon - white PLA", p4),
+                   ("5 Tyres - black soft TPU (75A)", p5),
+                   ("6 Windows - translucent PETG", p6)]
 
     k, last = (22.0 / STATIC_SCALE if STATIC_SCALE else 1.0), None
     while k > 0.6:
@@ -1230,7 +1409,7 @@ def make_static_compact(dirs):
     for name, kind, pane in panes:
         to_trimesh(lay_flat(pane).scale([k, k, k])).export(
             os.path.join(stl_dir, "S_window_%s.stl" % name.replace(" ", "_")))
-    proj = "SHERP N1200 %s %s 1-%.0f - A1 project (3 plates).3mf" % (VERSION, tag, scale_label)
+    proj = "SHERP N1200 %s %s 1-%.0f - A1 project (6 plates).3mf" % (VERSION, tag, scale_label)
     bambu_3mf.write_project(os.path.join(dirs["3mf"], proj), plates, "SHERP N1200 %s %s" % (VERSION, tag),
                             overrides={"enable_prime_tower": "0"})   # no tower: purge goes into infill
     print("3MF project:", proj)
