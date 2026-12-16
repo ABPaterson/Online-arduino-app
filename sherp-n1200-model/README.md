@@ -270,6 +270,39 @@ real axle. A dab of glue in the rim sockets makes it permanent. See
 | Tyres | 1800 × 600 mm | 81 × 27 mm |
 | Clearance | 600 mm | 27 mm |
 
+## RC version v0.8: interior on the deck lid
+The deck lid is still the sealed, gasketed, screwed-down lid, so nothing is
+cut into it except the wire holes and the USB-C slot. The black interior
+sits on top of it, the same as the shelf model:
+- seats on a raised floor
+- centre console
+- the driver's left side panel with switches and T-levers
+- skid-steer levers
+
+The whole lid prints in black. The footwell is at lid level, lower than the
+seat platform; a deeper recess would cut into the seal.
+
+**Charging:** open the fridge and lift out the can-tops insert. The USB-C
+slot goes straight down through the fridge floor and the lid to a USB-C
+breakout board, which stands on its edge in a small holder glued under the
+lid. Wire the board to the charge module's input, then seal around the
+holder with silicone.
+
+**Fridge light:** the LED sits in the thickened back wall of the fridge and
+lights the cans when the lid is open. Its wire runs down the wall and
+through the lid.
+
+**Cab:** the fender ledges are solid now, and the cab's supports may start
+on the model, because the wheel-arch humps inside can only be supported
+from the inside of the roof.
+
+The RC still floats with 10.6 mm of freeboard to the gasket (it was
+11.0 mm).
+
+Test slices in Bambu Studio 2.09:
+- **Plate 2** (badge, tray, fridge, can tops): about 1 h 08 m.
+- **Plate 3** (black parts plus the lid and interior): about 4 h 01 m.
+
 ## Print files (`3mf/`)
 **`SHERP N1200 v0.5 RC-AirLoom - A1 project (...).3mf`** or **`... STATIC display - A1 project (...).3mf`**:
 open it in Bambu Studio. Printer, process, filaments and colours are already
@@ -285,9 +318,9 @@ set.
 
 | Plate | Filament | Parts |
 |---|---|---|
-| 1 Body | blue PLA | Hull tub (floor down), cab (roof down, tree supports for the sloped roof) |
-| 2 Details + logo badge | blue PLA + gold PLA (badge only) | Deck lid, logo badge, electronics tray, fridge, 2 seats |
-| 3 Wheels + roof gear | black PLA | 4 hubs, 4 caps, light bar, A/C, beacon |
+| 1 Body | blue PLA | Hull tub (floor down), cab (roof down, tree supports allowed on the model for the arch humps inside) |
+| 2 Logo badge, tray, fridge | blue + gold PLA, white PLA | Logo badge, electronics tray, fridge (print-in-place lid, prints open), can-tops insert |
+| 3 Wheels, roof gear, deck lid + interior | black PLA | 4 hubs, 4 caps, light bar, A/C, beacon, deck lid with the interior on top, USB-C holder |
 | 4 Tyres (+ gasket on the RC version) | black soft TPU (75A) | 4 tyres: 3 walls, gyroid infill 20 % (RC) / 10 % (static) |
 | 5 Windows | translucent PETG | 10 clip-in window panes |
 
@@ -333,6 +366,7 @@ high sales and good ratings. Pick the variant shown in **bold**.
 | 13 | JST-SH 1.0 mm 8-pin plug + socket leads (cab lights unplug from the hull) | 1 pair | https://www.aliexpress.com/item/1005007277314092.html (~$1.09) |
 | 14 | 30 AWG silicone wire | 1 | https://www.aliexpress.com/item/1005001626937991.html (~$4.26) |
 | 15 | Resistors 1/8 W: 47 Ω (white), 100 Ω (red/orange); 100 k + 47 k (battery sense) | – | |
+| 16 | USB-C female power breakout board (6-pin, up to 18 mm wide, 1.6 mm PCB), wired to the charge module's input | 1 | search "USB-C female 6 pin breakout" |
 
 Display-only build: skip part 2, buy 1 TB6612 (winch only), skip 10–11, and wire the lights and winch
 the same way.
@@ -375,8 +409,9 @@ plug, so the cab lifts right off.
 | Light bar + spotlights | Groove under the bar → roof holes → front corner conduits → across the cab shelf → down the hull spine → lid → hull |
 | Headlights | Straight into the front corner conduits |
 | Tail, rear work lights, beacon | Rear corner conduits |
-| Fridge | Down through the fridge and the lid |
-| Spare (dash Hub later) | 5 mm hole in the cab floor between the seats |
+| Fridge light | LED in a pocket in the fridge's back wall (shines on the cans), wire down a hole in the wall, through the lid |
+| USB-C charging | Plug goes in through the fridge (lift the can-tops insert) and the slot in the lid, into the breakout board in the holder under the lid |
+| Spare (dash Hub later) | 5 mm hole in the floor between the seat backs |
 
 All bends are 6 mm radius, so pull the wires through with a guide string.
 Seal each lid hole with a dab of silicone once the wires are through.

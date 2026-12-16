@@ -586,6 +586,9 @@ def make_cab(static=False, details=True):
     details=False: no light pockets or badge recess (the static cab gets
     printed-in multi-colour lights and logo instead - make_static_cab)."""
     cab = cab_outer() - cab_inner()
+    # solid fender ledges: hollow ones leave ceilings inside the cab that
+    # roof-down printing can only support from the cab itself
+    cab = cab + (fenders(inner=True) ^ cab_outer())
     add = []
     for front in (() if static else (True, False)):
         for s in (-1, 1):
@@ -902,10 +905,13 @@ def place(parts_xy):
 
 
 def build(static=False):
-    parts = dict(hull=make_hull(static), cab=make_cab(static), lid=make_lid(static), gasket=make_gasket(),
+    parts = dict(hull=make_hull(static), cab=make_cab(static),
+                 lid=make_lid(static) if static else make_rc_lid(), gasket=make_gasket(),
                  hub=make_hub(static), tyre=make_tyre(), cap=make_cap(), rack=make_lightbar(),
                  aircon=make_aircon(), beacon=make_beacon(), fridge=make_fridge(),
-                 seat=make_seat(), tray=make_tray())
+                 seat=make_seat(), tray=make_tray(),
+                 fridge_pip=make_fridge_pip(open_lid=True, rc=True), cans=make_can_tops(rc=True),
+                 usb=make_usb_holder())
     parts["badge_plate"], parts["badge_logo"] = make_badge()
     parts["panes"] = [(name, kind, make_pane(pts)) for name, kind, pts in window_list()]
     p = parts
@@ -915,9 +921,9 @@ def build(static=False):
         "lightbar": p["rack"].rotate([0, BATTER_DEG, 0]).translate([RACK_X, 0, roof_z(RACK_X) - 0.2]),
         "aircon": p["aircon"].translate([6.0, 0, ROOF_Z]),
         "beacon": p["beacon"].translate([REAR_DUCT_X, DUCT_POD_Y - 1.5, ROOF_Z]),
-        "fridge": p["fridge"].translate([FRIDGE_POS[0], FRIDGE_POS[1], LID_Z1]),
-        "seat_l": p["seat"].translate([44.0, 12.0, LID_Z1]),
-        "seat_r": p["seat"].translate([44.0, -12.0, LID_Z1]),
+        "fridge": union(make_fridge_pip(open_lid=False, rc=True)).translate([FR_POS[0], FR_POS[1], LID_Z1]),
+        "cans": p["cans"].translate([FR_POS[0], FR_POS[1], LID_Z1 + FR[2] - FR_CANS_DROP - FR_CANS_T]),
+        "usb": p["usb"],
         "tray": p["tray"].translate([0, 0, 48.6]),
         "winch": make_dummy_winch().translate([82.0, 0, HULL_BOTTOM + 2.3]),
         "badge_plate": p["badge_plate"].translate([BADGE_POS[0], BADGE_POS[1], ROOF_Z - BADGE_T]),
@@ -935,7 +941,7 @@ def build(static=False):
             asm["tyre_%s%d" % (side, i)] = put(p["tyre"], HUB_FLANGE_T)
             asm["cap_%s%d" % (side, i)] = put(cap_out, TYRE_W)
     if static:
-        for k in ("gasket", "tray"):
+        for k in ("gasket", "tray", "usb"):
             asm.pop(k)
         parts["winch"] = make_dummy_winch()
     else:
@@ -1144,8 +1150,17 @@ def make_interior_black():
     core = core - box(FR_POS[0] - FR[0] / 2 - 0.15, FR_POS[0] + FR[0] / 2 + 0.15,
                       FR_POS[1] - FR[1] / 2 - 0.15, FR_POS[1] + FR[1] / 2 + 0.15,
                       fz - FR_RECESS, fz + 1)                               # fridge locating recess
+    return union([core] + interior_fittings(fz - fd))
+
+
+def interior_fittings(lever_z0):
+    """Raised floor, seats, consoles and levers on a floor at LID_Z1 (shared by
+    the shelf-model hull and the RC deck lid). lever_z0: footwell floor height."""
+    fz = LID_Z1
+    fx0 = FOOTWELL[0]
+    px0, px1, ph = PLINTH
     pw = SIDE_PANEL[3]                     # raised floor stops clear of the cab's arch humps
-    parts = [core, box(px0, fx0, -pw, pw, fz - 0.01, fz + ph)]              # raised floor
+    parts = [box(px0, fx0, -pw, pw, fz - 0.01, fz + ph)]                    # raised floor
     for y in (SEAT_Y, -SEAT_Y):
         parts.append(make_static_seat().translate([SEAT_X, y, fz + ph - 0.05]))
     cx0, cx1, cw, ctop = CONSOLE
@@ -1166,8 +1181,8 @@ def make_interior_black():
     side = side + _lever(sx1 - 6.8, ym, stop - 0.01, stop + 5.5, t=1.2, tee=True)   # handbrake
     parts.append(side)
     for dy in (-STEER_DY, STEER_DY):                                         # skid-steer levers
-        parts.append(_lever(STEER_X, SEAT_Y + dy, fz - fd - 0.01, fz + 21.0))
-    return union(parts)
+        parts.append(_lever(STEER_X, SEAT_Y + dy, lever_z0 - 0.01, fz + 21.0))
+    return parts
 
 
 def make_winch_plate():
@@ -1201,7 +1216,7 @@ def make_static_hull():
     return {"blue": blue, "black": black}
 
 
-def make_fridge_pip(open_lid=True):
+def make_fridge_pip(open_lid=True, rc=False):
     """Engel-style fridge with a print-in-place lid hinged along its back
     (rear, -x) edge. Local: base on z=0, centred. Returns (body, lid).
     open_lid=True: lid standing straight up (how it prints - no overhangs);
@@ -1211,6 +1226,17 @@ def make_fridge_pip(open_lid=True):
     floor_z = h - FR_CANS_DROP - FR_CANS_T                 # cans insert rests here
     body = body - box(-d / 2 + FR_WALL, d / 2 - FR_WALL, -w / 2 + FR_WALL, w / 2 - FR_WALL, floor_z, h + 1)
     body = body + box(-d / 2 + 0.15, d / 2 - 0.15, -w / 2 + 0.15, w / 2 - 0.15, -FR_RECESS, 0.01)  # locating tab
+    if rc:
+        # RC: USB-C charging slot straight down through the fridge floor to the
+        # socket under the deck lid (the can-tops insert hides it), and the
+        # fridge light: an LED in a thickened back wall, wire down the wall.
+        ux, uy = RC_USB_SLOT
+        body = body - box(-ux / 2, ux / 2, -uy / 2, uy / 2, -FR_RECESS - 1, floor_z + 0.01)
+        bx0 = -d / 2 + FR_WALL - 0.01
+        body = body + box(bx0, bx0 + FR_LED_BLOCK, -2.5, 2.5, floor_z - 0.01, h - 0.5)
+        lx = bx0 + FR_LED_BLOCK
+        body = body - box(lx - LED_POCKET[2], lx + 0.01, -LED_POCKET[0] / 2, LED_POCKET[0] / 2, h - 3.2, h - 1.6)
+        body = body - cyl_z(lx - 0.7, 0, -FR_RECESS - 1, h - 2.4, 0.6, seg=12)
     for i in range(5):                                     # vents on the front face
         z = 3.0 + i * 1.6
         body = body - box(d / 2 - 0.4, d / 2 + 1, -w / 2 + 6, -w / 2 + 14, z, z + 0.7)
@@ -1239,8 +1265,9 @@ def make_fridge_pip(open_lid=True):
     return body, lid
 
 
-def make_can_tops():
-    """Thin insert that drops into the fridge: rows of can tops (rim + tab)."""
+def make_can_tops(rc=False):
+    """Thin insert that drops into the fridge: rows of can tops (rim + tab).
+    rc=True: notched at the back for the fridge-light block."""
     d, w, _ = FR
     iw, idp = w - 2 * FR_WALL - 0.3, d - 2 * FR_WALL - 0.3
     base_t = FR_CANS_T - 0.6
@@ -1254,7 +1281,60 @@ def make_can_tops():
             can = cyl_z(x, y, base_t - 0.01, FR_CANS_T, r, seg=20) - cyl_z(x, y, FR_CANS_T - 0.25, FR_CANS_T + 1, r - 0.35, seg=20)
             can = can + box(x - 0.25, x + 0.65, y - 0.35, y + 0.35, FR_CANS_T - 0.26, FR_CANS_T - 0.05)
             ins = ins + can
+    if rc:
+        bx = -idp / 2 + FR_LED_BLOCK + 0.15
+        ins = ins - box(-idp / 2 - 1, bx, -2.8, 2.8, -1, FR_CANS_T + 1)
     return ins
+
+
+# RC deck lid with the interior on top (v0.8). The lid is still the sealed,
+# gasketed, screwed-down deck; the black interior sits on it, so the
+# footwell is at lid level (a recess would cut into the seal).
+RC_USB_SLOT = (7.2, 13.2)      # x, y through lid + fridge floor for a USB-C plug
+FR_LED_BLOCK = 1.6             # thickened fridge back wall holding the LED
+RC_SPARE = (46.0, 0.0)         # spare wire hole, between the seat backs
+USB_BOARD = (16.4, 2.0, 12.0)  # cradle under the lid: inner width (y), slot (x), depth
+
+
+def make_usb_holder():
+    """USB-C holder glued under the deck lid (assembly coords): a plate with the
+    plug slot, and two grooved rails that hold a USB-C breakout board standing
+    on its edge, socket facing up into the slot. Prints plate-down."""
+    fx, fy = FR_POS
+    bw, bt, bd = USB_BOARD
+    ux, uy = RC_USB_SLOT
+    plate = box(fx - 4.0, fx + 4.0, fy - bw / 2 - 1.6, fy + bw / 2 + 1.6, LID_Z0 - 1.2, LID_Z0)
+    rails = union([box(fx - 4.0, fx + 4.0, *sorted((fy + sgn * bw / 2, fy + sgn * (bw / 2 + 1.6))),
+                       LID_Z0 - bd, LID_Z0 - 1.19) for sgn in (-1, 1)])
+    h = plate + rails
+    h = h - box(fx - ux / 2, fx + ux / 2, fy - uy / 2, fy + uy / 2, LID_Z0 - 2, LID_Z0 + 1)
+    h = h - box(fx - bt / 2, fx + bt / 2, fy - bw / 2 - 0.8, fy + bw / 2 + 0.8, LID_Z0 - bd - 1, LID_Z0 - 1.6)
+    return h
+
+
+def make_rc_lid():
+    """RC deck lid (assembly coords, z 65..67) with the black interior on top."""
+    lid = box(-90.7, 90.7, -HULL_HALF + 0.3, HULL_HALF - 0.3, LID_Z0, LID_Z1)
+    for x in (-BOLT_X, BOLT_X):
+        for y in (-BOLT_Y, BOLT_Y):
+            lid = lid + cyl_z(x, y, LID_Z1 - 0.1, LID_Z1 + 6.0, 3.0)
+    lid = lid + union(interior_fittings(LID_Z1))
+    fx, fy = FR_POS
+    cut = []
+    for x in (-BOLT_X, BOLT_X):
+        for y in (-BOLT_Y, BOLT_Y):
+            cut.append(cyl_z(x, y, LID_Z0 - 1, LID_Z1 + 7, 1.25, seg=20))   # M3 self-tap
+    for front in (True, False):
+        for s in (-1, 1):
+            cut.append(cyl_z(duct_bottom_x(front), s * DUCT_DROP_Y, LID_Z0 - 1, LID_Z1 + 1, 1.9, seg=20))
+    cut.append(cyl_z(RC_SPARE[0], RC_SPARE[1], LID_Z0 - 1, LID_Z1 + 4, 2.5, seg=24))
+    ux, uy = RC_USB_SLOT
+    cut.append(box(fx - ux / 2, fx + ux / 2, fy - uy / 2, fy + uy / 2, LID_Z0 - 1, LID_Z1 + 1))
+    led_x = fx - FR[0] / 2 + FR_WALL + FR_LED_BLOCK - 0.7
+    cut.append(cyl_z(led_x, fy, LID_Z0 - 1, LID_Z1 + 1, 1.2, seg=16))          # fridge light wire
+    cut.append(box(fx - FR[0] / 2 - 0.15, fx + FR[0] / 2 + 0.15, fy - FR[1] / 2 - 0.15, fy + FR[1] / 2 + 0.15,
+                   LID_Z1 - FR_RECESS, LID_Z1 + 1))                             # fridge locating recess
+    return lid - union(cut)
 
 
 def _d_section(r, flat, y0, y1):
@@ -1474,8 +1554,8 @@ def make_variant(static, dirs):
         "lid": printed_mass(p["lid"], PLA), "gasket": printed_mass(p["gasket"], TPU),
         "4 hubs": 4 * printed_mass(p["hub"], PLA), "4 caps": 4 * printed_mass(p["cap"], PLA),
         "4 tyres": 4 * printed_mass(p["tyre"], TPU, 1.2),
-        "roof + interior": sum(printed_mass(p[k], PLA) for k in ("rack", "aircon", "beacon", "fridge", "tray"))
-        + 2 * printed_mass(p["seat"], PLA),
+        "roof + fridge": sum(printed_mass(p[k], PLA) for k in ("rack", "aircon", "beacon", "cans", "usb", "tray"))
+        + printed_mass(union(list(p["fridge_pip"])), PLA),
     }
     total = sum(pm.values()) + (0 if static else sum(HARDWARE_G.values()))
     buoy = union([HULL_OUTER ^ box(-200, 200, -200, 200, -10, RIM_Z)] +
@@ -1492,7 +1572,7 @@ def make_variant(static, dirs):
     parts = {
         "01_hull_tub_print_floor_down": lay_flat(p["hull"]),
         "02_cab_print_roof_down": lay_flat(p["cab"], flip=True),
-        "03_deck_lid": lay_flat(p["lid"]),
+        "03_deck_lid_with_interior_BLACK": lay_flat(p["lid"]),
         "04_gasket_TPU": lay_flat(p["gasket"]),
         "05_wheel_hub_x4": lay_flat(p["hub"]),
         "06_tyre_x4_TPU": lay_flat(p["tyre"]),
@@ -1500,8 +1580,9 @@ def make_variant(static, dirs):
         "08_roof_light_bar": lay_flat(p["rack"]),
         "09_roof_aircon": lay_flat(p["aircon"]),
         "10_beacon": lay_flat(p["beacon"]),
-        "11_fridge": lay_flat(p["fridge"]),
-        "12_seat_x2": lay_flat(p["seat"]),
+        "11_fridge_lid_prints_open_WHITE": lay_flat(union(list(p["fridge_pip"]))),
+        "12_fridge_can_tops": lay_flat(p["cans"]),
+        "18_usb_c_holder_under_lid": lay_flat(p["usb"], flip=True),
         "13_electronics_tray": lay_flat(p["tray"]),
         "14_logo_badge_plate_BLUE": lay_flat(p["badge_plate"]),
         "15_logo_badge_logo_GOLD": p["badge_logo"].translate([0, 0, -BADGE_T]),
@@ -1521,7 +1602,7 @@ def make_variant(static, dirs):
     to_trimesh(assembled).export(os.path.join(stl_dir, "00_assembled_preview_DO_NOT_PRINT.stl"))
 
     P = parts
-    BLUE, TPU_BLACK, GOLD, BLACK, PETG = 1, 2, 3, 4, 5
+    BLUE, TPU_BLACK, GOLD, BLACK, PETG, WHITE = 1, 2, 3, 4, 5, 6
     badge_parts = [("Badge plate (blue)", P["14_logo_badge_plate_BLUE"], BLUE),
                    ("Sherp Australia logo (gold)", P["15_logo_badge_logo_GOLD"].translate(
                        [-(P["14_logo_badge_plate_BLUE"].bounding_box()[0] + BADGE[0] / 2), 0, BADGE_T]), GOLD)]
@@ -1538,23 +1619,25 @@ def make_variant(static, dirs):
         ("1 Body - blue PLA", place([
             ("Hull tub", P["01_hull_tub_print_floor_down"], 10, 8, BLUE),
             ("Cab (roof down)", P["02_cab_print_roof_down"], 10, 76, BLUE,
+             # the wheel-arch humps inside the cab hang over the inside of the
+             # roof, so their supports have to start on the model
              {"enable_support": "1", "support_type": "tree(auto)",
-              "support_on_build_plate_only": "1"})])),
-        ("2 Details + logo badge - blue PLA, gold logo", place(
-            [("Deck lid", P["03_deck_lid"], 8, 6, BLUE),
-             ("Sherp Australia logo badge", union([q for _, q, _ in badge_parts]), 8, 70, BLUE,
+              "support_on_build_plate_only": "0"})])),
+        ("2 Logo badge, tray, fridge - blue, gold, white", place(
+            [("Sherp Australia logo badge", union([q for _, q, _ in badge_parts]), 8, 6, BLUE,
               {"__parts__": badge_parts}),
-             (("Dummy winch", P["17_dummy_winch"], 84, 70, BLUE) if static else
-              ("Electronics tray", P["13_electronics_tray"], 84, 70, BLUE)),
-             ("Fridge", P["11_fridge"], 165, 70, BLUE),
-             ("Seat 1", P["12_seat_x2"], 165, 100, BLUE),
-             ("Seat 2", P["12_seat_x2"], 205, 100, BLUE)])),
-        ("3 Wheels + roof gear - black PLA", place(
+             (("Dummy winch", P["17_dummy_winch"], 84, 6, BLUE) if static else
+              ("Electronics tray", P["13_electronics_tray"], 84, 6, BLUE)),
+             ("Fridge (print-in-place lid, prints open)", P["11_fridge_lid_prints_open_WHITE"], 8, 80, WHITE),
+             ("Fridge can tops (covers the USB-C port)", P["12_fridge_can_tops"], 60, 80, WHITE)])),
+        ("3 Wheels, roof gear, deck lid + interior - black PLA", place(
             [("Wheel hub %d" % (i + 1), P["05_wheel_hub_x4"], 8 + i * 42, 6, BLACK) for i in range(4)] +
             [("Wheel cap %d" % (i + 1), P["07_wheel_cap_x4"], 8 + i * 42, 50, BLACK) for i in range(4)] +
             [("Roof light bar", P["08_roof_light_bar"].rotate([0, 0, 90]), 8, 96, BLACK),
              ("Roof aircon", P["09_roof_aircon"].rotate([0, 0, 90]), 8, 112, BLACK),
-             ("Beacon", P["10_beacon"], 60, 112, BLACK)])),
+             ("Beacon", P["10_beacon"], 60, 112, BLACK),
+             ("Deck lid + interior", P["03_deck_lid_with_interior_BLACK"], 8, 150, BLACK),
+             ("USB-C holder (glue under the lid)", P["18_usb_c_holder_under_lid"], 200, 150, BLACK)])),
         ("4 Tyres%s - black soft TPU (75A)" % ("" if static else " + gasket"), place(
             [("Tyre %d" % (i + 1), P["06_tyre_x4_TPU"], 30 + (i % 2) * 100, 6 + (i // 2) * 86, TPU_BLACK,
               {"wall_loops": "3", "sparse_infill_pattern": "gyroid",
@@ -1625,9 +1708,10 @@ def render(asm, out_png):
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
     blue = "#1f5fbf"
-    colours = {"hull": blue, "cab": blue, "lid": blue, "gasket": "#111111",
+    colours = {"hull": blue, "cab": blue, "lid": "#1c1c1c", "gasket": "#111111", "usb": "#1c1c1c",
+               "cans": "#b8b8b8",
                "lightbar": "#1a1a1a", "aircon": "#1a1a1a", "beacon": "#e08a00",
-               "fridge": blue, "seat_l": blue, "seat_r": blue, "tray": blue,
+               "fridge": "#f0f0f0", "seat_l": blue, "seat_r": blue, "tray": blue,
                "badge_plate": blue, "badge_logo": "#d4a017"}
     for k in asm:
         if k.startswith(("hub_", "cap_", "tyre_")):
