@@ -1033,9 +1033,15 @@ def make_static_cab():
     black, white = [], []
     # blue mount: the roof carried forward flat over the batter to the bar
     x0, xb, xf = SBAR_X
-    mount = side_prism([(x0, roof_z(x0) - CAB_WALL * 0.6), (xb, roof_z(xb) - CAB_WALL * 0.6),
-                        (xb, ROOF_Z), (x0, ROOF_Z)], -SBAR_Y, SBAR_Y)
+    # (filled right down to the windscreen top, so there's no pocket under the
+    # bar: printed roof-down that pocket can't be supported from the bed)
+    xw, zw = CAB_ROOF_FRONT
+    mount = side_prism([(x0, roof_z(x0) - CAB_WALL * 0.6), (xw - 0.3, zw - CAB_WALL * 0.6),
+                        (xw, zw), (xw, ROOF_Z), (x0, ROOF_Z)], -SBAR_Y, SBAR_Y)
     shell = shell + (mount - cab_inner() - windows)
+    # solid fender ledges: hollow ones leave ceilings inside that roof-down
+    # printing can only support from the cab itself
+    shell = shell + ((fenders(inner=True) ^ cab_outer()) - windows)
     # slim black bar on its front, one long white lens across the face
     bz = ROOF_Z - SBAR_H
     bar = box(xb - 0.01, xf, -SBAR_Y, SBAR_Y, bz, ROOF_Z)
@@ -1092,9 +1098,21 @@ def _d_section(r, flat, y0, y1):
     return cyl_y(y0, y1, 0, 0, r, 48) - box(-r - 1, -flat, y0 - 1, y1 + 1, -r - 1, r + 1)
 
 
+AX_KEY_LEN = AX_SOCK + 0.5   # D-flat only on the ends that sit in the rims (+0.5 mm)
+AX_PRINT_FLAT = 0.3          # shallow full-length flat on the far side, for bed grip
+
+
 def make_axle():
-    """Through-axle, centred on y=0, axis along y at x=z=0."""
-    return _d_section(AX_R, AX_FLAT, -AX_LEN / 2, AX_LEN / 2)
+    """Through-axle, centred on y=0, axis along y at x=z=0. Round through the
+    hull so it turns freely in the bore; D-flat (on -x) only on the last
+    AX_KEY_LEN at each end, where it keys into the rims. A 0.3 mm flat along
+    the +x side lets it lie on the bed (it prints on that side)."""
+    h = AX_LEN / 2
+    rod = cyl_y(-h, h, 0, 0, AX_R, 48)
+    rod = rod - box(AX_R - AX_PRINT_FLAT, AX_R + 1, -h - 1, h + 1, -AX_R - 1, AX_R + 1)
+    for y0, y1 in ((-h - 1, -h + AX_KEY_LEN), (h - AX_KEY_LEN, h + 1)):
+        rod = rod - box(-AX_R - 1, -AX_FLAT, y0, y1, -AX_R - 1, AX_R + 1)
+    return rod
 
 
 def make_rim():
@@ -1144,7 +1162,7 @@ def make_static_compact(dirs):
         "hull": lay_flat(hull),
         "rim": lay_flat(rim.rotate([180, 0, 0])), "tyre": lay_flat(tyre),
         "aircon": lay_flat(make_static_aircon()),
-        "axle": lay_flat(make_axle().rotate([0, -90, 0])),          # printed on its flat
+        "axle": lay_flat(make_axle().rotate([0, 90, 0])),           # printed on its full-length flat
     }
     for c, m in lay_flat_parts(cabp, flip=True).items():            # roof down, logo on the bed
         flat["cab_" + c] = m
@@ -1162,7 +1180,10 @@ def make_static_compact(dirs):
         rd = S["rim"].bounding_box()[3] - S["rim"].bounding_box()[0]
         ry = hy + (hb[4] - hb[1]) + g
         items = [("Cab (roof down) - blue, black lights, white lenses, gold logo", S["cab"], 5, 5, BLUE,
-                  dict(hide, enable_support="1", support_type="tree(auto)", support_on_build_plate_only="1",
+                  dict(hide, enable_support="1", support_type="tree(auto)",
+                       # the 4 wheel-arch humps inside the cab hang over the inside of
+                       # the roof, so their supports have to start on the model
+                       support_on_build_plate_only="0",
                        __parts__=cab_parts)),
                  ("Hull + floor + interior", S["hull"], 5, hy, BLUE, dict(hide))]
         items += [("Rim %d" % (i + 1), S["rim"], 5 + i * (rd + g), ry, BLACK) for i in range(4)]

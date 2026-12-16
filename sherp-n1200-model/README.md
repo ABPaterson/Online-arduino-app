@@ -73,6 +73,12 @@ object, so nothing gets glued on the roof any more.
 - **Separate parts:** the A/C unit (white PLA) is the only glue-on roof part.
   A tab under it drops into a 0.7 mm locating recess in the roof, so it can
   only go on square and centred. Add a dab of glue.
+- **Supports:** the cab is set to tree supports that may start on the
+  model. The 4 wheel-arch humps inside the cab hang over the inside of the
+  roof when it prints roof-down, so their supports grow from the roof's
+  inner surface. They snap out through the open bottom of the cab. The
+  fender ledges are solid, and the light bar sits on a solid blue mount, so
+  nothing else needs support from inside.
 - **Purging:** the prime tower is off, and the cab and hull have "flush into
   this object's infill" on, so most of the purge from each colour change is
   hidden inside the parts.
@@ -115,10 +121,11 @@ sidewall wraps round the hub cap so the rim sits recessed inside the tyre.
 Overall width is 125 mm (about 2.74 m full size). See
 `renders/static_tyre_before_after.png`.
 
-**Wheels mount on two through-axles** (printed in black on plate 1, lying on
-their flat). Each 6 mm axle slides through a bore that runs right across the
-solid hull (57 mm of bearing), and a rim pushes onto each D-shaped end
-(11.5 mm deep socket). Both wheels of a pair sit on one rigid axle, so they
+**Wheels mount on two through-axles** (printed in black on plate 1). Each
+6 mm axle is **round where it runs through the hull**, so it turns smoothly
+in the bore (57 mm of bearing across the solid hull). Only the last 12.5 mm
+at each end has the D-flat, which keys into the rim's 11.5 mm deep socket.
+A 0.3 mm flat along the whole length gives it a footprint to print on. Both wheels of a pair sit on one rigid axle, so they
 stay square and can't lean or sag, and the pair still rolls together like a
 real axle. A dab of glue in the rim sockets makes it permanent. See
 `renders/static_axle_section.png`.
