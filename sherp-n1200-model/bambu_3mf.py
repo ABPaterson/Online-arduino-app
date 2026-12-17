@@ -43,6 +43,12 @@ FILAMENT_OVERRIDES = {
     # very soft TPU (Shore ~75A): feed slowly and don't retract, or it buckles
     2: {"filament_max_volumetric_speed": "1.8", "filament_retraction_length": "0",
         "filament_settings_id": "Soft TPU (75A) - based on Bambu TPU 90A @BBL A1"},
+    # clear windows: hotter, slower, little fan and a touch more flow so the
+    # lines melt into each other with no air gaps (clearer, less milky)
+    5: {"nozzle_temperature": "255", "nozzle_temperature_initial_layer": "255",
+        "fan_min_speed": "10", "fan_max_speed": "20", "filament_flow_ratio": "1.05",
+        "filament_max_volumetric_speed": "5",
+        "filament_settings_id": "Clear windows PETG - based on Bambu PETG Translucent @BBL A1"},
 }
 DROP_KEYS = {"inherits", "from", "instantiation", "setting_id", "name",
              "type", "description", "base_id", "filament_id_for_ams",

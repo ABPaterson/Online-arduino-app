@@ -2,7 +2,7 @@
 
 A 3D-printable SHERP N 1200 built to demonstrate AirLoom. One hull works two
 ways:
-- **Display:** lights, winch and fridge light only.
+- **Display:** lights and fridge light only.
 - **RC:** 4-wheel skid steer like the real vehicle. It drives outside and
   floats, paddling with its tyre lugs.
 
@@ -31,9 +31,32 @@ windows and tyres:
 | Cab | Wiring conduits and LED wire holes | No conduits or wire holes (light bezels kept as detail) |
 | Cab fixing | Lid + TPU gasket + 4 × M3 × 40 from underneath (lift-off) | Lid and cab simply **glued** onto the hull |
 | Wheels | Hubs press onto the N20 motor D-shafts | Hubs fixed with **M3 × 30** screws (heads hidden under the caps) |
-| Winch | EY RC metal winch, driven | **Printed dummy winch** (or glue the EY RC winch in as a static detail) |
-| Electronics | ESP32-S3, motors, lights, winch (see below) | None |
+| Winch | None (v0.9): glue-on black fairlead plate + hook on the nose | Fairlead plate + hook printed onto the hull front |
+| Electronics | ESP32-S3, motors, lights (see below) | None |
 | Weight | ~562 g all-up, floats | ~368 g printed |
+
+## What's new in v0.9
+- **Hollow tyres, much squishier.** Each tyre now has a designed hollow
+  inside it, so the slicer can't fill it in.
+  - **Walls:** **1.0 mm** sidewalls and tread on the shelf model, 1.4 mm on
+    the RC (it carries the weight). The paddles are unchanged.
+  - **Printing:** the cavity roof follows the shoulder and then runs at 45°
+    down to the bore ring, so it prints flat with **no supports**.
+  - **Settings:** 3 walls, 5% gyroid infill (that only reaches the thick
+    bore ring and roof), 4 top and 5 bottom layers, no brim.
+  - **Material:** about half the TPU (shelf 47 cm³, was 101 cm³).
+  - **Shelf tyres** have a small air vent into the rim side, so they squash
+    right down.
+  - **RC tyres** are sealed, like air bladders on the real thing, so they
+    add buoyancy. Freeboard is now 12.0 mm.
+- **RC winch removed.** The bow pocket is gone, and the RC gets the same
+  black fairlead plate and hook as the shelf model, as a small glue-on part.
+- **Clearer windows.** The window plate prints the panes fully solid, with
+  every line running the same way. The PETG slot runs at 255 °C, 10–20%
+  fan, flow 1.05 and up to 5 mm³/s. For the clearest result, wipe a thin
+  coat of clear gloss lacquer or UV resin on the textured (bed) side.
+
+![tyre section](renders/tyre_section.png)
 
 ## Design rules for every version (unless stated otherwise)
 These apply to the 1:22 shelf model, the 1:22 RC model and the 1:7 RC build.
@@ -353,8 +376,8 @@ high sales and good ratings. Pick the variant shown in **bold**.
 |---|---|---|---|
 | 1 | ESP32-S3 SuperMini (22.5 × 18 mm, Wi-Fi + BLE) | 1 (+1 spare) | https://www.aliexpress.com/item/1005010376539004.html (~$1.09) |
 | 2 | N20 metal-gear motor, **6 V 100 RPM**, 3 mm D shaft, *no* rear shaft | 4 (+1) | https://www.aliexpress.com/item/1005009004059913.html (~$2.62, 10k+ sold) |
-| 3 | TB6612FNG dual motor driver (one per side + one for the winch) | **3** | https://www.aliexpress.com/item/1005007791592995.html (~$1.99, 10k+ sold) |
-| 4 | **EY RC all-metal winch, 1:24 "Style C"** (38.3 mm wide, ~19 g, 2-wire DC motor, hook + fairlead) | 1 | https://www.aliexpress.com/item/1005012696674898.html (~AU$16, 5★); choose the 1:24 / Style C option |
+| 3 | TB6612FNG dual motor driver (one per side) | **2** | https://www.aliexpress.com/item/1005007791592995.html (~$1.99, 10k+ sold) |
+| 4 | ~~EY RC winch~~ dropped in v0.9: the RC has no external winch, only the printed fairlead plate and hook | – | |
 | 5 | 2S 7.4 V 1000 mAh LiPo (≤ 58 × 34 × 16 mm) | 1 | https://www.aliexpress.com/item/1005010142445384.html (~$4.69) |
 | 6 | USB-C 2S **8.4 V** charge module with balance support | 1 | https://www.aliexpress.com/item/1005007170943596.html (~$3.39, 10k+ sold) |
 | 7 | Mini560 buck, **5 V** fixed (for the ESP32 and LEDs) | 1 | https://www.aliexpress.com/item/1005012462207466.html (~$1.09) |
@@ -368,13 +391,11 @@ high sales and good ratings. Pick the variant shown in **bold**.
 | 15 | Resistors 1/8 W: 47 Ω (white), 100 Ω (red/orange); 100 k + 47 k (battery sense) | – | |
 | 16 | USB-C female power breakout board (6-pin, up to 18 mm wide, 1.6 mm PCB), wired to the charge module's input | 1 | search "USB-C female 6 pin breakout" |
 
-Display-only build: skip part 2, buy 1 TB6612 (winch only), skip 10–11, and wire the lights and winch
-the same way.
+Display-only build (lights only): skip parts 2–4 and 10–11, and wire the lights the same way.
 
 ## Wiring (ESP32-S3 SuperMini)
 ```
 2S LiPo ── charge module (USB-C, balance) ── IP67 latching button ──┬── TB6612 #1 + #2  VM
-                                                                     ├── (TB6612 #3 VM for the winch is fed from the 5 V supply below)
                                                                      └── Mini560 5 V ──► ESP32 5V pin, TB6612 VCC
 GPIO1  headlights     2 × white   47 Ω each
 GPIO2  tail / BRAKE   2 × red    100 Ω  (dim = tail, bright = brake, automatic)
@@ -383,7 +404,7 @@ GPIO4  spotlights     2 × white   47 Ω  (on the light bar ends)
 GPIO5  rear work / REVERSE lights 2 × white 47 Ω  (come on automatically in reverse)
 GPIO6  fridge         1 × white   47 Ω
 GPIO7  battery sense  100 k / 47 k divider from the battery +
-GPIO8  winch IN1 + GPIO43 winch IN2 (TB6612 #3: AIN1/AIN2, PWMA=STBY=3V3, VM = the 5 V supply - RC winches run at ~4.8-6 V)
+GPIO8  spare (was the winch until v0.9)
 GPIO9  left  motors IN1   GPIO10 left  motors IN2   (TB6612 #1: AIN1=BIN1, AIN2=BIN2, PWMA=PWMB=STBY=3V3)
 GPIO11 right motors IN1   GPIO12 right motors IN2   (TB6612 #2 the same)
 GPIO13 amber beacon   1 × orange 100 Ω
@@ -423,9 +444,9 @@ Seal each lid hole with a dab of silicone once the wires are through.
    cradle.
 3. **Wheels:** push the tyre over the hub keys, press the hub onto the N20
    D-shaft (a drop of CA), then press in the cap.
-4. **Winch:** screw the winch onto the bumper tray (2 × M2) and feed its
-   lead through the small hole into the hull, then seal the hole with
-   silicone.
+4. **Winch plate:** glue the black fairlead plate and hook onto the flat
+   of the nose, centred, just above the front step. There's no winch
+   behind it; the bow is part of the sealed hull now.
 5. **Power and electronics:**
    - Fit the latching button through the floor (O-ring and nut from inside).
    - Battery goes in the corral.

@@ -31,7 +31,7 @@ import bambu_3mf
 
 M = mf.Manifold
 CS = mf.CrossSection
-VERSION = "v0.8"
+VERSION = "v0.9"
 SEG = 48
 
 # --------------------------------------------------------------------------
@@ -71,6 +71,7 @@ ORING_R, ORING_D = 3.1, 1.4          # 3 x 6 x 1.5 O-ring pocket in the wall
 # winch: EY RC 1:24 all-metal winch "Style C" (38.3 mm wide, 2-wire DC motor),
 # sits in a pocket in the bow under the front step, opening forwards
 WINCH_POCKET = (70.0, 100.0, -20.6, 20.6, 29.6, 46.6)
+RC_WINCH = False    # v0.9: no external winch - the RC gets the glue-on fairlead plate + hook
 
 # --------------------------------------------------------------------------
 # Upper body (cab) - glued to the deck lid, lifts off as one unit.
@@ -281,9 +282,10 @@ def make_hull(static=False):
         cradle = cradle - box(x - N20_W / 2 - 0.1, x + N20_W / 2 + 0.1, yi0 - 1, yi1 + 1,
                               AXLE_Z - N20_H / 2 - 0.1, AXLE_Z + 10)
         add.append(cradle)
-    # winch pocket walls
-    px0, px1, py0, py1, pz0, pz1 = WINCH_POCKET
-    add.append(box(px0 - 2.0, 91.0, py0 - 2.0, py1 + 2.0, HULL_BOTTOM + 0.5, pz1 + 2.0) ^ HULL_OUTER)
+    # winch pocket walls (only if the RC carries a real winch - it doesn't from v0.9)
+    if static or RC_WINCH:
+        px0, px1, py0, py1, pz0, pz1 = WINCH_POCKET
+        add.append(box(px0 - 2.0, 91.0, py0 - 2.0, py1 + 2.0, HULL_BOTTOM + 0.5, pz1 + 2.0) ^ HULL_OUTER)
     # front step (orange step-plate on the real one) and rear bumper / tow hitch
     add.append(box(86.0, 94.0, -24.0, 24.0, 47.0, 50.0))
     # winch tray / front bumper the winch screws down onto (2 x M2 holes)
@@ -317,10 +319,11 @@ def make_hull(static=False):
         cut.append(cyl_y(y0, y1, x, AXLE_Z, SHAFT_R + 0.2, 20))
         y0, y1 = sorted((s * (HULL_HALF - HULL_WALL - 1), s * (HULL_HALF - HULL_WALL + ORING_D)))
         cut.append(cyl_y(y0, y1, x, AXLE_Z, ORING_R, 32))
-    cut.append(box(*WINCH_POCKET))
-    for y in (-12.0, 12.0):
-        cut.append(cyl_z(82.0, y, HULL_BOTTOM - 1, HULL_BOTTOM + 3, 0.8, seg=12))
-    cut.append(cyl_x(60.0, WINCH_POCKET[0] + 1, 0.0, 43.0, 1.5, 16))      # winch lead
+    if RC_WINCH:
+        cut.append(box(*WINCH_POCKET))
+        for y in (-12.0, 12.0):
+            cut.append(cyl_z(82.0, y, HULL_BOTTOM - 1, HULL_BOTTOM + 3, 0.8, seg=12))
+        cut.append(cyl_x(60.0, WINCH_POCKET[0] + 1, 0.0, 43.0, 1.5, 16))  # winch lead
     # power button hole through the floor (12 mm IP67 latching button)
     cut.append(cyl_z(-66.0, 0.0, HULL_BOTTOM - 1, HULL_BOTTOM + 6, 6.1, seg=48))
     return hull - union(cut)
@@ -452,6 +455,13 @@ PANE_FLANGE_T = 0.8
 PANE_FLANGE_W = 1.2         # flange overlap on the inside face
 PANE_CLEAR = 0.12           # plug clearance per side
 PANE_RIB_R = 0.4            # crush ribs on the plug edges -> firm click fit
+# Clearer PETG panes: fully solid, every line the same way (no infill pattern
+# scattering light). Hotter / slower / less fan for the PETG slot is set in
+# bambu_3mf.FILAMENT_OVERRIDES.
+PANE_CLEAR_SETTINGS = {"sparse_infill_density": "100%", "wall_loops": "2",
+                       "internal_solid_infill_pattern": "alignedrectilinear",
+                       "top_surface_pattern": "alignedrectilinear",
+                       "bottom_surface_pattern": "alignedrectilinear"}
 
 
 def _frame(kind):
@@ -694,7 +704,7 @@ PADDLE_T = 1.8               # blade thickness (~40 mm real)
 PADDLE_H = 3.4               # blade height above the carcass (~75 mm real)
 
 
-def make_tyre(ext=0.0, rr=7.0):
+def make_tyre(ext=0.0, rr=7.0, wall=0.0, vent=True):
     """SHERP-style balloon tyre: round carcass with straight paddle blades
     across the tread that run down the shoulders as pointed teeth.
     ext > 0: the tyre is that much wider on the OUTSIDE only - it fits the same
@@ -719,6 +729,22 @@ def make_tyre(ext=0.0, rr=7.0):
     p = CS([blade]).extrude(PADDLE_T).rotate([90, 0, 0]).translate([0, PADDLE_T / 2, 0])
     paddles = union([p.rotate([0, 0, 360.0 / PADDLES * k]) for k in range(PADDLES)])
     tyre = body + paddles
+    if wall:
+        # Hollow carcass (v0.9): a designed cavity leaves `wall` mm of TPU on the
+        # sidewalls and under the tread, so the slicer can't stiffen it with
+        # infill. The cavity roof follows the top shoulder down to 45 deg and
+        # then runs at 45 deg down to the bore ring, so it prints with no
+        # support. A vent through the bore ring lets air out as it squashes.
+        r_ring = HUB_FLANGE_R + 0.6 + 1.6 if ext > 0 else HUB_R + KEY_H + 0.25 + 1.6
+        r_top = rb - wall
+        inner = CS([prof]).offset(-wall, mf.JoinType.Round)
+        keep = CS([[(r_ring, wall), (r_top + 5, wall), (r_top + 5, L - wall),
+                    (r_top, L - wall), (r_ring, L - wall - (r_top - r_ring))]])
+        cavity = (inner ^ keep).revolve(128)
+        tyre = tyre - cavity
+        if vent:   # shelf model: lets the air out so it squashes right down
+            vz = wall + 2.0
+            tyre = tyre - cyl_x(HUB_R - 2, r_ring + 0.5, 0, vz, 0.8, 16)
     bore = cyl_z(0, 0, -1, Lb + 1, HUB_R - TYRE_FIT, seg=96)
     for i in range(KEYS):
         bore = bore + box(HUB_R - 1, HUB_R + KEY_H + 0.25, -KEY_W / 2 - 0.2, KEY_W / 2 + 0.2,
@@ -845,7 +871,7 @@ def printed_mass(man, density, wall=1.6, infill=0.10):
 
 
 HARDWARE_G = {
-    "4 x N20 gear motor": 40, "2S 1000 mAh LiPo": 55, "EY RC winch + DRV8833": 21,
+    "4 x N20 gear motor": 40, "2S 1000 mAh LiPo": 55,
     "ESP32-S3 SuperMini": 3, "2 x TB6612 driver": 6, "5 V buck": 3,
     "USB-C 2S charger": 5, "IP67 button": 8, "4 x M3x40 screws": 8,
     "wire, LEDs, glue": 15,
@@ -907,7 +933,7 @@ def place(parts_xy):
 def build(static=False):
     parts = dict(hull=make_hull(static), cab=make_cab(static),
                  lid=make_lid(static) if static else make_rc_lid(), gasket=make_gasket(),
-                 hub=make_hub(static), tyre=make_tyre(), cap=make_cap(), rack=make_lightbar(),
+                 hub=make_hub(static), tyre=make_tyre(wall=RC_TYRE_WALL, vent=False), cap=make_cap(), rack=make_lightbar(),
                  aircon=make_aircon(), beacon=make_beacon(), fridge=make_fridge(),
                  seat=make_seat(), tray=make_tray(),
                  fridge_pip=make_fridge_pip(open_lid=True, rc=True), cans=make_can_tops(rc=True),
@@ -924,6 +950,7 @@ def build(static=False):
         "fridge": union(make_fridge_pip(open_lid=False, rc=True)).translate([FR_POS[0], FR_POS[1], LID_Z1]),
         "cans": p["cans"].translate([FR_POS[0], FR_POS[1], LID_Z1 + FR[2] - FR_CANS_DROP - FR_CANS_T]),
         "usb": p["usb"],
+        "winch_plate": make_winch_plate(inset=0.0),
         "tray": p["tray"].translate([0, 0, 48.6]),
         "winch": make_dummy_winch().translate([82.0, 0, HULL_BOTTOM + 2.3]),
         "badge_plate": p["badge_plate"].translate([BADGE_POS[0], BADGE_POS[1], ROOF_Z - BADGE_T]),
@@ -941,7 +968,7 @@ def build(static=False):
             asm["tyre_%s%d" % (side, i)] = put(p["tyre"], HUB_FLANGE_T)
             asm["cap_%s%d" % (side, i)] = put(cap_out, TYRE_W)
     if static:
-        for k in ("gasket", "tray", "usb"):
+        for k in ("gasket", "tray", "usb", "winch_plate"):
             asm.pop(k)
         parts["winch"] = make_dummy_winch()
     else:
@@ -981,6 +1008,9 @@ def main():
 # photo), vs 600 mm nominal. Same rims/axles - the extra width is all outboard.
 STATIC_TYRE_EXT = 5.5     # mm wider on the outside -> 31.2 mm (~690 mm real)
 STATIC_TYRE_RR = 9.0      # rounder, fuller shoulders
+# Hollow tyres (v0.9): designed wall thickness, printed with 0 % infill
+STATIC_TYRE_WALL = 1.0    # shelf model: very soft
+RC_TYRE_WALL = 1.4        # RC: it carries ~560 g on 12 mm hubs
 AX_R = 3.0          # axle radius (6 mm)
 AX_FLAT = 2.3       # D-flat distance from centre (on the -x side)
 AX_BORE_R = 3.3     # round bore through the hull: axle turns freely
@@ -1185,12 +1215,12 @@ def interior_fittings(lever_z0):
     return parts
 
 
-def make_winch_plate():
+def make_winch_plate(inset=0.6):
     """Fairlead plate on the hull front (the winch itself is 'inside'), with
     the line coming out of the slot down to a hook - all black relief."""
     z0, z1, hw = WINCH_PLATE
     xf = 91.0
-    plate = box(xf - 0.6, xf + 0.8, -hw, hw, z0, z1)
+    plate = box(xf - inset, xf + 0.8, -hw, hw, z0, z1)
     zs = (z0 + z1) / 2
     plate = plate - box(xf + 0.3, xf + 1, -4.5, 4.5, zs - 0.6, zs + 0.6)   # fairlead slot
     line = box(xf - 0.01, xf + 0.6, -0.3, 0.3, z0 - 1.4, zs - 0.6)        # rope out of the slot
@@ -1385,7 +1415,7 @@ def make_static_compact(dirs):
     cans = make_can_tops()
     cabp = make_static_cab()
     cab = union(list(cabp.values()))
-    rim, tyre = make_rim(), make_tyre(STATIC_TYRE_EXT, STATIC_TYRE_RR)
+    rim, tyre = make_rim(), make_tyre(STATIC_TYRE_EXT, STATIC_TYRE_RR, STATIC_TYRE_WALL)
     panes = [(n, k, make_pane(pts)) for n, k, pts in window_list()]
 
     # assembly (for the preview / view-only file)
@@ -1451,8 +1481,8 @@ def make_static_compact(dirs):
                     ("Roof aircon", S["aircon"], 5 + (fb[3] - fb[0]) + g, 5 + 34 * k + g, WHITE)])
         td = S["tyre"].bounding_box()[3] - S["tyre"].bounding_box()[0]
         p5 = place([("Tyre %d" % (i + 1), S["tyre"], 5 + (i % 2) * (td + g), 5 + (i // 2) * (td + g), TPU_BLACK,
-                     {"wall_loops": "3", "sparse_infill_pattern": "gyroid", "sparse_infill_density": "10%",
-                      "brim_type": "no_brim"})
+                     {"wall_loops": "3", "sparse_infill_pattern": "gyroid", "sparse_infill_density": "5%",
+                      "top_shell_layers": "4", "bottom_shell_layers": "5", "brim_type": "no_brim"})
                     for i in range(4)])
         pane_items, px, py, rowh = [], 5.0, 5.0, 0.0
         for name, kind, pane in panes:
@@ -1461,7 +1491,7 @@ def make_static_compact(dirs):
             w_, h_ = b[3] - b[0], b[4] - b[1]
             if px + w_ > BED - 5:
                 px, py, rowh = 5.0, py + rowh + g, 0.0
-            pane_items.append((name, m, px, py, PETG))
+            pane_items.append((name, m, px, py, PETG, dict(PANE_CLEAR_SETTINGS)))
             px, rowh = px + w_ + g, max(rowh, h_)
         p6 = place(pane_items)
         return S, [("1 Cab - blue, black, white, gold PLA (AMS lite)", p1),
@@ -1558,8 +1588,18 @@ def make_variant(static, dirs):
         + printed_mass(union(list(p["fridge_pip"])), PLA),
     }
     total = sum(pm.values()) + (0 if static else sum(HARDWARE_G.values()))
-    buoy = union([HULL_OUTER ^ box(-200, 200, -200, 200, -10, RIM_Z)] +
-                 [asm[k] for k in asm if k.startswith(("hub_", "tyre_", "cap_"))]) - box(*WINCH_POCKET)
+    # RC tyres are sealed hollow (air bladders, like the real ones): they float
+    # on their whole outside volume, so use the solid envelope here
+    env = make_tyre()
+    tyres_env = []
+    for x in (-AXLE_X, AXLE_X):
+        for sgn, rot in ((1, -90), (-1, 90)):
+            tyres_env.append(env.translate([0, 0, HUB_FLANGE_T]).rotate([rot, 0, 0]).translate(
+                [x, sgn * (WHEEL_Y0 + 0.5), AXLE_Z]))
+    buoy = union([HULL_OUTER ^ box(-200, 200, -200, 200, -10, RIM_Z)] + tyres_env +
+                 [asm[k] for k in asm if k.startswith(("hub_", "cap_"))])
+    if RC_WINCH:
+        buoy = buoy - box(*WINCH_POCKET)
     if static:
         print("Printed mass about %.0f g (no electronics)" % (total - pm["gasket"] - printed_mass(p["tray"], PLA)))
     else:
@@ -1583,6 +1623,7 @@ def make_variant(static, dirs):
         "11_fridge_lid_prints_open_WHITE": lay_flat(union(list(p["fridge_pip"]))),
         "12_fridge_can_tops": lay_flat(p["cans"]),
         "18_usb_c_holder_under_lid": lay_flat(p["usb"], flip=True),
+        "19_winch_fairlead_plate_and_hook_BLACK": lay_flat(make_winch_plate(inset=0.0).rotate([0, -90, 0])),
         "13_electronics_tray": lay_flat(p["tray"]),
         "14_logo_badge_plate_BLUE": lay_flat(p["badge_plate"]),
         "15_logo_badge_logo_GOLD": p["badge_logo"].translate([0, 0, -BADGE_T]),
@@ -1613,7 +1654,7 @@ def make_variant(static, dirs):
         w, h = b[3] - b[0], b[4] - b[1]
         if px + w > BED - 6:
             px, py, rowh = 6.0, py + rowh + 4, 0.0
-        pane_items.append((k[10:-5].replace("_", " "), P[k], px, py, PETG))
+        pane_items.append((k[10:-5].replace("_", " "), P[k], px, py, PETG, dict(PANE_CLEAR_SETTINGS)))
         px, rowh = px + w + 4, max(rowh, h)
     plates = [
         ("1 Body - blue PLA", place([
@@ -1637,11 +1678,12 @@ def make_variant(static, dirs):
              ("Roof aircon", P["09_roof_aircon"].rotate([0, 0, 90]), 8, 112, BLACK),
              ("Beacon", P["10_beacon"], 60, 112, BLACK),
              ("Deck lid + interior", P["03_deck_lid_with_interior_BLACK"], 8, 150, BLACK),
-             ("USB-C holder (glue under the lid)", P["18_usb_c_holder_under_lid"], 200, 150, BLACK)])),
+             ("USB-C holder (glue under the lid)", P["18_usb_c_holder_under_lid"], 200, 150, BLACK),
+             ("Winch fairlead plate + hook (glue on the nose)", P["19_winch_fairlead_plate_and_hook_BLACK"], 200, 180, BLACK)])),
         ("4 Tyres%s - black soft TPU (75A)" % ("" if static else " + gasket"), place(
             [("Tyre %d" % (i + 1), P["06_tyre_x4_TPU"], 30 + (i % 2) * 100, 6 + (i // 2) * 86, TPU_BLACK,
-              {"wall_loops": "3", "sparse_infill_pattern": "gyroid",
-               "sparse_infill_density": "10%" if static else "20%"})
+              {"wall_loops": "3", "sparse_infill_pattern": "gyroid", "sparse_infill_density": "5%",
+               "top_shell_layers": "4", "bottom_shell_layers": "5", "brim_type": "no_brim"})
              for i in range(4)] +
             ([] if static else [("Gasket", P["04_gasket_TPU"], 8, 186, TPU_BLACK)]))),
         ("5 Windows - translucent PETG", place(pane_items)),
