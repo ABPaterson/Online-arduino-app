@@ -1,0 +1,2981 @@
+[
+ {
+  "part": "11153",
+  "name": "Brick Curved 4 x 1 No Studs [Stud Holder with Symmetric Ridges]",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 13,
+  "spare": false
+ },
+ {
+  "part": "11211",
+  "name": "Brick Special 1 x 2 with 2 Studs on 1 Side",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 8,
+  "spare": false
+ },
+ {
+  "part": "11211",
+  "name": "Brick Special 1 x 2 with 2 Studs on 1 Side",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "11211",
+  "name": "Brick Special 1 x 2 with 2 Studs on 1 Side",
+  "mat": "Plastic",
+  "color": "Medium Azure",
+  "rgb": "36AEBF",
+  "qty": 6,
+  "spare": false
+ },
+ {
+  "part": "11212",
+  "name": "Plate 3 x 3",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "11477",
+  "name": "Brick Curved 2 x 1 No Studs [1/2 Bow]",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 13,
+  "spare": false
+ },
+ {
+  "part": "11477",
+  "name": "Brick Curved 2 x 1 No Studs [1/2 Bow]",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "11477",
+  "name": "Brick Curved 2 x 1 No Studs [1/2 Bow]",
+  "mat": "Plastic",
+  "color": "Dark Red",
+  "rgb": "720E0F",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "11477",
+  "name": "Brick Curved 2 x 1 No Studs [1/2 Bow]",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "11610",
+  "name": "Cone 1 x 1 Inverted with Bar at Bottom (Ice Cream Cone)",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "13547",
+  "name": "Brick Curved Inverted 4 x 1",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "14413",
+  "name": "Brick Wedged 4 x 4 Facet",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "14417",
+  "name": "Plate Special 1 x 2 with 5.9mm Centre Side Towball",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "14418",
+  "name": "Plate Special 1 x 2 5.9mm Towball Socket",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "14419",
+  "name": "Plate Special 1 x 2 with 5.9mm Towball Socket and Towball",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "14704",
+  "name": "Plate Special 1 x 2 5.9mm Centre Side Towball Socket",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "14769",
+  "name": "Tile Round 2 x 2 with Bottom Stud Holder",
+  "mat": "Plastic",
+  "color": "Green",
+  "rgb": "237841",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "15068",
+  "name": "Brick Curved 2 x 2 x 2/3",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "15068",
+  "name": "Brick Curved 2 x 2 x 2/3",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 8,
+  "spare": false
+ },
+ {
+  "part": "15068",
+  "name": "Brick Curved 2 x 2 x 2/3",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 18,
+  "spare": false
+ },
+ {
+  "part": "15207",
+  "name": "Panel 1 x 4 x 1 with Rounded Corners [Thin Wall]",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "15392",
+  "name": "Launcher Trigger, Weapon Gun Trigger",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "15392",
+  "name": "Launcher Trigger, Weapon Gun Trigger",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "15573",
+  "name": "Plate Special 1 x 2 with 1 Stud with Groove and Inside Stud Holder (Jumper)",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "15712",
+  "name": "Tile Special 1 x 1 with Clip with Rounded Edges",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "1927",
+  "name": "Hinge Plate 1 x 4 Swivel Top / Base - Hollow Clip [Complete Assembly]",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 6,
+  "spare": false
+ },
+ {
+  "part": "20105",
+  "name": "Launcher, Weapon Crossbow Shooter",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "20953",
+  "name": "Brick Round 2 x 2 Sphere with Stud [Plain]",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "22885",
+  "name": "Brick Special 1 x 2 x 1 2/3 with 4 Studs on 1 Side",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 13,
+  "spare": false
+ },
+ {
+  "part": "22885",
+  "name": "Brick Special 1 x 2 x 1 2/3 with 4 Studs on 1 Side",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 9,
+  "spare": false
+ },
+ {
+  "part": "22890",
+  "name": "Plate Special 1 x 2 with End Towball",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 7,
+  "spare": false
+ },
+ {
+  "part": "2357",
+  "name": "Brick 2 x 2 Corner",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "2357",
+  "name": "Brick 2 x 2 Corner",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "23950",
+  "name": "Panel 1 x 3 x 1",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "23969",
+  "name": "Panel 1 x 2 x 1 with Rounded Corners and 2 Sides",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "24122",
+  "name": "Large Figure Weapon Lightsaber Hilt with Axle Hole and Two Bar Holders",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "2412b",
+  "name": "Tile Special 1 x 2 Grille with Bottom Groove",
+  "mat": "Plastic",
+  "color": "Blue",
+  "rgb": "0055BF",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "2420",
+  "name": "Plate 2 x 2 Corner",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "2420",
+  "name": "Plate 2 x 2 Corner",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 6,
+  "spare": false
+ },
+ {
+  "part": "2420",
+  "name": "Plate 2 x 2 Corner",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 32,
+  "spare": false
+ },
+ {
+  "part": "2420",
+  "name": "Plate 2 x 2 Corner",
+  "mat": "Plastic",
+  "color": "Green",
+  "rgb": "237841",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "2420",
+  "name": "Plate 2 x 2 Corner",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 33,
+  "spare": false
+ },
+ {
+  "part": "24201",
+  "name": "Brick Curved Inverted 2 x 1",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "24201",
+  "name": "Brick Curved Inverted 2 x 1",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 8,
+  "spare": false
+ },
+ {
+  "part": "24201",
+  "name": "Brick Curved Inverted 2 x 1",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "24299",
+  "name": "Wedge Plate 2 x 2 Left",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "24307",
+  "name": "Wedge Plate 2 x 2 Right",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "2431",
+  "name": "Tile 1 x 4 with Groove",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "2431",
+  "name": "Tile 1 x 4 with Groove",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "2431",
+  "name": "Tile 1 x 4 with Groove",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "2431",
+  "name": "Tile 1 x 4 with Groove",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "2431",
+  "name": "Tile 1 x 4 with Groove",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "2445",
+  "name": "Plate 2 x 12",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "2450",
+  "name": "Wedge Plate 3 x 3 Cut Corner",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "2450",
+  "name": "Wedge Plate 3 x 3 Cut Corner",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "2454b",
+  "name": "Brick 1 x 2 x 5 with Hollow Studs",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "2456",
+  "name": "Brick 2 x 6",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "25269",
+  "name": "Tile Round 1 x 1 Quarter",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 6,
+  "spare": false
+ },
+ {
+  "part": "25269",
+  "name": "Tile Round 1 x 1 Quarter",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "2653",
+  "name": "Brick Special 1 x 4 with Groove",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 6,
+  "spare": false
+ },
+ {
+  "part": "26601",
+  "name": "Wedge Plate 2 x 2 Cut Corner",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "27261",
+  "name": "Plate Special 2 x 3 with Rocks",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 10,
+  "spare": false
+ },
+ {
+  "part": "27261",
+  "name": "Plate Special 2 x 3 with Rocks",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 28,
+  "spare": false
+ },
+ {
+  "part": "29119",
+  "name": "Brick Wedged, Curved 2 x 1 Right",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 91,
+  "spare": false
+ },
+ {
+  "part": "29119",
+  "name": "Brick Wedged, Curved 2 x 1 Right",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 95,
+  "spare": false
+ },
+ {
+  "part": "29120",
+  "name": "Brick Wedged, Curved 2 x 1 Left",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 49,
+  "spare": false
+ },
+ {
+  "part": "29120",
+  "name": "Brick Wedged, Curved 2 x 1 Left",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 64,
+  "spare": false
+ },
+ {
+  "part": "3001",
+  "name": "Brick 2 x 4",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3001",
+  "name": "Brick 2 x 4",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3002",
+  "name": "Brick 2 x 3",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3002",
+  "name": "Brick 2 x 3",
+  "mat": "Plastic",
+  "color": "Orange",
+  "rgb": "FE8A18",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3002",
+  "name": "Brick 2 x 3",
+  "mat": "Plastic",
+  "color": "Yellow",
+  "rgb": "F2CD37",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3003",
+  "name": "Brick 2 x 2",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3003",
+  "name": "Brick 2 x 2",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3003",
+  "name": "Brick 2 x 2",
+  "mat": "Plastic",
+  "color": "Yellow",
+  "rgb": "F2CD37",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3003",
+  "name": "Brick 2 x 2",
+  "mat": "Plastic",
+  "color": "Green",
+  "rgb": "237841",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3004",
+  "name": "Brick 1 x 2",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3004",
+  "name": "Brick 1 x 2",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "3004",
+  "name": "Brick 1 x 2",
+  "mat": "Plastic",
+  "color": "Green",
+  "rgb": "237841",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3004",
+  "name": "Brick 1 x 2",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3005",
+  "name": "Brick 1 x 1",
+  "mat": "Plastic",
+  "color": "Green",
+  "rgb": "237841",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3005",
+  "name": "Brick 1 x 1",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3005",
+  "name": "Brick 1 x 1",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3007",
+  "name": "Brick 2 x 8",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3007",
+  "name": "Brick 2 x 8",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3009",
+  "name": "Brick 1 x 6",
+  "mat": "Plastic",
+  "color": "Dark Tan",
+  "rgb": "958A73",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3010",
+  "name": "Brick 1 x 4",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3010",
+  "name": "Brick 1 x 4",
+  "mat": "Plastic",
+  "color": "Medium Azure",
+  "rgb": "36AEBF",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "30136",
+  "name": "Brick Special 1 x 2 Palisade [aka Log]",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3020",
+  "name": "Plate 2 x 4",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "3020",
+  "name": "Plate 2 x 4",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3020",
+  "name": "Plate 2 x 4",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3020",
+  "name": "Plate 2 x 4",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3020",
+  "name": "Plate 2 x 4",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3020",
+  "name": "Plate 2 x 4",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 30,
+  "spare": false
+ },
+ {
+  "part": "3020",
+  "name": "Plate 2 x 4",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3021",
+  "name": "Plate 2 x 3",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 16,
+  "spare": false
+ },
+ {
+  "part": "3021",
+  "name": "Plate 2 x 3",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3021",
+  "name": "Plate 2 x 3",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3021",
+  "name": "Plate 2 x 3",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 11,
+  "spare": false
+ },
+ {
+  "part": "3021",
+  "name": "Plate 2 x 3",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3021",
+  "name": "Plate 2 x 3",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "3022",
+  "name": "Plate 2 x 2",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3022",
+  "name": "Plate 2 x 2",
+  "mat": "Plastic",
+  "color": "Blue",
+  "rgb": "0055BF",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3022",
+  "name": "Plate 2 x 2",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3022",
+  "name": "Plate 2 x 2",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 8,
+  "spare": false
+ },
+ {
+  "part": "3022",
+  "name": "Plate 2 x 2",
+  "mat": "Plastic",
+  "color": "Medium Azure",
+  "rgb": "36AEBF",
+  "qty": 8,
+  "spare": false
+ },
+ {
+  "part": "3023",
+  "name": "Plate 1 x 2",
+  "mat": "Plastic",
+  "color": "Green",
+  "rgb": "237841",
+  "qty": 8,
+  "spare": false
+ },
+ {
+  "part": "3023",
+  "name": "Plate 1 x 2",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 61,
+  "spare": false
+ },
+ {
+  "part": "3023",
+  "name": "Plate 1 x 2",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3023",
+  "name": "Plate 1 x 2",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 11,
+  "spare": false
+ },
+ {
+  "part": "3023",
+  "name": "Plate 1 x 2",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 10,
+  "spare": false
+ },
+ {
+  "part": "3023",
+  "name": "Plate 1 x 2",
+  "mat": "Plastic",
+  "color": "Medium Nougat",
+  "rgb": "AA7D55",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3023",
+  "name": "Plate 1 x 2",
+  "mat": "Plastic",
+  "color": "Blue",
+  "rgb": "0055BF",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3023",
+  "name": "Plate 1 x 2",
+  "mat": "Plastic",
+  "color": "Dark Turquoise",
+  "rgb": "008F9B",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3023",
+  "name": "Plate 1 x 2",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 131,
+  "spare": false
+ },
+ {
+  "part": "3023",
+  "name": "Plate 1 x 2",
+  "mat": "Plastic",
+  "color": "Medium Azure",
+  "rgb": "36AEBF",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "3024",
+  "name": "Plate 1 x 1",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 60,
+  "spare": false
+ },
+ {
+  "part": "3024",
+  "name": "Plate 1 x 1",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 3,
+  "spare": true
+ },
+ {
+  "part": "3024",
+  "name": "Plate 1 x 1",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 55,
+  "spare": false
+ },
+ {
+  "part": "3024",
+  "name": "Plate 1 x 1",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3024",
+  "name": "Plate 1 x 1",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "3024",
+  "name": "Plate 1 x 1",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "3024",
+  "name": "Plate 1 x 1",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "3024",
+  "name": "Plate 1 x 1",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 4,
+  "spare": true
+ },
+ {
+  "part": "3030",
+  "name": "Plate 4 x 10",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "3030",
+  "name": "Plate 4 x 10",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 11,
+  "spare": false
+ },
+ {
+  "part": "3031",
+  "name": "Plate 4 x 4",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3031",
+  "name": "Plate 4 x 4",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3032",
+  "name": "Plate 4 x 6",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3032",
+  "name": "Plate 4 x 6",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3032",
+  "name": "Plate 4 x 6",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3034",
+  "name": "Plate 2 x 8",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3034",
+  "name": "Plate 2 x 8",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "3034",
+  "name": "Plate 2 x 8",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3034",
+  "name": "Plate 2 x 8",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3035",
+  "name": "Plate 4 x 8",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "30383",
+  "name": "Hinge Plate 1 x 2 Locking with 1 Finger On Top",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3040b",
+  "name": "Brick Sloped 45\u00b0 2 x 1 with Bottom Pin",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "30414",
+  "name": "Brick Special 1 x 4 with 4 Studs on One Side",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "30565",
+  "name": "Plate Round Corner 4 x 4",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3062b",
+  "name": "Brick Round 1 x 1 Open Stud",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3062b",
+  "name": "Brick Round 1 x 1 Open Stud",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3062b",
+  "name": "Brick Round 1 x 1 Open Stud",
+  "mat": "Plastic",
+  "color": "Green",
+  "rgb": "237841",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3062b",
+  "name": "Brick Round 1 x 1 Open Stud",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3068b",
+  "name": "Tile 2 x 2 with Groove",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 10,
+  "spare": false
+ },
+ {
+  "part": "3069b",
+  "name": "Tile 1 x 2 with Groove",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3069b",
+  "name": "Tile 1 x 2 with Groove",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 19,
+  "spare": false
+ },
+ {
+  "part": "3069b",
+  "name": "Tile 1 x 2 with Groove",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3069b",
+  "name": "Tile 1 x 2 with Groove",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3070b",
+  "name": "Tile 1 x 1 with Groove",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "3070b",
+  "name": "Tile 1 x 1 with Groove",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 18,
+  "spare": false
+ },
+ {
+  "part": "3070b",
+  "name": "Tile 1 x 1 with Groove",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 13,
+  "spare": false
+ },
+ {
+  "part": "3070b",
+  "name": "Tile 1 x 1 with Groove",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "32028",
+  "name": "Plate Special 1 x 2 with Door Rail",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "32062",
+  "name": "Technic Axle 2 Notched",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "32062",
+  "name": "Technic Axle 2 Notched",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "32064a",
+  "name": "Technic Brick 1 x 2 with Axle Hole Type 1 [+ Opening] and Bottom Pin",
+  "mat": "Plastic",
+  "color": "Green",
+  "rgb": "237841",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "32124",
+  "name": "Technic Plate 1 x 5 with Smooth Ends, 4 Studs and Centre Axle Hole",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "32803",
+  "name": "Brick Curved Inverted 2 x 2 x 2/3",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 6,
+  "spare": false
+ },
+ {
+  "part": "32952",
+  "name": "Brick Special 1 x 1 x 1 2/3 with Studs on 1 Side",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "33909",
+  "name": "Plate Special 2 x 2 with Only 2 Studs",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "34103",
+  "name": "Plate Special 1 x 3 with 2 Studs with Groove and Inside Stud Holder (Jumper)",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "34103",
+  "name": "Plate Special 1 x 3 with 2 Studs with Groove and Inside Stud Holder (Jumper)",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3460",
+  "name": "Plate 1 x 8",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3460",
+  "name": "Plate 1 x 8",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3460",
+  "name": "Plate 1 x 8",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "35787",
+  "name": "Tile 45\u00b0 Cut 2 x 2 (Triangle)",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 6,
+  "spare": false
+ },
+ {
+  "part": "35787",
+  "name": "Tile 45\u00b0 Cut 2 x 2 (Triangle)",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3622",
+  "name": "Brick 1 x 3",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3622",
+  "name": "Brick 1 x 3",
+  "mat": "Plastic",
+  "color": "Blue",
+  "rgb": "0055BF",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3622",
+  "name": "Brick 1 x 3",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3623",
+  "name": "Plate 1 x 3",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 18,
+  "spare": false
+ },
+ {
+  "part": "3623",
+  "name": "Plate 1 x 3",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3623",
+  "name": "Plate 1 x 3",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3623",
+  "name": "Plate 1 x 3",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 12,
+  "spare": false
+ },
+ {
+  "part": "3623",
+  "name": "Plate 1 x 3",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3623",
+  "name": "Plate 1 x 3",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3665",
+  "name": "Brick Sloped Inverted 45\u00b0 2 x 1",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3666",
+  "name": "Plate 1 x 6",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3666",
+  "name": "Plate 1 x 6",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 9,
+  "spare": false
+ },
+ {
+  "part": "3679",
+  "name": "Turntable 2 x 2 Plate - Top",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3680",
+  "name": "Turntable 2 x 2 Plate, Base",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "36840",
+  "name": "Bracket 1 x 1 - 1 x 1 Inverted",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "36840",
+  "name": "Bracket 1 x 1 - 1 x 1 Inverted",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "36840",
+  "name": "Bracket 1 x 1 - 1 x 1 Inverted",
+  "mat": "Plastic",
+  "color": "Yellow",
+  "rgb": "F2CD37",
+  "qty": 6,
+  "spare": false
+ },
+ {
+  "part": "36840",
+  "name": "Bracket 1 x 1 - 1 x 1 Inverted",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "36841",
+  "name": "Bracket 1 x 1 - 1 x 1",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 9,
+  "spare": false
+ },
+ {
+  "part": "36841",
+  "name": "Bracket 1 x 1 - 1 x 1",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "3705",
+  "name": "Technic Axle 4",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3710",
+  "name": "Plate 1 x 4",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 14,
+  "spare": false
+ },
+ {
+  "part": "3710",
+  "name": "Plate 1 x 4",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3710",
+  "name": "Plate 1 x 4",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 10,
+  "spare": false
+ },
+ {
+  "part": "3710",
+  "name": "Plate 1 x 4",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3710",
+  "name": "Plate 1 x 4",
+  "mat": "Plastic",
+  "color": "Blue",
+  "rgb": "0055BF",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "3710",
+  "name": "Plate 1 x 4",
+  "mat": "Plastic",
+  "color": "Green",
+  "rgb": "237841",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "3710",
+  "name": "Plate 1 x 4",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3713",
+  "name": "Technic Bush",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "3713",
+  "name": "Technic Bush",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "37762",
+  "name": "Equipment Candlestick",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3795",
+  "name": "Plate 2 x 6",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3795",
+  "name": "Plate 2 x 6",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 31,
+  "spare": false
+ },
+ {
+  "part": "3795",
+  "name": "Plate 2 x 6",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3795",
+  "name": "Plate 2 x 6",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "3832",
+  "name": "Plate 2 x 10",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "3832",
+  "name": "Plate 2 x 10",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 15,
+  "spare": false
+ },
+ {
+  "part": "3958",
+  "name": "Plate 6 x 6",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "4032a",
+  "name": "Plate Round 2 x 2 with Axle Hole Type 1 (+ Opening)",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "4032a",
+  "name": "Plate Round 2 x 2 with Axle Hole Type 1 (+ Opening)",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "4032a",
+  "name": "Plate Round 2 x 2 with Axle Hole Type 1 (+ Opening)",
+  "mat": "Plastic",
+  "color": "Green",
+  "rgb": "237841",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "4070",
+  "name": "Brick Special 1 x 1 with Headlight",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 7,
+  "spare": false
+ },
+ {
+  "part": "4162",
+  "name": "Tile 1 x 8 with Groove",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "41677",
+  "name": "Technic Beam 1 x 2 Thin",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "41740",
+  "name": "Plate Special 1 x 4 with 2 Studs with Groove [New Underside]",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "41769",
+  "name": "Wedge Plate 4 x 2 Right",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "41770",
+  "name": "Wedge Plate 4 x 2 Left",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "4282",
+  "name": "Plate 2 x 16",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "4282",
+  "name": "Plate 2 x 16",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "4282",
+  "name": "Plate 2 x 16",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "4304",
+  "name": "Plate Special 2 x 2 x 2/3 with Two Studs On Side and Two Raised [Half Hollow Anti-stud] - Updated Version",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 14,
+  "spare": false
+ },
+ {
+  "part": "43722",
+  "name": "Wedge Plate 3 x 2 Right",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "43723",
+  "name": "Wedge Plate 3 x 2 Left",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "44567b",
+  "name": "Hinge Plate 1 x 2 Locking with 1 Finger on Side, without Groove",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "44728",
+  "name": "Bracket 1 x 2 - 2 x 2",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "44728",
+  "name": "Bracket 1 x 2 - 2 x 2",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "44728",
+  "name": "Bracket 1 x 2 - 2 x 2",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "44728",
+  "name": "Bracket 1 x 2 - 2 x 2",
+  "mat": "Plastic",
+  "color": "Blue",
+  "rgb": "0055BF",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "44728",
+  "name": "Bracket 1 x 2 - 2 x 2",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 13,
+  "spare": false
+ },
+ {
+  "part": "4477",
+  "name": "Plate 1 x 10",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "4477",
+  "name": "Plate 1 x 10",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "4519",
+  "name": "Technic Axle 3",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "4519",
+  "name": "Technic Axle 3",
+  "mat": "Plastic",
+  "color": "Yellow",
+  "rgb": "F2CD37",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "4697b",
+  "name": "Pneumatic T-Piece (T Bar) [New Style]",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "4697b",
+  "name": "Pneumatic T-Piece (T Bar) [New Style]",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "47905",
+  "name": "Brick Special 1 x 1 with Studs on 2 Sides",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "49668",
+  "name": "Plate Special 1 x 1 with Tooth",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 10,
+  "spare": false
+ },
+ {
+  "part": "50923",
+  "name": "Technic Beam 1 x 2 with Ball Joint Angled",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "50950",
+  "name": "Brick Curved 3 x 1 No Studs",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 6,
+  "spare": false
+ },
+ {
+  "part": "52107",
+  "name": "Brick Special 1 x 2 with Studs on 2 Sides",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "54200",
+  "name": "Brick Sloped 30\u00b0 1 x 1 x 2/3 (Cheese Slope)",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 21,
+  "spare": false
+ },
+ {
+  "part": "54200",
+  "name": "Brick Sloped 30\u00b0 1 x 1 x 2/3 (Cheese Slope)",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": true
+ },
+ {
+  "part": "54200",
+  "name": "Brick Sloped 30\u00b0 1 x 1 x 2/3 (Cheese Slope)",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "54200",
+  "name": "Brick Sloped 30\u00b0 1 x 1 x 2/3 (Cheese Slope)",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 83,
+  "spare": false
+ },
+ {
+  "part": "54200",
+  "name": "Brick Sloped 30\u00b0 1 x 1 x 2/3 (Cheese Slope)",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "54200",
+  "name": "Brick Sloped 30\u00b0 1 x 1 x 2/3 (Cheese Slope)",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 4,
+  "spare": true
+ },
+ {
+  "part": "54657",
+  "name": "Hinge Plate 1 x 2 Locking with 2 Fingers On End, without Groove, 7 Teeth",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "57909b",
+  "name": "Technic Brick Special 2 x 2 with Ball and Axle Hole, with 6 Holes in Ball",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "59443",
+  "name": "Technic Axle Connector Smooth [with x Hole + Orientation]",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "59900",
+  "name": "Cone 1 x 1 [Top Groove]",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "60477",
+  "name": "Brick Sloped 18\u00b0 4 x 1",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "6106",
+  "name": "Wedge Plate 6 x 6 Cut Corner",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 8,
+  "spare": false
+ },
+ {
+  "part": "6111",
+  "name": "Brick 1 x 10",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "61252",
+  "name": "Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip]",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 32,
+  "spare": false
+ },
+ {
+  "part": "6141",
+  "name": "Plate Round 1 x 1 with Solid Stud",
+  "mat": "Plastic",
+  "color": "Yellow",
+  "rgb": "F2CD37",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "6141",
+  "name": "Plate Round 1 x 1 with Solid Stud",
+  "mat": "Plastic",
+  "color": "Yellow",
+  "rgb": "F2CD37",
+  "qty": 19,
+  "spare": false
+ },
+ {
+  "part": "6141",
+  "name": "Plate Round 1 x 1 with Solid Stud",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 2,
+  "spare": true
+ },
+ {
+  "part": "6141",
+  "name": "Plate Round 1 x 1 with Solid Stud",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 18,
+  "spare": false
+ },
+ {
+  "part": "6178pr0009",
+  "name": "Plate Special 6 x 12, Studs on 3 Edges with 'STAR WARS Chewbacca', Stats Print",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "63082",
+  "name": "Plate Special 2 x 2 with Towball Socket, Short, Flattened with Holes and Axle Hole in Center",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "63864",
+  "name": "Tile 1 x 3",
+  "mat": "Plastic",
+  "color": "Dark Turquoise",
+  "rgb": "008F9B",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "63864",
+  "name": "Tile 1 x 3",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "63868",
+  "name": "Plate Special 1 x 2 with Clip Horizontal on End",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "63965",
+  "name": "Bar 6L with Stop Ring",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "6575",
+  "name": "Technic Cam",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "6636",
+  "name": "Tile 1 x 6 with Groove",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "66909",
+  "name": "Weapon Hilt Symmetric",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "67695",
+  "name": "Technic Axle Connector 2 x 3 with Ball Socket, Closed Sides",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "67696",
+  "name": "Technic Brick Special 2 x 2 with Ball Socket Wide and Axle Hole, No Arm Holes",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "67697",
+  "name": "Technic Beam 1 x 2 with Ball Joint Holes in Ball",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "70681",
+  "name": "Brick Curved, 3 x 1 with 1/3 Inverted Cutout",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 38,
+  "spare": false
+ },
+ {
+  "part": "70681",
+  "name": "Brick Curved, 3 x 1 with 1/3 Inverted Cutout",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 47,
+  "spare": false
+ },
+ {
+  "part": "73230",
+  "name": "Technic Brick 1 x 1 with Axle Hole",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "73230",
+  "name": "Technic Brick 1 x 1 with Axle Hole",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "73825",
+  "name": "Bracket 1 x 1 - 1 x 2 Inverted",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "73831",
+  "name": "Plate 2 x 3 with 1 x 1 Cutout",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "76959",
+  "name": "Brick Sloped Inverted 45\u00b0 2 x 2 [Round Hollow Bottom Pin, Bar-sized Stud Holes]",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "77850",
+  "name": "Plate Special 1 x 3 Rounded with 3 Open Studs",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "78256",
+  "name": "Plate Special 1 x 2 with Clip Vertical on End",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "78257",
+  "name": "Plate Special 1 x 1 with Handle on 2 Ends",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 18,
+  "spare": false
+ },
+ {
+  "part": "78258",
+  "name": "Bar 2L with Stop in Center",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "78258",
+  "name": "Bar 2L with Stop in Center",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "78329",
+  "name": "Plate 1 x 5",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 9,
+  "spare": false
+ },
+ {
+  "part": "78329",
+  "name": "Plate 1 x 5",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 7,
+  "spare": false
+ },
+ {
+  "part": "78329",
+  "name": "Plate 1 x 5",
+  "mat": "Plastic",
+  "color": "Medium Nougat",
+  "rgb": "AA7D55",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "78329",
+  "name": "Plate 1 x 5",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "79389",
+  "name": "Bracket 1 x 1 - 1 x 2",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "79846",
+  "name": "Plate Angled 2 x 2 with Step and Hole in Center",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "80130",
+  "name": "Ribbon 23L",
+  "mat": "Cloth",
+  "color": "Dark Tan",
+  "rgb": "958A73",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "80796",
+  "name": "Brick Special 1 x 2 x 1 2/3 with 8 Studs on 2 Sides",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "85861",
+  "name": "Plate Round 1 x 1 with Open Stud",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 3,
+  "spare": false
+ },
+ {
+  "part": "85861",
+  "name": "Plate Round 1 x 1 with Open Stud",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "85861",
+  "name": "Plate Round 1 x 1 with Open Stud",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "85861",
+  "name": "Plate Round 1 x 1 with Open Stud",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 5,
+  "spare": false
+ },
+ {
+  "part": "85943",
+  "name": "Technic Brick 1 x 2 with Hole and Dual Beam Extensions",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "85984",
+  "name": "Brick Sloped 30\u00b0 1 x 2 x 2/3",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "86996",
+  "name": "Plate 1 x 1 x 2/3 with Open Stud",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "87079",
+  "name": "Tile 2 x 4 with Groove",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 15,
+  "spare": false
+ },
+ {
+  "part": "87079",
+  "name": "Tile 2 x 4 with Groove",
+  "mat": "Plastic",
+  "color": "Dark Orange",
+  "rgb": "A95500",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "87087",
+  "name": "Brick Special 1 x 1 with Stud on 1 Side",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "87087",
+  "name": "Brick Special 1 x 1 with Stud on 1 Side",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 9,
+  "spare": false
+ },
+ {
+  "part": "87580",
+  "name": "Plate Special 2 x 2 with Groove and Center Stud (Jumper)",
+  "mat": "Plastic",
+  "color": "Red",
+  "rgb": "C91A09",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "88072",
+  "name": "Plate Special 1 x 2 with Bar Up [Horizontal Arm 5mm]",
+  "mat": "Plastic",
+  "color": "Dark Bluish Gray",
+  "rgb": "6C6E68",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "88072",
+  "name": "Plate Special 1 x 2 with Bar Up [Horizontal Arm 5mm]",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "93094",
+  "name": "Lipstick [Plain]",
+  "mat": "Rubber",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "93094",
+  "name": "Lipstick [Plain]",
+  "mat": "Rubber",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "93273",
+  "name": "Brick Curved 4 x 1 Double, No Studs",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "93273",
+  "name": "Brick Curved 4 x 1 Double, No Studs",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 90,
+  "spare": false
+ },
+ {
+  "part": "93273",
+  "name": "Brick Curved 4 x 1 Double, No Studs",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 59,
+  "spare": false
+ },
+ {
+  "part": "96874",
+  "name": "Brick and Axle Separator v2.0",
+  "mat": "Plastic",
+  "color": "Orange",
+  "rgb": "FE8A18",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "98138",
+  "name": "Tile Round 1 x 1",
+  "mat": "Plastic",
+  "color": "Trans-Red",
+  "rgb": "C91A09",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "98138",
+  "name": "Tile Round 1 x 1",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "98138",
+  "name": "Tile Round 1 x 1",
+  "mat": "Plastic",
+  "color": "Blue",
+  "rgb": "0055BF",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "98138",
+  "name": "Tile Round 1 x 1",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "98138",
+  "name": "Tile Round 1 x 1",
+  "mat": "Plastic",
+  "color": "Trans-Red",
+  "rgb": "C91A09",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "98138",
+  "name": "Tile Round 1 x 1",
+  "mat": "Plastic",
+  "color": "Blue",
+  "rgb": "0055BF",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "98138pr0373",
+  "name": "Tile Round 1 x 1 with White Eyes, Bright Light Blue Iris, Black Pupil Print",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 1,
+  "spare": true
+ },
+ {
+  "part": "98138pr0373",
+  "name": "Tile Round 1 x 1 with White Eyes, Bright Light Blue Iris, Black Pupil Print",
+  "mat": "Plastic",
+  "color": "Dark Brown",
+  "rgb": "352100",
+  "qty": 2,
+  "spare": false
+ },
+ {
+  "part": "99207",
+  "name": "Bracket 1 x 2 - 2 x 2 Inverted",
+  "mat": "Plastic",
+  "color": "Yellow",
+  "rgb": "F2CD37",
+  "qty": 8,
+  "spare": false
+ },
+ {
+  "part": "99207",
+  "name": "Bracket 1 x 2 - 2 x 2 Inverted",
+  "mat": "Plastic",
+  "color": "Orange",
+  "rgb": "FE8A18",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "99207",
+  "name": "Bracket 1 x 2 - 2 x 2 Inverted",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 10,
+  "spare": false
+ },
+ {
+  "part": "99563",
+  "name": "Tile Special 1 x 2 with Sloped Walls AKA Money / Gold Bar [Ingot]",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "99563",
+  "name": "Tile Special 1 x 2 with Sloped Walls AKA Money / Gold Bar [Ingot]",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 4,
+  "spare": false
+ },
+ {
+  "part": "99563",
+  "name": "Tile Special 1 x 2 with Sloped Walls AKA Money / Gold Bar [Ingot]",
+  "mat": "Plastic",
+  "color": "Light Bluish Gray",
+  "rgb": "A0A5A9",
+  "qty": 24,
+  "spare": false
+ },
+ {
+  "part": "99780",
+  "name": "Bracket 1 x 2 - 1 x 2 Inverted",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 20,
+  "spare": false
+ },
+ {
+  "part": "99780",
+  "name": "Bracket 1 x 2 - 1 x 2 Inverted",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 16,
+  "spare": false
+ },
+ {
+  "part": "99780",
+  "name": "Bracket 1 x 2 - 1 x 2 Inverted",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "99781",
+  "name": "Bracket 1 x 2 - 1 x 2",
+  "mat": "Plastic",
+  "color": "Tan",
+  "rgb": "E4CD9E",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "99781",
+  "name": "Bracket 1 x 2 - 1 x 2",
+  "mat": "Plastic",
+  "color": "White",
+  "rgb": "FFFFFF",
+  "qty": 1,
+  "spare": false
+ },
+ {
+  "part": "99781",
+  "name": "Bracket 1 x 2 - 1 x 2",
+  "mat": "Plastic",
+  "color": "Black",
+  "rgb": "05131D",
+  "qty": 17,
+  "spare": false
+ },
+ {
+  "part": "99781",
+  "name": "Bracket 1 x 2 - 1 x 2",
+  "mat": "Plastic",
+  "color": "Yellow",
+  "rgb": "F2CD37",
+  "qty": 20,
+  "spare": false
+ },
+ {
+  "part": "99781",
+  "name": "Bracket 1 x 2 - 1 x 2",
+  "mat": "Plastic",
+  "color": "Reddish Brown",
+  "rgb": "582A12",
+  "qty": 2,
+  "spare": false
+ }
+]
